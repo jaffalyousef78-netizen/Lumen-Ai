@@ -1,0 +1,9 @@
+{
+  "name": "lumen-ai",
+  "version": "1.5.0",
+  "description": "Lumen AI – studio de invatat",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
