@@ -5,5 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "katex": "^0.19.1"
   }
 }
