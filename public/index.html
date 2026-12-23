@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
 <style>
 /* ============ Bază & temă (stil Astra: negru, albastru, Figtree + JetBrains Mono) ============ */
 *,*::before,*::after{box-sizing:border-box}
@@ -364,6 +365,10 @@ button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filt
 .paper .variant-label{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:999px;background:rgba(139,92,246,.18);border:1px solid rgba(168,85,247,.4);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ddd6fe}
 .paper .barem-item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.12);line-height:1.6;color:#ddd6fe;font-size:14.5px}
 .paper .barem-item:last-child{border-bottom:0}
+.katex{font-size:1.05em}
+.katex-display{margin:12px 0;padding:2px 0;overflow-x:auto;overflow-y:hidden}
+.hw-answer .katex-display,.paper .katex-display{overflow-x:auto}
+@media print{.katex{font-size:1.02em}.katex-display{margin:8px 0;overflow:visible;break-inside:avoid;page-break-inside:avoid}}
 .mini-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:18px 14px;border:1.5px dashed rgba(168,85,247,.5);border-radius:20px;background:rgba(139,92,246,.06);cursor:pointer;transition:border-color .2s,background .2s;width:100%;margin-top:12px}
 .mini-zone:hover{border-color:#d8b4fe;background:rgba(139,92,246,.12)}
 .mini-zone b{font-size:15px;color:#fff}
@@ -1117,6 +1122,8 @@ button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filt
     </div>
   </div>
 </div>
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/katex/auto-render.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 let D=null,src='',tab='notes',ci=0,flip=false,deck=[],ans={},tfa={},hist=[],guideHist=[];
@@ -1127,6 +1134,73 @@ let sideBusy=false,mistakes=[],playlist=[];
 let panicTimer=null,panicLeft=900,panicRewarded=false;
 let oralHist=[],oralBusy=false,oralDone=false,oralResult=null,oralPersona='prietenos';
 let plState='idle',plIdx=0,plAudio=null,plToken=0;
+
+// ---------- Matematică: KaTeX auto-render + curățare LaTeX stricat ----------
+const MATH_SYM={times:'×',div:'÷',leq:'≤',le:'≤',geq:'≥',ge:'≥',neq:'≠',ne:'≠',approx:'≈',equiv:'≡',pm:'±',mp:'∓',infty:'∞',cdot:'·',ldots:'…',dots:'…',rightarrow:'→',Rightarrow:'⇒',leftarrow:'←',leftrightarrow:'↔',in:'∈',notin:'∉',subset:'⊂',subseteq:'⊆',cup:'∪',cap:'∩',pi:'π',alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',theta:'θ',lambda:'λ',mu:'μ',sigma:'σ',omega:'ω',sum:'Σ',int:'∫',angle:'∠',triangle:'△'};
+const MATH_BB={N:'ℕ',Z:'ℤ',Q:'ℚ',R:'ℝ',C:'ℂ'};
+const MATH_SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','n':'ⁿ','i':'ⁱ'};
+const MATH_CMD='dfrac|tfrac|overline|frac|sqrt|mathbb|mathrm|mathbf|text|vec|bar|hat|underline|binom|left|right|cdot|times|div|leq|geq|neq|approx|equiv|pm|mp|infty|alpha|beta|gamma|delta|Delta|pi|theta|lambda|mu|sigma|omega|sum|int|lim|sin|cos|tan|log|ln|notin|subset|subseteq|cup|cap|rightarrow|Rightarrow|leftrightarrow|ldots|dots';
+const MATH_SLASH_RE=new RegExp('(^|[^\\\\\\w/])\\/((?:'+MATH_CMD+')(?![A-Za-z]))','g');
+const MATH_TEX_RE=new RegExp('\\\\[A-Za-z]+\\s*\\{|\\/(?:overline|frac|sqrt|mathbb|mathrm|mathbf|text|vec|bar|hat|underline|binom)\\s*\\{|\\\\(?:'+MATH_CMD+')(?![A-Za-z])');
+function fixMathSyntax(s){return String(s==null?'':s).replace(MATH_SLASH_RE,'$1\\$2')}
+function plainMath(str){
+  let s=String(str==null?'':str);
+  if(!s)return s;
+  s=s.replace(MATH_SLASH_RE,'$1\\$2').replace(/\$\$?/g,'');
+  s=s.replace(/\\left\b|\\right\b/g,'').replace(/\\[()\[\]]/g,'').replace(/\\(?:begin|end)\{[^{}]*\}/g,'');
+  s=s.replace(/\\(?:,|;|!|:|quad|qquad| )/g,' ');
+  const G='\\{((?:[^{}]|\\{[^{}]*\\})*)\\}';
+  for(let pass=0;pass<6;pass++){
+    const before=s;
+    s=s.replace(/\\mathbb\s*\{\s*([A-Z])\s*\}/g,(m,c)=>MATH_BB[c]||c);
+    s=s.replace(/\\(?:text|textrm|textbf|mathrm|mathbf|operatorname)\s*\{([^{}]*)\}/g,(m,a)=>plainMath(a));
+    s=s.replace(new RegExp('\\\\frac\\s*'+G+'\\s*'+G,'g'),(m,a,b)=>{a=plainMath(a);b=plainMath(b);return (a.length>1?'('+a+')':a)+'/'+(b.length>1?'('+b+')':b)});
+    s=s.replace(new RegExp('\\\\sqrt\\s*(?:\\[([^\\]]*)\\])?\\s*'+G,'g'),(m,n,a)=>{a=plainMath(a);return '√'+(n?'['+plainMath(n)+']':'')+(a.length>1?'('+a+')':a)});
+    s=s.replace(new RegExp('\\\\overline\\s*'+G,'g'),(m,a)=>[...plainMath(a)].map(ch=>ch===' '?' ':(ch+'\u0305')).join(''));
+    s=s.replace(new RegExp('\\\\underline\\s*'+G,'g'),(m,a)=>plainMath(a));
+    s=s.replace(new RegExp('\\\\vec\\s*'+G,'g'),(m,a)=>plainMath(a));
+    s=s.replace(new RegExp('\\\\binom\\s*'+G+'\\s*'+G,'g'),(m,a,b)=>'C('+plainMath(a)+','+plainMath(b)+')');
+    if(s===before)break;
+  }
+  s=s.replace(/\\([A-Za-z]+)/g,(m,c)=>MATH_SYM[c]||c);
+  s=s.replace(/\\(.)/g,'$1');
+  for(let k=0;k<3;k++){
+    s=s.replace(/\^\{([^{}]*)\}/g,(m,a)=>[...plainMath(a)].map(ch=>MATH_SUP[ch]||ch).join(''));
+    s=s.replace(/\^([0-9+\-ni])/g,(m,c)=>MATH_SUP[c]||('^'+c));
+  }
+  s=s.replace(/_\{([^{}]*)\}/g,(m,a)=>plainMath(a));
+  s=s.replace(/[{}]/g,'');
+  return s.replace(/[ \t]{2,}/g,' ').trim();
+}
+const MATH_SKIP_TAGS=new Set(['SCRIPT','STYLE','NOSCRIPT','TEXTAREA','PRE','CODE','OPTION','SVG','MATH']);
+function walkMathText(root,fn){
+  if(!root||root.nodeType!==1)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+    const p=n.parentNode;
+    if(!p||p.nodeType!==1)return NodeFilter.FILTER_REJECT;
+    if(MATH_SKIP_TAGS.has(p.nodeName))return NodeFilter.FILTER_REJECT;
+    if(p.closest&&p.closest('.katex,.no-math'))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  const list=[];let n;while(n=w.nextNode())list.push(n);
+  list.forEach(fn);
+}
+function cleanupStrayMath(root){
+  walkMathText(root,t=>{
+    const v=t.data;if(!v)return;
+    if(v.indexOf('$')>=0||MATH_TEX_RE.test(v))t.data=plainMath(v);
+  });
+}
+const MATH_OPTS={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],ignoredTags:['script','noscript','style','textarea','pre','code','option','svg','math'],ignoredClasses:['katex','katex-display','katex-mathml','katex-html','no-math'],throwOnError:false,strict:'ignore',preProcess:fixMathSyntax,errorCallback:()=>{}};
+function typesetMath(root){
+  if(!root||root.nodeType!==1)return;
+  if(root.closest&&root.closest('.katex,.no-math'))return;
+  try{
+    if(window.renderMathInElement)renderMathInElement(root,MATH_OPTS);
+    cleanupStrayMath(root);
+  }catch(e){}
+}
+function typesetHTML(html){const box=document.createElement('div');box.innerHTML=String(html==null?'':html);typesetMath(box);return box.innerHTML}
 
 function showToast(text){
   const old=document.querySelector('.toast');
@@ -1703,7 +1777,7 @@ $('#saveCurrentFromTabBtn').addEventListener('click',()=>{if(saveCurrentLesson()
 function saveCurrentHomework(){
   const hwText=($('#hwText').value||'').trim();
   const hwQ=($('#hwQuestion').value||'').trim();
-  const resText=($('#hwResult').hidden?'':($('#hwResult').textContent||'').trim())||lastHwAnswer;
+  const resText=(lastHwAnswer||'').trim()||(!$('#hwResult').hidden?($('#hwResult').textContent||'').trim():'');
   if(!hwText&&!hwQ&&!resText){
     showToast('⚠️ Scrie sau încarcă mai întâi o temă înainte să o salvezi.');
     return false;
@@ -1881,6 +1955,7 @@ $('#hwSolveBtn').onclick=async()=>{
   }
   const btn=$('#hwSolveBtn');
   btn.disabled=true;btn.textContent='Explic rezolvarea…';
+  lastHwAnswer='';
   $('#hwResult').hidden=false;
   $('#hwResult').textContent='Mă gândesc la explicația pas cu pas…';
   try{
@@ -1902,6 +1977,7 @@ $('#hwSolveBtn').onclick=async()=>{
     $('#hwResult').textContent=j.result;
     award(5);
   }catch(e){
+    lastHwAnswer='';
     $('#hwResult').textContent=e.message||'Nu am putut genera explicația acum. Încearcă din nou.';
   }
   btn.disabled=false;btn.textContent='✨ Explică rezolvarea pas cu pas';
@@ -2281,9 +2357,9 @@ function mmEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g
 function mmCut(s,n){s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s}
 function mindData(){
   const mm=D&&D.mindmap;
-  if(mm&&Array.isArray(mm.branches)&&mm.branches.length)return {center:mm.center||D.title||'Lecția',branches:mm.branches.filter(b=>b&&b.label).map(b=>({label:String(b.label),children:(Array.isArray(b.children)?b.children:[]).map(String)}))};
-  const branches=(D&&Array.isArray(D.notes)?D.notes:[]).map(n=>({label:String(n.h||'Idee'),children:(Array.isArray(n.points)?n.points:[]).slice(0,3).map(p=>mmCut(p,42))}));
-  return {center:(D&&D.title)||'Lecția',branches};
+  if(mm&&Array.isArray(mm.branches)&&mm.branches.length)return {center:plainMath(mm.center||D.title||'Lecția'),branches:mm.branches.filter(b=>b&&b.label).map(b=>({label:plainMath(String(b.label)),children:(Array.isArray(b.children)?b.children:[]).map(x=>plainMath(String(x)))}))};
+  const branches=(D&&Array.isArray(D.notes)?D.notes:[]).map(n=>({label:plainMath(String(n.h||'Idee')),children:(Array.isArray(n.points)?n.points:[]).slice(0,3).map(p=>mmCut(plainMath(p),42))}));
+  return {center:plainMath((D&&D.title)||'Lecția'),branches};
 }
 function mindSVG(mm){
   const W=1200,H=760,cx=600,cy=380,rx=415,ry=292,N=Math.max(1,mm.branches.length),bw=232;
@@ -2356,7 +2432,7 @@ function drawResultCard(o){
   const cardX=90,cardY=340,cardW=W-180,cardH=1040;
   ctx.fillStyle='rgba(255,255,255,.055)';roundRect(ctx,cardX,cardY,cardW,cardH,54);ctx.fill();
   ctx.strokeStyle='rgba(168,85,247,.55)';ctx.lineWidth=3;roundRect(ctx,cardX,cardY,cardW,cardH,54);ctx.stroke();
-  ctx.fillStyle='#c4b5fd';ctx.font='700 34px "JetBrains Mono", Consolas, monospace';ctx.fillText(String(o.kicker||'REZULTATUL MEU').toUpperCase(),W/2,cardY+92);
+  ctx.fillStyle='#c4b5fd';ctx.font='700 34px "JetBrains Mono", Consolas, monospace';ctx.fillText(plainMath(String(o.kicker||'REZULTATUL MEU')).toUpperCase(),W/2,cardY+92);
   const big=o.score==null?'✓':String(Math.round(Number(o.score)*10)/10);
   ctx.font='800 230px '+F;
   const bigGrad=ctx.createLinearGradient(W/2-260,0,W/2+260,0);bigGrad.addColorStop(0,'#c4b5fd');bigGrad.addColorStop(.5,'#fff');bigGrad.addColorStop(1,'#a855f7');
@@ -2367,9 +2443,9 @@ function drawResultCard(o){
   ctx.fillStyle='rgba(255,255,255,.1)';roundRect(ctx,barX,barY,barW,barH,12);ctx.fill();
   const bg=ctx.createLinearGradient(barX,0,barX+barW,0);bg.addColorStop(0,'#7c3aed');bg.addColorStop(1,'#c084fc');ctx.fillStyle=bg;roundRect(ctx,barX,barY,Math.max(barH,barW*pct),barH,12);ctx.fill();
   ctx.fillStyle='#fff';ctx.font='800 56px '+F;ctx.textAlign='center';
-  let y=wrapText(ctx,mmCut(o.title||'Lecția mea',72),W/2,cardY+640,cardW-140,72,2);
+  let y=wrapText(ctx,mmCut(plainMath(o.title||'Lecția mea'),72),W/2,cardY+640,cardW-140,72,2);
   ctx.fillStyle='#d8cfee';ctx.font='500 40px '+F;
-  wrapText(ctx,mmCut(o.msg||'',130),W/2,Math.min(Math.max(y+10,cardY+750),cardY+840),cardW-160,56,3);
+  wrapText(ctx,mmCut(plainMath(o.msg||''),130),W/2,Math.min(Math.max(y+10,cardY+750),cardY+840),cardW-160,56,3);
   const dy=H-300;
   ctx.fillStyle='rgba(139,92,246,.2)';roundRect(ctx,W/2-340,dy-62,680,104,52);ctx.fill();
   ctx.strokeStyle='rgba(168,85,247,.7)';ctx.lineWidth=2;roundRect(ctx,W/2-340,dy-62,680,104,52);ctx.stroke();
@@ -2378,7 +2454,7 @@ function drawResultCard(o){
   ctx.textAlign='left';
 }
 function openResultCard(o){
-  resultShareText='Am obținut '+((o.score==null?'✓':(Math.round(Number(o.score)*10)/10))+(o.total!=null?'/'+o.total:''))+' la „'+(o.title||'Lumen AI')+'” pe Lumen AI! Învață și tu gratuit: https://invatalumen.dpdns.org';
+  resultShareText='Am obținut '+((o.score==null?'✓':(Math.round(Number(o.score)*10)/10))+(o.total!=null?'/'+o.total:''))+' la „'+plainMath(o.title||'Lumen AI')+'” pe Lumen AI! Învață și tu gratuit: https://invatalumen.dpdns.org';
   drawResultCard(o);
   $('#resultModal').hidden=false;document.body.style.overflow='hidden';
 }
@@ -2463,7 +2539,7 @@ async function sendChat(text){
 // ---------- Distribuire pe WhatsApp & traducătorul limbajului de profesor ----------
 $('#shareLessonBtn').onclick=()=>{
   if(!D){showToast('Încarcă sau generează o lecție mai întâi.');return}
-  const lines=['📚 '+D.title+' — rezumat pe Lumen AI',(D.summary||'').slice(0,280),'','Învață lecția gratuit (notițe, fișe, test, podcast): https://invatalumen.dpdns.org'].join('\n');
+  const lines=['📚 '+plainMath(D.title)+' — rezumat pe Lumen AI',plainMath(D.summary||'').slice(0,280),'','Învață lecția gratuit (notițe, fișe, test, podcast): https://invatalumen.dpdns.org'].join('\n');
   window.open('https://wa.me/?text='+encodeURIComponent(lines),'_blank','noopener');
 };
 async function makeDecodor(){
@@ -2612,7 +2688,9 @@ function printHTML(title,html){
   document.body.append(f);
   const d=f.contentWindow.document;
   d.open();
-  d.write('<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>'+String(title||'Lumen AI').replace(/[<>&]/g,'')+'</title><style>'+
+  d.write('<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>'+String(title||'Lumen AI').replace(/[<>&]/g,'')+'</title>'+
+    '<link rel="stylesheet" href="/vendor/katex/katex.min.css">'+
+    '<style>'+
     'body{font:12.5pt/1.6 Georgia,"Times New Roman",serif;color:#111;margin:0}'+
     'h1{font:700 19pt/1.25 Arial,sans-serif;margin:0 0 4px}'+
     'h2{font:700 14pt/1.4 Arial,sans-serif;margin:18px 0 6px}'+
@@ -2627,11 +2705,23 @@ function printHTML(title,html){
     '.variant-label{font:700 11pt Arial,sans-serif;margin:18px 0 6px;padding:4px 10px;border:1.5px solid #333;display:inline-block;letter-spacing:.05em;text-transform:uppercase}'+
     '.barem{break-before:page;page-break-before:always}'+
     '.barem h1{font-size:17pt}'+
+    '.katex{font-size:1.03em}'+
+    '.katex-display{margin:8px 0;break-inside:avoid;page-break-inside:avoid}'+
+    '.katex .base{white-space:nowrap}'+
+    '@media print{.katex-display{overflow:visible}}'+
     'button{display:none!important}'+
     '@page{margin:16mm 15mm}'+
-    '</style></head><body>'+html+'</body></html>');
+    '</style></head><body>'+typesetHTML(html)+'</body></html>');
   d.close();
-  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){};setTimeout(()=>{try{f.remove()}catch(e){}},1500)},180);
+  let started=false,printed=false;
+  const run=()=>{if(printed)return;printed=true;try{f.contentWindow.focus();f.contentWindow.print()}catch(e){};setTimeout(()=>{try{f.remove()}catch(e){}},1500)};
+  const start=()=>{
+    if(started)return;started=true;
+    const fonts=d.fonts&&d.fonts.ready&&d.fonts.ready.then?d.fonts.ready:Promise.resolve();
+    Promise.race([fonts,new Promise(r=>setTimeout(r,900))]).then(()=>setTimeout(run,80));
+  };
+  const link=d.querySelector('link[rel="stylesheet"]');
+  if(link){link.addEventListener('load',start);link.addEventListener('error',start);setTimeout(start,800)}else start();
 }
 
 // ---------- Builder Comentarii Bac ----------
@@ -2964,6 +3054,20 @@ function renderPlaylistCard(){
 }
 
 initAuth();
+typesetMath(document.body);
+new MutationObserver(muts=>{
+  for(const m of muts){
+    if(m.type==='characterData'){
+      const p=m.target.parentNode;
+      if(p&&p.nodeType===1)typesetMath(p);
+    }else{
+      for(const n of m.addedNodes){
+        if(n.nodeType===1)typesetMath(n);
+        else if(n.nodeType===3&&n.parentNode&&n.parentNode.nodeType===1)typesetMath(n.parentNode);
+      }
+    }
+  }
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
 </script>
 </body>
 </html>
