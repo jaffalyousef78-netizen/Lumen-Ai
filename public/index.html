@@ -35,17 +35,21 @@ button{font:inherit}
 
 /* ============ Header & navigație ============ */
 .site-header{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(7,6,12,.96) 0%,rgba(7,6,12,.82) 62%,rgba(7,6,12,0) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.nav-shell{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px;min-height:68px}
+.nav-shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand pills acct";align-items:center;gap:8px 12px;padding:12px 20px;min-height:68px}
+.brand{grid-area:brand}
 .brand{display:inline-flex;align-items:baseline;gap:2px;flex:none;background:none;border:0;padding:0;min-height:0;border-radius:0;cursor:pointer;color:#fff;font:700 24px/1 var(--font);letter-spacing:-.035em;white-space:nowrap}
 .brand:hover{background:none;border:0}
 .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;margin-left:3px}
-.nav-pills{display:flex;align-items:center;gap:2px;min-width:0;padding:6px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(7,6,12,.72);overflow-x:auto;scrollbar-width:none}
-.nav-pills::-webkit-scrollbar{display:none}
-button.nav-btn{appearance:none;border:0;background:transparent;color:#a3a3ac;font:600 15px/1.2 var(--font);padding:10px 12px;min-height:0;border-radius:999px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:0;transition:background .15s,color .15s}
+.nav-pills{grid-area:pills;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;min-width:0;padding:5px;border:1px solid rgba(255,255,255,.12);border-radius:26px;background:rgba(7,6,12,.72)}
+button.nav-btn{appearance:none;border:0;background:transparent;color:#a3a3ac;font:600 14.5px/1.2 var(--font);padding:9px 11px;min-height:0;border-radius:999px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:0;transition:background .15s,color .15s}
+button.nav-btn .nav-long,button.nav-btn .nav-short{font:inherit;opacity:1}
+button.nav-btn .nav-short{display:none}
 button.nav-btn:hover{background:#17131f;border:0;color:#f5f0ff}
 button.nav-btn.active{background:#221b2f;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 button.nav-btn span{font:500 12px/1 var(--mono);opacity:.75}
-.nav-cta{flex:none;padding:11px 20px!important;font-size:14px!important}
+button.nav-btn span.nav-long,button.nav-btn span.nav-short{font:inherit;opacity:1}
+.nav-cta{display:none!important}
+.acct{grid-area:acct;justify-self:end}
 .acct{display:flex;align-items:center;margin-left:auto;flex:none;min-width:0}
 .acct [hidden]{display:none!important}
 a.acct-login{min-height:40px;padding:9px 15px;font-size:14px;gap:8px;flex:none}
@@ -127,6 +131,7 @@ textarea{min-height:180px;resize:vertical;line-height:1.6;display:block}
 .medal-progress{margin-top:14px;font-size:13.5px;color:#c4b5fd;line-height:1.55}
 
 .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#tools .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tools-grid .card{padding:24px}
 .tools-grid h3{margin-bottom:10px}
 .timer{text-align:center;font:600 clamp(2.7rem,5vw,3.4rem)/1 var(--font);letter-spacing:-.04em;margin:12px 0 4px;color:#fff;font-variant-numeric:tabular-nums}
@@ -268,11 +273,152 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
 .footer-legal a:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;border-radius:4px}
 .footer-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:22px;color:#9086a8;font-size:13px}
 
+/* ============ Hero compact, demo instant, fișe cu stăpânire, podcast TTS ============ */
+.hero-compact{padding:36px 0 14px}
+.hero-compact .eyebrow{margin-bottom:14px}
+.hero-compact h1{font-size:clamp(2.1rem,4.6vw,3.3rem)}
+.hero-compact .hero-sub{margin-top:14px;max-width:660px}
+.hero-compact .hero-actions{margin-top:22px}
+.hero-demo-note{margin:12px auto 0;max-width:600px;font-size:13.5px;line-height:1.5;color:var(--subtle)}
+button.demo-cta{background:#fff;color:#0b0714;border:1.5px solid #fff;font-weight:800;box-shadow:0 0 0 4px rgba(255,255,255,.08),0 14px 34px -12px rgba(168,85,247,.9)}
+button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filter:none}
+.soon{border-style:dashed;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.soon h3{margin-bottom:6px}
+.subtabs{display:flex;gap:6px;width:fit-content;max-width:100%;overflow-x:auto;padding:6px;margin:0 0 18px;border:1px solid rgba(255,255,255,.11);border-radius:999px;background:rgba(15,12,23,.78);scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{border:0;background:transparent;color:#a3a3ac;padding:9px 16px;min-height:38px;font:600 14px/1.2 var(--font);white-space:nowrap}
+.subtabs button:hover{background:#1c1526;border:0;color:#fff}
+.subtabs button.on,.subtabs button.on:hover{background:#fff;color:#07060c}
+.subpanel{display:none}
+.subpanel.active{display:block;animation:fadeUp .3s ease both}
+.mastery{margin-bottom:16px}
+.mastery-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:600 13.5px/1.4 var(--font);color:#e9e4f5;margin-bottom:8px}
+.mastery-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.mastery-bar span{display:block;height:100%;border-radius:999px;background:var(--grad);transition:width .35s ease}
+.cards-hint{text-align:center;margin:2px 0 12px}
+.pod-label{font:600 14px/1.4 var(--font);color:#e9e4f5;margin:16px 0 8px}
+.pod-voices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pod-voices button{border-radius:999px;font-size:13.5px;font-weight:600;padding:10px 15px;min-height:40px;background:#120f1b;border-color:rgba(255,255,255,.13);color:#d8d3e5;white-space:normal;text-align:left}
+.pod-voices button:hover{background:#1f172c;border-color:rgba(168,85,247,.5);color:#fff}
+.pod-voices button.on,.pod-voices button.on:hover{background:#fff;color:#07060c;border-color:#fff}
+.pod-player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.pod-player select{width:auto;min-width:88px;flex:none}
+.pod-bar{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.pod-bar input[type=range]{flex:1;min-width:0;width:auto;accent-color:#a855f7;padding:0;background:transparent;border:0;height:28px;cursor:pointer}
+.pod-time{font:500 12.5px/1 var(--mono);color:var(--subtle);white-space:nowrap;font-variant-numeric:tabular-nums}
+#podLines{margin-top:10px}
+.pod-player .rate-btn{min-width:58px;padding:9px 12px;font-weight:600}
+.pod-player .rate-btn.on,.pod-player .rate-btn.on:hover{background:#fff;color:#07060c;border-color:#fff}
+@media(max-width:760px){.subtabs{width:100%}.subtabs button{flex:1 0 auto}.pod-player button{flex:1 1 auto}}
+
+
+/* ============ Faze 2–5: layout, hartă mentală, chat lateral, carduri, instrumente ============ */
+.out-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.out-main{min-width:0}
+.side-chat{display:none}
+.out-grid.chat-tab{grid-template-columns:minmax(0,1fr)!important}
+.out-grid.chat-tab .side-chat{display:none!important}
+@media(min-width:1180px){
+  .out-grid{grid-template-columns:minmax(0,1fr) 370px}
+  .side-chat{display:flex;flex-direction:column;position:sticky;top:86px;max-height:calc(100vh - 108px);padding:18px}
+}
+.side-chat h3{font-size:16px;margin-bottom:4px}
+.side-chat .quick-chips{margin:10px 0}
+.side-chat .quick-chips button{padding:7px 11px;font-size:12.5px;min-height:34px}
+.side-chat #sideLog{max-height:none;flex:1;min-height:140px;margin-bottom:10px;overflow-y:auto}
+.side-chat .chat input{font-size:14px;padding:10px 12px;width:auto}
+.side-chat .chat button{padding:10px 14px;min-height:40px}
+.out-head-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mm-wrap{width:100%;overflow-x:auto;background:radial-gradient(600px 300px at 50% 45%,rgba(139,92,246,.12),transparent 70%),#0b0912;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:10px}
+.mm-wrap svg{display:block;width:100%;height:auto;min-width:760px}
+.studio-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.studio-tools .card{padding:24px;display:flex;flex-direction:column}
+.studio-tools textarea{min-height:110px;margin-top:10px}
+.studio-tools input[type=file]{margin-top:10px}
+.tool-out{margin-top:14px;background:#0e0b16;border:1px solid rgba(168,85,247,.34);border-radius:18px;padding:16px;line-height:1.65;color:#ebe7f4}
+.tool-out[hidden]{display:none}
+.tool-out h4{font:600 15px/1.3 var(--font);color:#fff;margin:14px 0 6px}
+.tool-out h4:first-child{margin-top:0}
+.tool-out ul{margin:0;padding-left:20px}
+.tool-out li{margin:4px 0}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.result-head h3{margin:0}
+.score-pill{display:inline-flex;align-items:baseline;gap:6px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(124,58,237,.12));border:1px solid rgba(168,85,247,.5);font:700 22px/1 var(--font);color:#fff}
+.score-pill small{font:500 13px/1 var(--mono);color:#c4b5fd}
+.step-card{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);line-height:1.6}
+.step-card:last-child{border-bottom:0}
+.step-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.step-top b{color:#fff;font-size:15px}
+.step-pts{font:600 13px/1 var(--mono);color:#c4b5fd;white-space:nowrap}
+.step-card p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.step-card .fix{color:#fca5a5;font-size:14px;margin-top:4px}
+.paper{background:#0e0b16;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px;margin-top:14px;color:#e6e0f2}
+.paper h4{font-size:17px;margin:16px 0 8px}
+.paper h4:first-child{margin-top:0}
+.paper p{line-height:1.7;font-size:15px;color:#e6e0f2}
+.paper ul,.paper ol{margin:0;padding-left:22px;color:#e6e0f2}
+.paper li{margin:6px 0;line-height:1.6}
+.paper .pts{font:600 12px/1 var(--mono);color:#c4b5fd;white-space:nowrap}
+.paper .item{display:flex;justify-content:space-between;gap:12px;margin:10px 0;padding-bottom:8px;border-bottom:1px dashed rgba(255,255,255,.08)}
+.paper .item .n{flex:1;line-height:1.6;color:#e6e0f2}
+.paper .variant-label{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:999px;background:rgba(139,92,246,.18);border:1px solid rgba(168,85,247,.4);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ddd6fe}
+.paper .barem-item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.12);line-height:1.6;color:#ddd6fe;font-size:14.5px}
+.paper .barem-item:last-child{border-bottom:0}
+.mini-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:18px 14px;border:1.5px dashed rgba(168,85,247,.5);border-radius:20px;background:rgba(139,92,246,.06);cursor:pointer;transition:border-color .2s,background .2s;width:100%;margin-top:12px}
+.mini-zone:hover{border-color:#d8b4fe;background:rgba(139,92,246,.12)}
+.mini-zone b{font-size:15px;color:#fff}
+.mini-zone small{font-size:13px;color:var(--subtle)}
+.thumb-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumb-row img{height:84px;width:auto;border-radius:12px;border:1px solid var(--line-2);object-fit:cover}
+.ocr-box{min-height:110px!important}
+.orar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin-top:14px}
+.orar-day{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:11px 12px;min-width:0}
+.orar-day h4{font:600 13.5px/1.3 var(--font);color:#fff;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.08)}
+.orar-ore{display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:13px;line-height:1.35}
+.orar-ore:last-child{border-bottom:0}
+.orar-ore b{font:600 11px/1.3 var(--mono);color:#c4b5fd}
+.orar-ore span{color:#e6e0f2;overflow-wrap:anywhere}
+.orar-empty{color:var(--subtle);font-size:13px}
+.lb-list{margin-top:12px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid transparent;border-bottom:1px solid rgba(255,255,255,.07);font-size:14.5px}
+.lb-row.me{background:rgba(139,92,246,.16);border-color:rgba(168,85,247,.45)}
+.lb-rank{font:600 13px/1 var(--mono);color:#c4b5fd;min-width:30px}
+.lb-name{flex:1;overflow-wrap:anywhere;color:#f1ecfa}
+.lb-xp{font:600 13px/1 var(--mono);color:#fff;white-space:nowrap}
+.lb-check{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:14px;line-height:1.55;color:#e6e0f2;cursor:pointer}
+.lb-check input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:#8b5cf6;cursor:pointer}
+.mistake-card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);border-left:3px solid rgba(248,113,113,.6);border-radius:18px;padding:16px 18px;margin-top:12px}
+.mistake-card .saved-meta{margin-bottom:8px}
+.mistake-q{font-weight:600;color:#fff;line-height:1.5;margin-bottom:6px}
+.mistake-a{font-size:14.5px;color:#d1fae5;line-height:1.55;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.22);border-radius:12px;padding:8px 12px;margin-bottom:6px}
+.mistake-why{font-size:14px;color:var(--muted);line-height:1.55}
+.pl-status{font-size:14.5px;color:#e6e0f2;line-height:1.55;margin-top:10px;min-height:22px}
+.pl-now{color:#c4b5fd;font-weight:600}
+.badge-num{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(248,113,113,.22);color:#fecaca;font:600 11px/1.5 var(--mono)}
+.subpanel .card + .card{margin-top:16px}
+.oral-log{max-height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.oral-log .row{margin-top:4px}
+.modal-back{position:fixed;inset:0;z-index:10000;background:rgba(4,3,8,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.modal-back[hidden]{display:none}
+.modal-card{background:linear-gradient(180deg,#1d1629,#110d1a);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:20px;max-width:420px;width:100%;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);margin:auto}
+.modal-card h3{margin-bottom:4px}
+.modal-card canvas{display:block;width:100%;max-width:280px;height:auto;margin:14px auto;border-radius:18px;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px -20px rgba(0,0,0,.9)}
+.modal-card .row{justify-content:center}
+@media(max-width:760px){
+  .studio-tools{grid-template-columns:1fr}
+  .orar-grid{grid-template-columns:1fr;gap:8px}
+  .out-head-btns{width:100%}
+  .out-head-btns button{flex:1 1 auto}
+  .mm-wrap{padding:6px}
+  .paper{padding:16px}
+}
+
 /* ============ Responsive ============ */
 @media(max-width:1080px){.nav-cta{display:none}}
 @media(max-width:1024px){
   .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  #tools .tools-grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   html{scroll-padding-top:86px}
@@ -325,6 +471,22 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
   .row.set>select,.row.set>button{flex:none}
   textarea,.wrap input:not([type=file]):not([type=checkbox]),.wrap select{font-size:16px}
 }
+/* ============ Navigație: toate tab-urile vizibile fără scroll orizontal ============ */
+@media(max-width:1260px){
+  .nav-shell{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand acct" "pills pills";padding:10px 20px;row-gap:8px}
+}
+@media(max-width:900px){
+  button.nav-btn{font-size:13.5px;padding:9px 9px}
+  button.nav-btn .nav-long{display:none}
+  button.nav-btn .nav-short{display:inline}
+}
+@media(max-width:760px){
+  .site-header{position:static}
+  .nav-shell{padding:10px 12px;gap:8px 10px}
+  .nav-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:22px}
+  button.nav-btn{font-size:12.5px;padding:9px 4px;min-height:40px;border-radius:14px;justify-content:center;min-width:0}
+  button.nav-btn:last-child{grid-column:span 2}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -334,11 +496,12 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
     <button type="button" class="brand" onclick="switchMainView('studio')" aria-label="Lumen AI – Studio de învățat">Lumen<span>AI</span></button>
     <div class="nav-pills" role="tablist" aria-label="Secțiuni principale">
       <button type="button" class="nav-btn active" data-view="studio" title="Studio de învățat">Studio</button>
-      <button type="button" class="nav-btn" data-view="homework">Ajutor la teme</button>
-      <button type="button" class="nav-btn" data-view="saved">Lecții salvate (<span id="savedCount">0</span>)</button>
-      <button type="button" class="nav-btn" data-view="saved-hw">Teme salvate (<span id="savedHwCount">0</span>)</button>
-      <button type="button" class="nav-btn" data-view="guide-ai" title="Ghid Lumen AI">Ghid AI</button>
-      <button type="button" class="nav-btn" data-view="help">Ajutor</button>
+      <button type="button" class="nav-btn" data-view="homework" title="Ajutor la teme & Corector Ciornă"><span class="nav-long">Teme &amp; Corector</span><span class="nav-short">Teme</span></button>
+      <button type="button" class="nav-btn" data-view="bac" title="Mod Bac & Evaluare"><span class="nav-long">Bac &amp; Evaluare</span><span class="nav-short">Bac</span></button>
+      <button type="button" class="nav-btn" data-view="teacher" title="Mod Profesor"><span class="nav-long">Mod Profesor</span><span class="nav-short">Profesor</span></button>
+      <button type="button" class="nav-btn" data-view="saved" title="Lecții și teme salvate"><span class="nav-long">Lecții &amp; Teme</span><span class="nav-short">Lecții</span> (<span id="savedCount">0</span>)</button>
+      <button type="button" class="nav-btn" data-view="compete" title="Clasament & Orar"><span class="nav-long">Clasament &amp; Orar</span><span class="nav-short">Clasament</span></button>
+      <button type="button" class="nav-btn" data-view="help" title="Ghid & Ajutor"><span class="nav-long">Ghid &amp; Ajutor</span><span class="nav-short">Ghid</span></button>
     </div>
     <a class="btn btn-primary nav-cta" href="#studio-start" onclick="switchMainView('studio')">✨ Generează cu Lumen AI</a>
     <div class="acct" id="acctBox">
@@ -358,75 +521,18 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
 <main class="wrap" id="top">
 <!-- VIEW 1: STUDIO DE ÎNVĂȚAT -->
 <div id="view-studio" class="view-panel active">
-  <section class="hero">
+  <section class="hero hero-compact">
     <div class="eyebrow"><span class="spark">✦</span>Studiu inteligent · Clasele V–XII</div>
     <h1>Transformă orice curs într-<span class="grad">un 10.</span></h1>
-    <p class="hero-sub">Lipește notițele sau încarcă orice fișier. Lumen transcrie direct în notițe, creează fișe și teste de practică, apoi poți discuta cu materialul.</p>
+    <p class="hero-sub">Lipește notițele sau încarcă orice fișier. Lumen transcrie direct în notițe, creează fișe, teste de practică și un podcast cu voci naturale, apoi poți discuta cu materialul.</p>
     <div class="hero-actions">
+      <button type="button" class="demo-cta" id="heroDemo">✨ Încearcă un exemplu instant</button>
       <a class="btn btn-primary" href="#studio-start">✨ Generează cu Lumen AI</a>
-      <a class="btn btn-outline" href="#tools">Vezi instrumentele</a>
     </div>
+    <p class="hero-demo-note">Vezi în 3 secunde cum arată notițele, fișele, harta mentală și podcastul fără să încarci nimic</p>
   </section>
 
-  <section class="section" id="dashboard">
-    <div class="section-head">
-      <div class="eyebrow">Panoul meu de studiu</div>
-      <h2>Progresul tău, <span class="dim">la vedere.</span></h2>
-      <p>XP, serie de zile, minute învățate și materiale create — progresul tău de studiu, într-un singur loc.</p>
-    </div>
-    <div class="card dash" aria-label="Panou de progres">
-      <div class="dash-top">
-        <div>
-          <h3>Panoul meu de studiu</h3>
-          <p class="hint" id="dashHint">Progresul și medaliile sunt salvate în acest browser, pe acest dispozitiv. Conectează-te cu Google ca să le ai și pe telefon.</p>
-        </div>
-        <label class="name-field" for="studentName"><span>Numele tău</span><input id="studentName" maxlength="24" placeholder="Nume de afișat" /></label>
-      </div>
-      <div class="stats">
-        <div><small>XP</small><strong id="xp">0</strong></div>
-        <div><small>Serie de zile</small><strong id="streak">0 🔥</strong></div>
-        <div><small>Minute învățate</small><strong id="minutes">0</strong></div>
-        <div><small>Materiale create</small><strong id="created">0</strong></div>
-      </div>
-      <div class="medals-bar" aria-label="Medalii XP">
-        <div id="medalBronze" class="medal-card bronze">
-          <span class="medal-ico">🥉</span>
-          <div class="medal-info"><b>Medalie de Bronz</b><small>1.500 XP · Începător ambițios</small></div>
-        </div>
-        <div id="medalSilver" class="medal-card silver">
-          <span class="medal-ico">🥈</span>
-          <div class="medal-info"><b>Medalie de Argint</b><small>2.500 XP · Elev consecvent</small></div>
-        </div>
-        <div id="medalGold" class="medal-card gold">
-          <span class="medal-ico">🥇</span>
-          <div class="medal-info"><b>Medalie de Aur</b><small>5.000 XP · Maestru Lumen AI</small></div>
-        </div>
-      </div>
-      <div id="medalNextMsg" class="medal-progress"></div>
-    </div>
-  </section>
-
-  <section class="section" id="tools">
-    <div class="section-head">
-      <div class="eyebrow">Instrumente de studiu</div>
-      <h2>Tot ce ai nevoie ca să <span class="dim">înveți mai repede.</span></h2>
-      <p>Concentrează-te cu Pomodoro, organizează-ți sarcinile, urmărește-ți progresul și pornește rapid de la o fotografie.</p>
-    </div>
-    <div class="tools-grid">
-      <div class="card"><h3>⏱️ Pomodoro</h3><div id="timer" class="timer">25:00</div><div class="row"><select id="duration" aria-label="Durata"><option value="25">25 minute</option><option value="15">15 minute</option><option value="5">5 minute pauză</option></select><button type="button" class="p" id="timerStart">Pornește</button><button type="button" id="timerReset">Resetează</button></div><p class="hint" id="timerMsg">Concentrează-te pe o singură sarcină.</p></div>
-      <div class="card"><h3>📅 Planificator</h3><div class="row"><input id="taskInput" placeholder="Ex. Repetă fracțiile" maxlength="90"><button type="button" class="p" id="addTask">Adaugă</button></div><div id="taskList"></div></div>
-      <div class="card"><h3>🏆 Clasament local</h3><div id="leaderboard"></div><p class="hint">Clasament demonstrativ pe acest dispozitiv, nu global.</p></div>
-      <div class="card"><h3>📷 Încarcă o fotografie</h3><p class="hint">Fă o fotografie sau alege o imagine — AI transcrie ce scrie direct în notițe.</p><input id="photo" type="file" accept="image/*" capture="environment" style="margin-top:10px"><img id="photoPreview" alt="Previzualizare fotografie" hidden style="width:100%;max-height:190px;object-fit:contain;margin-top:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12)"><p class="hint" id="photoMsg" style="margin-top:10px">Selectează o imagine pentru transcriere automată în notițe.</p></div>
-    </div>
-    <div class="card assessment-card">
-      <h3>🧠 Evaluare finală</h3>
-      <p class="hint">Generează mai întâi materiale, apoi încearcă evaluarea (în <b>Examenul Final</b> primești exclusiv întrebări cu răspuns scris).</p>
-      <div class="row"><select id="assessmentLevel" aria-label="Nivelul evaluării"><option value="ușor">Ușor</option><option value="mediu" selected>Mediu</option><option value="dificil">Dificil</option><option value="examen">Examenul Final (Recomandat)</option></select><button type="button" id="assessmentBtn" class="p">Începe evaluarea</button></div>
-      <div id="assessment"></div>
-    </div>
-  </section>
-
-  <section class="section" id="studio-start">
+<section class="section" id="studio-start">
     <div class="section-head">
       <div class="eyebrow">Generează setul de studiu</div>
       <h2>Lipește notițele sau <span class="dim">încarcă orice fișier.</span></h2>
@@ -437,7 +543,7 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
       <div class="row studio-actions">
         <button type="button" class="p" id="gen">✨ Generează cu Lumen AI</button>
         <button type="button" class="ok-btn" id="saveLessonBtn">💾 Salvează lecția</button>
-        <button type="button" id="demo">Încearcă un exemplu</button>
+        <button type="button" class="demo-cta" id="demo">✨ Încearcă un exemplu instant</button>
       </div>
       <label class="upload-zone" for="file" id="uploadZone">
         <span class="upload-icon">↑</span>
@@ -457,13 +563,38 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
     </div>
   </section>
 
-  <div id="out">
+  <div class="studio-tools">
+    <div class="card">
+      <h3>📷 Încarcă o fotografie</h3>
+      <p class="hint">Fă o fotografie sau alege o imagine — AI transcrie ce scrie direct în notițe.</p>
+      <input id="photo" type="file" accept="image/*" capture="environment">
+      <img id="photoPreview" alt="Previzualizare fotografie" hidden style="width:100%;max-height:190px;object-fit:contain;margin-top:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12)">
+      <p class="hint" id="photoMsg" style="margin-top:10px">Selectează o imagine pentru transcriere automată în notițe.</p>
+    </div>
+    <div class="card">
+      <h3>🧑‍🏫 Traduce limbajul de profesor</h3>
+      <p class="hint">Lipește un fragment greu din manual sau de la curs și primești explicația simplă, termenii traduși, o analogie, un exemplu și ce trebuie să reții.</p>
+      <textarea id="decText" placeholder="ex. „Funcția de gradul II este o funcție polinomială de forma f(x)=ax²+bx+c, cu a≠0…”"></textarea>
+      <div class="row"><button type="button" class="p" id="decBtn">🧑‍🏫 Tradu în limbaj simplu</button></div>
+      <div id="decOut" class="tool-out" hidden></div>
+    </div>
+  </div>
+
+<div id="out">
     <div class="out-head">
       <h2 id="title"></h2>
-      <button type="button" id="saveOutLessonBtn" class="ok-btn">💾 Salvează în „Lecții salvate”</button>
+      <div class="out-head-btns">
+        <button type="button" id="shareLessonBtn">📤 Trimite pe WhatsApp</button>
+        <button type="button" id="saveOutLessonBtn" class="ok-btn">💾 Salvează în „Lecții &amp; Teme”</button>
+      </div>
     </div>
-    <div class="tabs" id="tabs"></div>
-    <div class="card" id="pane"></div>
+    <div class="out-grid">
+      <div class="out-main">
+        <div class="tabs" id="tabs"></div>
+        <div class="card" id="pane"></div>
+      </div>
+      <aside class="card side-chat" id="sideChat" aria-label="Chat cu lecția"></aside>
+    </div>
   </div>
 
   <section class="feat" aria-label="Ce poți face cu Lumen AI">
@@ -474,15 +605,15 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
   </section>
 </div>
 
-<!-- VIEW 2: AJUTOR LA TEME -->
+<!-- VIEW 2: TEME & CORECTOR -->
 <div id="view-homework" class="view-panel">
   <section class="hero hero-sm">
-    <div class="eyebrow"><span class="spark">✦</span>Ajutor la teme</div>
-    <h1>Ajutor la <span class="grad">teme.</span></h1>
+    <div class="eyebrow"><span class="spark">✦</span>Teme &amp; Corector Ciornă</div>
+    <h1>Ajutor la teme &amp; <span class="grad">Corector Ciornă.</span></h1>
     <p class="hero-sub">Încarcă o fotografie cu exercițiul sau scrie cerința, alege materia și clasa, iar Lumen AI îți explică rezolvarea pas cu pas.</p>
   </section>
 
-  <section class="section section-tight">
+<section class="section section-tight">
     <div class="card hw-card">
       <h3>1. Alege materia și clasa</h3>
       <div class="row set">
@@ -538,62 +669,357 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
       </div>
     </div>
   </section>
+
+  <section class="section section-tight" style="padding-top:0">
+    <div class="card">
+      <h3>📝 Corector de Ciornă</h3>
+      <p class="hint">Fotografiază rezolvarea scrisă de mână (una sau mai multe poze), completează opțional cerința sau baremul și primești punctajul pas cu pas, cu explicații și sfaturi. Scrie clar, cu cerneală închisă — textul din poze este citit automat (OCR) și îl poți corecta înainte de corectare.</p>
+      <label class="mini-zone" for="corectorPhotos" id="corectorZone">
+        <b>📷 Adaugă poze cu rezolvarea scrisă de mână</b>
+        <small>Poți alege una sau mai multe fotografii (JPG, PNG, WEBP)</small>
+      </label>
+      <input type="file" id="corectorPhotos" accept="image/*" multiple hidden>
+      <div id="corectorPrev" class="thumb-row"></div>
+      <p class="hint" id="corectorOcrMsg" style="margin-top:10px">Pozele sunt citite automat cu OCR. Poți corecta textul extras înainte de corectare.</p>
+      <h3 style="margin-top:20px">Textul rezolvării (extras din poze sau scris direct)</h3>
+      <textarea id="corectorText" class="ocr-box" placeholder="Rezolvarea elevului apare aici după încărcarea pozelor. Poți edita textul sau îl poți scrie direct."></textarea>
+      <div class="row">
+        <input type="text" id="corectorBarem" style="flex:1 1 280px" placeholder="Cerința / baremul (opțional) — ex. „ex. 3, 10 puncte” sau „corectează pe 100 de puncte”">
+        <button type="button" class="p" id="corectorBtn">✅ Corectează rezolvarea</button>
+      </div>
+      <div id="corectorOut"></div>
+    </div>
+  </section>
 </div>
 
-<!-- VIEW 3: LECȚII SALVATE -->
+<!-- VIEW 3: MOD BAC & EVALUARE -->
+<div id="view-bac" class="view-panel">
+  <section class="hero hero-sm">
+    <div class="eyebrow"><span class="spark">✦</span>Mod Bac &amp; Evaluare</div>
+    <h1>Mod Bac &amp; <span class="grad">Evaluare.</span></h1>
+    <p class="hero-sub">Testează-te pe lecția curentă din Studio, de la nivelul Ușor până la Examenul Final cu răspuns scris.</p>
+  </section>
+
+  <section class="section section-tight">
+    <div class="card assessment-card" style="margin-top:0">
+      <h3>🧠 Evaluare finală</h3>
+      <p class="hint">Generează mai întâi materiale, apoi încearcă evaluarea (în <b>Examenul Final</b> primești exclusiv întrebări cu răspuns scris).</p>
+      <div class="row"><select id="assessmentLevel" aria-label="Nivelul evaluării"><option value="ușor">Ușor</option><option value="mediu" selected>Mediu</option><option value="dificil">Dificil</option><option value="examen">Examenul Final (Recomandat)</option></select><button type="button" id="assessmentBtn" class="p">Începe evaluarea</button></div>
+      <div id="assessment"></div>
+    </div>
+  </section>
+
+  <section class="section section-tight" style="padding-top:0">
+    <div class="tools-grid">
+      <div class="card" id="panicCard">
+        <h3>🚨 Panic Mode – 15 minute</h3>
+        <p class="hint">Ai un test mâine și nu ai apucat să înveți? Pornește planul de urgență pe lecția curentă: esențialul în 60 de secunde, capcanele frecvente și un test rapid, cronometrat pe 15 minute.</p>
+        <div class="row"><button type="button" class="p" id="panicBtn">🚨 Pornește Panic Mode</button></div>
+        <div id="panicOut"></div>
+      </div>
+      <div class="card" id="oralCard">
+        <h3>🎤 Simulare Examen Oral</h3>
+        <p class="hint">Examinatorul AI te întreabă 5 întrebări pe lecția curentă, apoi îți dă notă, puncte forte și un sfat. Alege stilul profesorului și răspunde în cuvintele tale.</p>
+        <div class="row">
+          <select id="oralPersona" aria-label="Stilul examinatorului" style="width:auto;flex:1 1 190px"><option value="prietenos">😊 Profesor Prietenos</option><option value="sever">🧐 Profesor Sever</option></select>
+          <button type="button" class="p" id="oralStartBtn">Începe simularea</button>
+        </div>
+        <div id="oralBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" style="padding-top:0">
+    <div class="card" id="comentariiCard">
+      <h3>📖 Builder „Comentarii Bac”</h3>
+      <p class="hint">Alege opera și tipul de compunere și primești un model structurat pe baremul oficial de 30 de puncte: introducere, secvențe cu citate, concluzie, citate-cheie, capcane frecvente și sfaturi de punctaj. Îl poți copia sau printa.</p>
+      <div class="row set" style="margin-top:14px">
+        <select id="comOpera" aria-label="Opera literară">
+          <option value="Nuvela „Ion” de Liviu Rebreanu">Nuvela „Ion” – Liviu Rebreanu</option>
+          <option value="Romanul „Moromeții” de Marin Preda">Romanul „Moromeții” – Marin Preda</option>
+          <option value="Romanul „Enigma Otiliei” de George Călinescu">Romanul „Enigma Otiliei” – G. Călinescu</option>
+          <option value="Poezia „Luceafărul” de Mihai Eminescu">Poezia „Luceafărul” – Mihai Eminescu</option>
+          <option value="Poezia „Plumb” de George Bacovia">Poezia „Plumb” – George Bacovia</option>
+          <option value="Poezia „Testament” de Tudor Arghezi">Poezia „Testament” – Tudor Arghezi</option>
+          <option value="Comedia „O scrisoare pierdută” de I. L. Caragiale">Comedia „O scrisoare pierdută” – Caragiale</option>
+          <option value="Nuvela „Moara cu noroc” de Ioan Slavici">Nuvela „Moara cu noroc” – Ioan Slavici</option>
+          <option value="Romanul „Ultima noapte de dragoste, întâia noapte de război” de Camil Petrescu">Romanul „Ultima noapte…” – Camil Petrescu</option>
+          <option value="Basmul „Harap-Alb” de Ion Creangă">Basmul „Harap-Alb” – Ion Creangă</option>
+        </select>
+        <select id="comTip" aria-label="Tipul compunerii">
+          <option value="comentariu literar">Comentariu literar</option>
+          <option value="eseu structurat">Eseu structurat</option>
+          <option value="caracterizare de personaj">Caracterizare de personaj</option>
+        </select>
+      </div>
+      <div class="row">
+        <input type="text" id="comOperaCustom" style="flex:1 1 240px" placeholder="Sau scrie altă operă / temă (opțional)">
+        <button type="button" class="p" id="comBtn">📖 Generează comentariul</button>
+      </div>
+      <div id="comOut"></div>
+    </div>
+  </section>
+</div>
+
+<!-- VIEW 4: MOD PROFESOR -->
+<div id="view-teacher" class="view-panel">
+  <section class="hero hero-sm">
+    <div class="eyebrow"><span class="spark">✦</span>Mod Profesor</div>
+    <h1>Mod <span class="grad">Profesor.</span></h1>
+    <p class="hero-sub">Un loc dedicat profesorilor: fișe de lucru și teste gata de printat, cu barem de corectare.</p>
+  </section>
+  <section class="section section-tight">
+    <div class="card">
+      <h3>👩‍🏫 Generator de Fișă de lucru &amp; Test cu Barem</h3>
+      <p class="hint">Lipește o lecție, o temă sau o listă de noțiuni, alege clasa, materia și tipul materialului. Lumen AI pregătește fișa sau testul (pentru test: Varianta 1 și Varianta 2), cu barem separat de 100 de puncte, gata de printat.</p>
+      <textarea id="teacherText" placeholder="Lipește aici lecția, tema sau subiectul (ex. fracțiile, sistemul nervos, comentariul poeziei…)" style="margin-top:12px"></textarea>
+      <div class="row set">
+        <select id="teacherSubj" aria-label="Materia">
+          <option value="auto">Orice materie (automat)</option>
+          <option value="ro">Limba română</option>
+          <option value="mat">Matematică</option>
+          <option value="fiz">Fizică</option>
+          <option value="chim">Chimie</option>
+          <option value="bio">Biologie</option>
+          <option value="ist">Istorie</option>
+          <option value="geo">Geografie</option>
+          <option value="eng">Limba engleză</option>
+          <option value="de">Limba germană</option>
+          <option value="info">Informatică</option>
+          <option value="civ">Educație civică</option>
+          <option value="rel">Religie</option>
+        </select>
+        <select id="teacherGrade" aria-label="Clasa">
+          <option value="5">Clasa a V-a</option>
+          <option value="6">Clasa a VI-a</option>
+          <option value="7" selected>Clasa a VII-a</option>
+          <option value="8">Clasa a VIII-a</option>
+          <option value="9">Clasa a IX-a</option>
+          <option value="10">Clasa a X-a</option>
+          <option value="11">Clasa a XI-a</option>
+          <option value="12">Clasa a XII-a</option>
+        </select>
+      </div>
+      <div class="row">
+        <select id="teacherMode" aria-label="Tipul materialului" style="width:auto;flex:1 1 240px">
+          <option value="fisa">📝 Fișă de lucru</option>
+          <option value="test">🧪 Test de evaluare (Varianta 1 &amp; 2)</option>
+        </select>
+        <button type="button" class="p" id="teacherGenBtn">📄 Generează materialul</button>
+      </div>
+      <div id="teacherOut"></div>
+    </div>
+  </section>
+</div>
+
+<!-- VIEW 5: LECȚII & TEME SALVATE -->
 <div id="view-saved" class="view-panel">
   <section class="hero hero-sm">
     <div class="eyebrow"><span class="spark">✦</span>Arhiva ta</div>
-    <h1>Lecțiile mele <span class="grad">salvate.</span></h1>
-    <p class="hero-sub">Toate lecțiile încărcate, transcrise sau generate rămân salvate aici pe dispozitivul tău ca să le redeschizi oricând.</p>
+    <h1>Lecțiile și temele mele <span class="grad">salvate.</span></h1>
+    <p class="hero-sub">Toate lecțiile și temele tale, într-un singur loc. Redeschide orice lecție în Studio sau orice temă în Ajutor la teme.</p>
   </section>
 
   <section class="section section-tight">
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:flex-end">
-        <div>
-          <h3>Arhiva ta de lecții</h3>
-          <p class="hint">Apasă „Deschide în Studio” pentru a reciti notițele, fișele, testele sau Examenul Final.</p>
+    <div class="subtabs" role="tablist" aria-label="Arhiva mea">
+      <button type="button" class="subtab on" data-saved="archive">📚 Lecții &amp; Teme</button>
+      <button type="button" class="subtab" data-saved="mistakes">🩹 Caietul de Greșeli<span class="badge-num" id="mistakeCount">0</span></button>
+    </div>
+
+    <div id="sub-saved-archive" class="subpanel active">
+      <div class="card playlist-card">
+        <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:0">
+          <div>
+            <h3>🌅 Playlist de Dimineață</h3>
+            <p class="hint">Un podcast pentru fiecare lecție salvată, redat în lanț. Pornește-l dimineața sau înainte de drum și controlează-l de pe ecranul blocat al telefonului.</p>
+          </div>
+          <div class="row" style="margin-top:0">
+            <button type="button" class="p" id="plPlayBtn">▶ Pornește playlistul</button>
+            <button type="button" id="plPrevBtn" aria-label="Lecția anterioară">⏮</button>
+            <button type="button" id="plNextBtn" aria-label="Lecția următoare">⏭</button>
+          </div>
         </div>
-        <button type="button" class="ok-btn" id="saveCurrentFromTabBtn">+ Salvează lecția curentă din Studio</button>
+        <div id="plStatus" class="pl-status">Salvează lecții în Studio ca să le poți asculta dimineața.</div>
       </div>
-      <div id="savedLessonsList" class="saved-grid"></div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:0">
+          <div>
+            <h3>📚 Lecții salvate</h3>
+            <p class="hint">Apasă „Deschide în Studio” pentru a reciti notițele, fișele, testele, harta mentală, podcastul sau Examenul Final.</p>
+          </div>
+          <button type="button" class="ok-btn" id="saveCurrentFromTabBtn">+ Salvează lecția curentă din Studio</button>
+        </div>
+        <div id="savedLessonsList" class="saved-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:0">
+          <div>
+            <h3>📝 Teme salvate</h3>
+            <p class="hint">Poți redeschide orice temă în „Teme &amp; Corector” sau poți citi explicația direct aici.</p>
+          </div>
+          <button type="button" class="ok-btn" id="saveCurrentHwFromTabBtn">+ Salvează tema curentă</button>
+        </div>
+        <div id="savedHwList" class="saved-grid"></div>
+      </div>
+    </div>
+
+    <div id="sub-saved-mistakes" class="subpanel">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:0">
+          <div>
+            <h3>🩹 Caietul de Greșeli</h3>
+            <p class="hint">Greșelile de la fișe („❌ Nu știu încă”), teste, adevărat/fals și evaluări ajung automat aici, cu răspunsul corect și explicația. Când stăpânești o greșeală, marcheaz-o ca învățată.</p>
+          </div>
+          <button type="button" class="danger" id="clearMistakesBtn">🗑️ Golește caietul</button>
+        </div>
+        <div id="mistakesList"></div>
+      </div>
     </div>
   </section>
 </div>
 
-<!-- VIEW 4: TEME SALVATE -->
-<div id="view-saved-hw" class="view-panel">
+<!-- VIEW 6: CLASAMENT & ORAR -->
+<div id="view-compete" class="view-panel">
   <section class="hero hero-sm">
-    <div class="eyebrow"><span class="spark">✦</span>Arhiva ta</div>
-    <h1>Temele mele <span class="grad">salvate.</span></h1>
-    <p class="hero-sub">Aici găsești toate temele și explicațiile pas cu pas pe care le-ai salvat din secțiunea „Ajutor la teme”.</p>
+    <div class="eyebrow"><span class="spark">✦</span>Clasament &amp; Orar</div>
+    <h1>Clasament &amp; <span class="grad">Orar.</span></h1>
+    <p class="hero-sub">Panoul tău de studiu, Pomodoro, planificatorul de sarcini și clasamentul local — toate într-un singur loc.</p>
   </section>
 
-  <section class="section section-tight">
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:flex-end">
+<section class="section" id="dashboard">
+    <div class="section-head">
+      <div class="eyebrow">Panoul meu de studiu</div>
+      <h2>Progresul tău, <span class="dim">la vedere.</span></h2>
+      <p>XP, serie de zile, minute învățate și materiale create — progresul tău de studiu, într-un singur loc.</p>
+    </div>
+    <div class="card dash" aria-label="Panou de progres">
+      <div class="dash-top">
         <div>
-          <h3>Arhiva ta de teme</h3>
-          <p class="hint">Poți redeschide orice temă în „Ajutor la teme” sau poți citi explicația direct aici.</p>
+          <h3>Panoul meu de studiu</h3>
+          <p class="hint" id="dashHint">Progresul și medaliile sunt salvate în acest browser, pe acest dispozitiv. Conectează-te cu Google ca să le ai și pe telefon.</p>
         </div>
-        <button type="button" class="ok-btn" id="saveCurrentHwFromTabBtn">+ Salvează tema curentă</button>
+        <label class="name-field" for="studentName"><span>Numele tău</span><input id="studentName" maxlength="24" placeholder="Nume de afișat" /></label>
       </div>
-      <div id="savedHwList" class="saved-grid"></div>
+      <div class="stats">
+        <div><small>XP</small><strong id="xp">0</strong></div>
+        <div><small>Serie de zile</small><strong id="streak">0 🔥</strong></div>
+        <div><small>Minute învățate</small><strong id="minutes">0</strong></div>
+        <div><small>Materiale create</small><strong id="created">0</strong></div>
+      </div>
+      <div class="medals-bar" aria-label="Medalii XP">
+        <div id="medalBronze" class="medal-card bronze">
+          <span class="medal-ico">🥉</span>
+          <div class="medal-info"><b>Medalie de Bronz</b><small>1.500 XP · Începător ambițios</small></div>
+        </div>
+        <div id="medalSilver" class="medal-card silver">
+          <span class="medal-ico">🥈</span>
+          <div class="medal-info"><b>Medalie de Argint</b><small>2.500 XP · Elev consecvent</small></div>
+        </div>
+        <div id="medalGold" class="medal-card gold">
+          <span class="medal-ico">🥇</span>
+          <div class="medal-info"><b>Medalie de Aur</b><small>5.000 XP · Maestru Lumen AI</small></div>
+        </div>
+      </div>
+      <div id="medalNextMsg" class="medal-progress"></div>
+    </div>
+  </section>
+
+  <section class="section" id="tools" style="padding-top:8px">
+    <div class="tools-grid">
+      <div class="card"><h3>⏱️ Pomodoro</h3><div id="timer" class="timer">25:00</div><div class="row"><select id="duration" aria-label="Durata"><option value="25">25 minute</option><option value="15">15 minute</option><option value="5">5 minute pauză</option></select><button type="button" class="p" id="timerStart">Pornește</button><button type="button" id="timerReset">Resetează</button></div><p class="hint" id="timerMsg">Concentrează-te pe o singură sarcină.</p></div>
+      <div class="card"><h3>🎯 Planificator</h3><div class="row"><input id="taskInput" placeholder="Ex. Repetă fracțiile" maxlength="90"><button type="button" class="p" id="addTask">Adaugă</button></div><div id="taskList"></div></div>
+      <div class="card"><h3>🏆 Clasament local</h3><div id="leaderboard"></div><p class="hint">Clasament demonstrativ pe acest dispozitiv, nu global.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-tight" style="padding-top:0">
+    <div class="tools-grid">
+      <div class="card" id="orarCard">
+        <h3>📅 Scanner de Orar</h3>
+        <p class="hint">Fotografiază orarul clasei sau lipește-l ca text; Lumen AI extrage disciplinele de luni până vineri și le așază într-un orar clar, salvat în contul tău.</p>
+        <label class="mini-zone" for="orarPhoto"><b>📷 Încarcă poza orarului</b><small>sau scrie orarul direct în caseta de mai jos</small></label>
+        <input type="file" id="orarPhoto" accept="image/*" capture="environment" hidden>
+        <p class="hint" id="orarOcrMsg" style="margin-top:8px"></p>
+        <textarea id="orarText" class="ocr-box" placeholder="Ex.: Luni: 08:00 Matematică, 09:00 Limba română…" style="min-height:100px;margin-top:8px"></textarea>
+        <div class="row"><button type="button" class="p" id="orarScanBtn">📅 Extrage orarul</button><button type="button" id="orarClearBtn">🗑️ Șterge orarul</button></div>
+        <div id="orarOut"></div>
+      </div>
+
+      <div class="card" id="lbCard">
+        <h3>🏆 Clasament pe Județ / Clasă</h3>
+        <p class="hint">Alege județul și clasa (V–XII) și urcă în clasamentul pe XP. Apari doar dacă bifezi acordul, cu numele prescurtat (ex. „Andrei P.”).</p>
+        <div class="row set" style="margin-top:12px">
+          <select id="lbCounty" aria-label="Județul">
+            <option value="">Alege județul…</option>
+            <option>Alba</option><option>Arad</option><option>Argeș</option><option>Bacău</option><option>Bihor</option><option>Bistrița-Năsăud</option><option>Botoșani</option><option>Brașov</option><option>Brăila</option><option>București</option><option>Buzău</option><option>Caraș-Severin</option><option>Călărași</option><option>Cluj</option><option>Constanța</option><option>Covasna</option><option>Dâmbovița</option><option>Dolj</option><option>Galați</option><option>Giurgiu</option><option>Gorj</option><option>Harghita</option><option>Hunedoara</option><option>Ialomița</option><option>Iași</option><option>Ilfov</option><option>Maramureș</option><option>Mehedinți</option><option>Mureș</option><option>Neamț</option><option>Olt</option><option>Prahova</option><option>Satu Mare</option><option>Sălaj</option><option>Sibiu</option><option>Suceava</option><option>Teleorman</option><option>Timiș</option><option>Tulcea</option><option>Vaslui</option><option>Vâlcea</option><option>Vrancea</option>
+          </select>
+          <select id="lbGrade" aria-label="Clasa">
+            <option value="5">Clasa a V-a</option><option value="6">Clasa a VI-a</option><option value="7" selected>Clasa a VII-a</option><option value="8">Clasa a VIII-a</option><option value="9">Clasa a IX-a</option><option value="10">Clasa a X-a</option><option value="11">Clasa a XI-a</option><option value="12">Clasa a XII-a</option>
+          </select>
+        </div>
+        <label class="lb-check"><input type="checkbox" id="lbOptIn"><span>Sunt de acord să apar în clasament cu numele prescurtat și XP-ul meu (necesită cont Google pentru sincronizare).</span></label>
+        <div class="row"><button type="button" class="p" id="lbRefreshBtn">🔄 Actualizează clasamentul</button></div>
+        <div id="lbOut" class="lb-list"></div>
+      </div>
     </div>
   </section>
 </div>
 
-<!-- VIEW 5: ASISTENT LUMEN AI PENTRU NAVIGARE PE SITE -->
-<div id="view-guide-ai" class="view-panel">
+<!-- VIEW 7: GHID & AJUTOR -->
+<div id="view-help" class="view-panel">
   <section class="hero hero-sm">
-    <div class="eyebrow"><span class="spark">✦</span>Suport</div>
-    <h1>Asistent <span class="grad">Lumen AI.</span></h1>
-    <p class="hero-sub">Întreabă-mă orice despre cum se folosește site-ul: cum salvezi o lecție, cum faci medaliile XP, cum încarci poze la teme sau cum dai Examenul Final.</p>
+    <div class="eyebrow"><span class="spark">✦</span>Ghid &amp; Ajutor</div>
+    <h1>Ghid &amp; <span class="grad">Ajutor.</span></h1>
+    <p class="hero-sub">Întrebări frecvente, ghid de utilizare și asistentul Lumen AI care îți răspunde despre cum se folosește site-ul.</p>
   </section>
 
   <section class="section section-tight">
-    <div class="card">
+    <div class="subtabs" role="tablist" aria-label="Ghid și ajutor">
+      <button type="button" class="subtab on" data-sub="faq">❓ Întrebări frecvente</button>
+      <button type="button" class="subtab" data-sub="assistant">🤖 Asistent Lumen AI</button>
+    </div>
+    <div id="sub-faq" class="subpanel active">
+<div class="faq-wrap">
+      <details class="faq-item" open>
+        <summary>1. Cum încarc o lecție (poză, PDF, Word) și cum o transform în notițe?</summary>
+        <div>Mergi în tab-ul <b>Studio de învățat</b>, apasă pe zona cu chenar întrerupt albastru-violet <b>„Încarcă orice fișier pentru transcriere în notițe”</b> (sau trage fișierele acolo) și selectează fișierul dorit. Lumen AI citește automat conținutul și creează notițele. Dacă vrei și fișe, test și evaluare finală, apasă apoi butonul albastru <b>„✨ Generează cu Lumen AI”</b>.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>2. Cum folosesc tab-ul „Ajutor la teme” și cum salvez o temă?</summary>
+        <div>Apasă sus pe tab-ul <b>Teme &amp; Corector</b>, alege <b>Materia</b> și <b>Clasa</b>, apoi încarcă una sau mai multe poze cu exercițiul (sau scrie cerința în casetă) și apasă <b>„✨ Explică rezolvarea pas cu pas”</b>. Apasă apoi butonul cu contur albastru <b>„💾 Salvează tema”</b> ca să o găsești oricând în tab-ul <b>Lecții &amp; Teme</b>.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>3. Cum îmi salvez o lecție încărcată ca să nu o pierd?</summary>
+        <div>După ce ai lipit textul sau ai încărcat/generat o lecție în <b>Studio</b>, apasă butonul cu contur albastru <b>„💾 Salvează lecția”</b> (sau <b>„💾 Salvează în «Lecții &amp; Teme»”</b>). Lecția va apărea imediat în tab-ul <b>Lecții &amp; Teme</b> de sus, de unde o poți redeschide oricând cu un singur click pe <b>„📖 Deschide în Studio”</b>.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>4. Cum funcționează sistemul de medalii (Bronz, Argint, Aur)?</summary>
+        <div>Pe măsură ce creezi materiale, termini sesiuni Pomodoro, rezolvi teste și teme, acumulezi XP: la <b>1.500 XP</b> deblochezi <b>Medalia de Bronz 🥉</b>, la <b>2.500 XP</b> deblochezi <b>Medalia de Argint 🥈</b>, iar la <b>5.000 XP</b> obții <b>Medalia de Aur 🥇</b>.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>5. Cum funcționează „Examenul Final (Recomandat)”?</summary>
+        <div>După ce ai generat materialul de studiu, mergi la tab-ul <b>Bac &amp; Evaluare</b>, în secțiunea <b>🧠 Evaluare finală</b>, alege din listă <b>„Examenul Final (Recomandat)”</b> și apasă <b>„Începe evaluarea”</b>. Acest mod îți oferă exclusiv întrebări cu răspuns scris (fără variante A/B/C/D și fără Adevărat/Fals), ca să te verifici exact ca la un examen real.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>6. Cum pun aplicația pe ecranul principal al telefonului (Samsung / iPhone)?</summary>
+        <div>Pe <b>Samsung / Android</b>: deschide site-ul în Chrome sau Samsung Internet, apasă meniul (<code>⋮</code> sau <code>≡</code>) și alege <b>Adaugă pe ecranul principal</b> / <b>Instalează aplicația</b>. Pe <b>iPhone / iPad</b>: deschide în Safari, apasă butonul <b>Share</b> (pătratul cu săgeată în sus) și alege <b>Add to Home Screen</b>.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>7. Cum îmi salvez progresul în cont și cum îl regăsesc pe telefon?</summary>
+        <div>Apasă pe butonul <b>„Continuă cu Google”</b> din dreapta sus și intră cu contul tău Google. Din acel moment, XP-ul, lecțiile salvate și temele salvate se salvează automat în contul tău, pe server. Deschide apoi site-ul pe telefon (de la adresa lui online, cu HTTPS), apasă <b>„Continuă cu Google”</b> cu același cont și toate datele tale apar acolo. Pentru a ieși din cont, apasă <b>„Ieși”</b>.</div>
+      </details>
+    </div>
+    </div>
+    <div id="sub-assistant" class="subpanel">
+<div class="card">
       <div class="quick-chips" aria-label="Întrebări rapide">
         <button type="button" class="q-chip" data-q="Cum salvez o lecție încărcată?">💾 Cum salvez o lecție?</button>
         <button type="button" class="q-chip" data-q="Cum salvez o temă și explicația ei?">📂 Cum salvez o temă?</button>
@@ -607,53 +1033,6 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
         <button type="button" class="p" id="guideSendBtn">Trimite</button>
       </div>
     </div>
-  </section>
-</div>
-
-<!-- VIEW 6: AJUTOR / GHID DE UTILIZARE -->
-<div id="view-help" class="view-panel">
-  <section class="hero hero-sm">
-    <div class="eyebrow"><span class="spark">✦</span>Întrebări frecvente</div>
-    <h1>Ajutor și <span class="grad">ghid de utilizare.</span></h1>
-    <p class="hero-sub">Întrebări frecvente despre cum să navighezi pe site, cum încarci lecții sau poze și cum îți salvezi materialele.</p>
-  </section>
-
-  <section class="section section-tight">
-    <div class="faq-wrap">
-      <details class="faq-item" open>
-        <summary>1. Cum încarc o lecție (poză, PDF, Word) și cum o transform în notițe?</summary>
-        <div>Mergi în tab-ul <b>Studio de învățat</b>, apasă pe zona cu chenar întrerupt albastru-violet <b>„Încarcă orice fișier pentru transcriere în notițe”</b> (sau trage fișierele acolo) și selectează fișierul dorit. Lumen AI citește automat conținutul și creează notițele. Dacă vrei și fișe, test și evaluare finală, apasă apoi butonul albastru <b>„✨ Generează cu Lumen AI”</b>.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary>2. Cum folosesc tab-ul „Ajutor la teme” și cum salvez o temă?</summary>
-        <div>Apasă sus pe tab-ul <b>Ajutor la teme</b>, alege <b>Materia</b> și <b>Clasa</b>, apoi încarcă una sau mai multe poze cu exercițiul (sau scrie cerința în casetă) și apasă <b>„✨ Explică rezolvarea pas cu pas”</b>. Apasă apoi butonul cu contur albastru <b>„💾 Salvează tema”</b> ca să o găsești oricând în <b>Teme salvate</b>.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary>3. Cum îmi salvez o lecție încărcată ca să nu o pierd?</summary>
-        <div>După ce ai lipit textul sau ai încărcat/generat o lecție în <b>Studio de învățat</b>, apasă butonul cu contur albastru <b>„💾 Salvează lecția”</b> (sau <b>„💾 Salvează în «Lecții salvate»”</b>). Lecția va apărea imediat în tab-ul <b>Lecții salvate</b> de sus, de unde o poți redeschide oricând cu un singur click pe <b>„📖 Deschide în Studio”</b>.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary>4. Cum funcționează sistemul de medalii (Bronz, Argint, Aur)?</summary>
-        <div>Pe măsură ce creezi materiale, termini sesiuni Pomodoro, rezolvi teste și teme, acumulezi XP: la <b>1.500 XP</b> deblochezi <b>Medalia de Bronz 🥉</b>, la <b>2.500 XP</b> deblochezi <b>Medalia de Argint 🥈</b>, iar la <b>5.000 XP</b> obții <b>Medalia de Aur 🥇</b>.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary>5. Cum funcționează „Examenul Final (Recomandat)”?</summary>
-        <div>După ce ai generat materialul de studiu, mergi la secțiunea <b>🧠 Evaluare finală</b>, alege din listă <b>„Examenul Final (Recomandat)”</b> și apasă <b>„Începe evaluarea”</b>. Acest mod îți oferă exclusiv întrebări cu răspuns scris (fără variante A/B/C/D și fără Adevărat/Fals), ca să te verifici exact ca la un examen real.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary>6. Cum pun aplicația pe ecranul principal al telefonului (Samsung / iPhone)?</summary>
-        <div>Pe <b>Samsung / Android</b>: deschide site-ul în Chrome sau Samsung Internet, apasă meniul (<code>⋮</code> sau <code>≡</code>) și alege <b>Adaugă pe ecranul principal</b> / <b>Instalează aplicația</b>. Pe <b>iPhone / iPad</b>: deschide în Safari, apasă butonul <b>Share</b> (pătratul cu săgeată în sus) și alege <b>Add to Home Screen</b>.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary>7. Cum îmi salvez progresul în cont și cum îl regăsesc pe telefon?</summary>
-        <div>Apasă pe butonul <b>„Continuă cu Google”</b> din dreapta sus și intră cu contul tău Google. Din acel moment, XP-ul, lecțiile salvate și temele salvate se salvează automat în contul tău, pe server. Deschide apoi site-ul pe telefon (de la adresa lui online, cu HTTPS), apasă <b>„Continuă cu Google”</b> cu același cont și toate datele tale apar acolo. Pentru a ieși din cont, apasă <b>„Ieși”</b>.</div>
-      </details>
     </div>
   </section>
 </div>
@@ -681,11 +1060,12 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
         <h4>Platformă</h4>
         <ul>
           <li><button type="button" class="foot-link" onclick="switchMainView('studio')">Studio de învățat</button></li>
-          <li><button type="button" class="foot-link" onclick="switchMainView('homework')">Ajutor la teme</button></li>
-          <li><button type="button" class="foot-link" onclick="switchMainView('saved')">Lecții salvate</button></li>
-          <li><button type="button" class="foot-link" onclick="switchMainView('saved-hw')">Teme salvate</button></li>
-          <li><button type="button" class="foot-link" onclick="switchMainView('guide-ai')">Ghid Lumen AI</button></li>
-          <li><button type="button" class="foot-link" onclick="switchMainView('help')">Ajutor</button></li>
+          <li><button type="button" class="foot-link" onclick="switchMainView('homework')">Teme &amp; Corector</button></li>
+          <li><button type="button" class="foot-link" onclick="switchMainView('bac')">Bac &amp; Evaluare</button></li>
+          <li><button type="button" class="foot-link" onclick="switchMainView('teacher')">Mod Profesor</button></li>
+          <li><button type="button" class="foot-link" onclick="switchMainView('saved')">Lecții &amp; Teme</button></li>
+          <li><button type="button" class="foot-link" onclick="switchMainView('compete')">Clasament &amp; Orar</button></li>
+          <li><button type="button" class="foot-link" onclick="switchMainView('help')">Ghid &amp; Ajutor</button></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -725,11 +1105,28 @@ button.foot-link:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px;bord
     </div>
   </div>
 </footer>
+<div class="modal-back" id="resultModal" hidden role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+  <div class="modal-card">
+    <h3 id="resultModalTitle">📸 Cardul tău de rezultat</h3>
+    <p class="hint">Descarcă imaginea (format 9:16 pentru Story / TikTok) sau trimite-o prietenilor pe WhatsApp.</p>
+    <canvas id="resultCanvas" width="1080" height="1920"></canvas>
+    <div class="row">
+      <button type="button" class="p" id="resultDownloadBtn">⬇️ Descarcă PNG</button>
+      <button type="button" class="ok-btn" id="resultWaBtn">📤 Trimite pe WhatsApp</button>
+      <button type="button" id="resultCloseBtn">Închide</button>
+    </div>
+  </div>
+</div>
 <script>
 const $=s=>document.querySelector(s);
 let D=null,src='',tab='notes',ci=0,flip=false,deck=[],ans={},tfa={},hist=[],guideHist=[];
-let pod=null,podI=0,playing=false,podRate=1;
+let known=new Set(),masteryRewarded=false;
+let pod=null,podVoice='duo',podAudio=null,podUrl=null,podBusy=false,podErr='',fbOn=false;
 let lastHwAnswer='';
+let sideBusy=false,mistakes=[],playlist=[];
+let panicTimer=null,panicLeft=900,panicRewarded=false;
+let oralHist=[],oralBusy=false,oralDone=false,oralResult=null,oralPersona='prietenos';
+let plState='idle',plIdx=0,plAudio=null,plToken=0;
 
 function showToast(text){
   const old=document.querySelector('.toast');
@@ -742,22 +1139,53 @@ function showToast(text){
 }
 
 // Navigare între tab-urile principale
-function switchMainView(viewName){
+function setHelpSub(sub){
+  document.querySelectorAll('#view-help .subtab').forEach(b=>b.classList.toggle('on',b.dataset.sub===sub));
+  document.querySelectorAll('#view-help .subpanel').forEach(p=>p.classList.toggle('active',p.id==='sub-'+sub));
+  if(sub==='assistant')initGuideChat();
+}
+function setSavedSub(sub){
+  document.querySelectorAll('#view-saved .subtab').forEach(b=>b.classList.toggle('on',b.dataset.saved===sub));
+  document.querySelectorAll('#view-saved .subpanel').forEach(p=>p.classList.toggle('active',p.id==='sub-saved-'+sub));
+}
+function switchMainView(viewName,sub){
+  if(viewName==='saved-hw'){viewName='saved';sub='hw'}
+  if(viewName==='guide-ai'){viewName='help';sub='assistant'}
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===viewName));
   document.querySelectorAll('.view-panel').forEach(p=>p.classList.toggle('active',p.id==='view-'+viewName));
-  if(viewName==='saved')renderSavedLessons();
-  if(viewName==='saved-hw')renderSavedHomeworks();
-  if(viewName==='guide-ai')initGuideChat();
+  if(viewName!=='studio'){
+    if(podAudio&&!podAudio.paused)podAudio.pause();
+    if(fbOn&&window.speechSynthesis){fbOn=false;speechSynthesis.cancel()}
+  }
+  if(viewName!=='saved'&&plAudio&&!plAudio.paused)plAudio.pause();
+  if(viewName==='studio'&&D&&tab==='pod')draw();
+  if(viewName==='saved'){
+    setSavedSub(sub==='mistakes'?'mistakes':'archive');
+    renderSavedLessons();renderSavedHomeworks();renderMistakes();renderPlaylistCard();
+    if(sub==='hw')setTimeout(()=>{const t=$('#savedHwList');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60);
+  }
+  if(viewName==='compete'){
+    renderOrar();renderLbPrefs();loadLeaderboard();
+  }
+  if(viewName==='help'){const k=sub||'faq';setHelpSub(k);if(k==='assistant')initGuideChat()}
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.nav-btn').forEach(btn=>{
   btn.addEventListener('click',()=>switchMainView(btn.dataset.view));
+});
+document.querySelectorAll('#view-help .subtab').forEach(btn=>{
+  btn.addEventListener('click',()=>setHelpSub(btn.dataset.sub));
+});
+document.querySelectorAll('#view-saved .subtab').forEach(btn=>{
+  btn.addEventListener('click',()=>setSavedSub(btn.dataset.saved));
 });
 
 // Progres, Medalii, Lecții salvate & Teme salvate în localStorage
 const STORE='lumen_progress_v2';
 const LESSONS_STORE='lumen_saved_lessons_v1';
 const HW_STORE='lumen_saved_homeworks_v1';
+const MISTAKES_STORE='lumen_mistakes_v1';
+const PLAYLIST_STORE='lumen_playlist_v1';
 
 let progress={xp:0,minutes:0,created:0,streak:0,lastDay:'',name:'',tasks:[]};
 try{
@@ -776,6 +1204,14 @@ try{
   const rawH=JSON.parse(localStorage.getItem(HW_STORE)||'[]');
   if(Array.isArray(rawH))savedHomeworks=rawH;
 }catch{}
+try{
+  const rawM=JSON.parse(localStorage.getItem(MISTAKES_STORE)||'[]');
+  if(Array.isArray(rawM))mistakes=rawM;
+}catch{}
+try{
+  const rawPl=JSON.parse(localStorage.getItem(PLAYLIST_STORE)||'[]');
+  if(Array.isArray(rawPl))playlist=rawPl;
+}catch{}
 
 function saveProgress(){
   try{localStorage.setItem(STORE,JSON.stringify(progress))}catch{}
@@ -793,6 +1229,7 @@ function persistLessons(){
     }catch{}
   }
   updateBadges();
+  renderPlaylistCard();
   queueSync();
 }
 function persistHomeworks(){
@@ -802,9 +1239,19 @@ function persistHomeworks(){
   updateBadges();
   queueSync();
 }
+function persistMistakes(){
+  try{localStorage.setItem(MISTAKES_STORE,JSON.stringify(mistakes))}catch{}
+  updateBadges();
+  queueSync();
+}
+function persistPlaylist(){
+  try{localStorage.setItem(PLAYLIST_STORE,JSON.stringify(playlist))}catch{}
+  queueSync();
+}
 function updateBadges(){
   const elc=$('#savedCount');if(elc)elc.textContent=savedLessons.length;
   const elh=$('#savedHwCount');if(elh)elh.textContent=savedHomeworks.length;
+  const elm=$('#mistakeCount');if(elm)elm.textContent=mistakes.length;
 }
 
 // ===== Cont Google & sincronizare în cloud (progres, lecții, teme) =====
@@ -816,13 +1263,15 @@ function writeLocal(){
   try{localStorage.setItem(STORE,JSON.stringify(progress))}catch{}
   try{localStorage.setItem(LESSONS_STORE,JSON.stringify(savedLessons))}catch{}
   try{localStorage.setItem(HW_STORE,JSON.stringify(savedHomeworks))}catch{}
+  try{localStorage.setItem(MISTAKES_STORE,JSON.stringify(mistakes))}catch{}
+  try{localStorage.setItem(PLAYLIST_STORE,JSON.stringify(playlist))}catch{}
 }
 async function pushCloud(){
   if(!authUser)return;
   if(pushing){ cloudDirty=true; return; }
   pushing=true;
   try{
-    const r=await fetch('/api/account/data',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({progress,lessons:savedLessons,homeworks:savedHomeworks})});
+    const r=await fetch('/api/account/data',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({progress,lessons:savedLessons,homeworks:savedHomeworks,mistakes,playlist})});
     if(r.status===401){ setAuth(null); showToast('Sesiunea a expirat. Conectează-te din nou cu Google.'); return; }
     if(r.status===413){ showToast('Datele salvate depășesc 5 MB și nu au putut fi sincronizate în cont.'); return; }
     if(!r.ok) throw new Error('sync');
@@ -837,13 +1286,19 @@ function mergeList(cloud,local){
   (Array.isArray(local)?local:[]).forEach(x=>{ const k=itemKey(x); if(!seen.has(k)){ seen.add(k); out.push(x); } });
   return out;
 }
+function mergeByKey(cloud,local,keyFn,limit){
+  const out=Array.isArray(cloud)?cloud.slice():[];
+  const seen=new Set(out.map(keyFn));
+  (Array.isArray(local)?local:[]).forEach(x=>{ const k=keyFn(x); if(k&&!seen.has(k)){ seen.add(k); out.push(x); } });
+  return limit&&out.length>limit?out.slice(0,limit):out;
+}
 async function syncFromCloud(){
   try{
     const r=await fetch('/api/account/data',{cache:'no-store'});
     if(!r.ok)return;
     const d=await r.json();
     if(!d.hasData){
-      if(progress.xp||progress.minutes||progress.created||savedLessons.length||savedHomeworks.length) pushCloud(); else markOwner();
+      if(progress.xp||progress.minutes||progress.created||savedLessons.length||savedHomeworks.length||mistakes.length||playlist.length) pushCloud(); else markOwner();
       return;
     }
     let owner=''; try{ owner=localStorage.getItem(OWNER_KEY)||''; }catch(e){}
@@ -853,17 +1308,20 @@ async function syncFromCloud(){
       progress={xp:0,minutes:0,created:0,streak:0,lastDay:'',name:'',tasks:[],...(d.progress||{})};
       savedLessons=Array.isArray(d.lessons)?d.lessons:[];
       savedHomeworks=Array.isArray(d.homeworks)?d.homeworks:[];
+      mistakes=Array.isArray(d.mistakes)?d.mistakes:[];
+      playlist=Array.isArray(d.playlist)?d.playlist:[];
     }else{
       // date de vizitator (sau alt cont) + datele din cont: le păstrăm pe amândouă
       progress={xp:0,minutes:0,created:0,streak:0,lastDay:'',name:'',tasks:[],...progress,...(d.progress||{})};
       savedLessons=mergeList(d.lessons,savedLessons);
       savedHomeworks=mergeList(d.homeworks,savedHomeworks);
+      mistakes=mergeByKey(d.mistakes,mistakes,x=>String((x&&x.q)||'').trim(),300);
+      playlist=mergeByKey(d.playlist,playlist,x=>String((x&&x.id)||''),80);
     }
     if(!Array.isArray(progress.tasks))progress.tasks=[];
-    const extra=!sameOwner&&(savedLessons.length!==(d.lessons||[]).length||savedHomeworks.length!==(d.homeworks||[]).length);
+    const extra=!sameOwner&&(savedLessons.length!==(d.lessons||[]).length||savedHomeworks.length!==(d.homeworks||[]).length||mistakes.length!==(d.mistakes||[]).length||playlist.length!==(d.playlist||[]).length);
     writeLocal(); markOwner(); renderProgress(); updateBadges();
-    if($('#view-saved').classList.contains('active'))renderSavedLessons();
-    if($('#view-saved-hw').classList.contains('active'))renderSavedHomeworks();
+    if($('#view-saved').classList.contains('active')){renderSavedLessons();renderSavedHomeworks();renderMistakes();renderPlaylistCard()}
     if(extra)queueSync();
   }catch(e){}
 }
@@ -918,7 +1376,7 @@ async function initAuth(){
 async function logout(){
   clearTimeout(syncTimer); authUser=null;
   try{ await fetch('/api/auth/logout',{method:'POST'}); }catch(e){}
-  try{ localStorage.removeItem(STORE); localStorage.removeItem(LESSONS_STORE); localStorage.removeItem(HW_STORE); localStorage.removeItem(OWNER_KEY); }catch(e){}
+  try{ localStorage.removeItem(STORE); localStorage.removeItem(LESSONS_STORE); localStorage.removeItem(HW_STORE); localStorage.removeItem(MISTAKES_STORE); localStorage.removeItem(PLAYLIST_STORE); localStorage.removeItem(OWNER_KEY); }catch(e){}
   location.reload();
 }
 $('#logoutBtn').addEventListener('click',logout);
@@ -973,12 +1431,108 @@ async function api(task,extra){
 const build=()=>api('kit');
 const transcribeAI=(rawText)=>api('transcribe',{material:String(rawText||'').slice(0,28000)});
 const reply=(v,tr)=>api('chat',{transcript:tr});
-const DEMO="Fotosinteza este procesul prin care plantele, algele și unele bacterii transformă energia luminii în energie chimică. Ea are loc în cloroplaste, care conțin pigmentul numit clorofilă. Reacțiile dependente de lumină au loc în membranele tilacoidelor: lumina desface apa, eliberând oxigen și producând ATP și NADPH. Ciclul Calvin are loc în stromă și folosește ATP și NADPH pentru a fixa dioxidul de carbon în glucoză, cu ajutorul enzimei RuBisCO. Ecuația generală este 6CO2 + 6H2O + lumină → C6H12O6 + 6O2. Rata fotosintezei depinde de intensitatea luminii, de concentrația de CO2 și de temperatură. Plantele C4 și CAM au adaptări care reduc fotorespirația în climate calde și uscate.";
+const DEMO_SRC="Sistemul nervos coordonează toate funcțiile organismului: primește informații prin receptori, le prelucrează în centrele nervoase și trimite comenzi mușchilor și glandelor. Este format din sistemul nervos central (encefal și măduva spinării) și sistemul nervos periferic (nervi și ganglioni). Neuronul este unitatea structurală și funcțională: are corp celular cu nucleu, dendrite care primesc informația și un axon care transmite impulsul nervos. Legătura dintre doi neuroni se numește sinapsă. Encefalul cuprinde creierul (gândire, memorie, voință), cerebelul (coordonarea mișcărilor și echilibrul) și trunchiul cerebral. Encefalul și măduva spinării sunt protejate de meninge și de lichidul cefalorahidian. Sistemul nervos periferic are 12 perechi de nervi cranieni și 31 de perechi de nervi spinali. Sistemul nervos somatic controlează mișcările voluntare, iar cel vegetativ (autonom) controlează funcțiile involuntare: simpaticul pregătește organismul pentru efort, parasimpaticul îl relaxează. Arcul reflex are cinci componente: receptor, neuron senzitiv, centru nervos, neuron motor și organ efectuator. Reflexele necondiționate sunt înnăscute, iar cele condiționate se formează prin experiență.";
+const DEMO_KIT={
+  title:"Sistemul Nervos",
+  summary:"Sistemul nervos coordonează toate funcțiile organismului: primește informații, le prelucrează și trimite răspunsuri. Este format din sistemul nervos central (encefal și măduva spinării) și sistemul nervos periferic (nervi și ganglioni).",
+  notes:[
+    {h:"Rolul sistemului nervos",points:[
+      "Primește informații din exterior și din interiorul organismului prin receptori.",
+      "Le integrează și le analizează în centrele nervoase.",
+      "Trimite comenzi organelor efectoare: mușchi și glande.",
+      "Asigură relația organismului cu mediul și coordonează activitatea celorlalte sisteme."
+    ]},
+    {h:"Celula nervoasă – neuronul",points:[
+      "Neuronul este unitatea structurală și funcțională a sistemului nervos.",
+      "Are corp celular cu nucleu, dendrite (primesc informația) și axon (transmite impulsul).",
+      "Impulsul nervos este un semnal electric care se propagă de-a lungul axonului.",
+      "Sinapsa este locul de legătură dintre doi neuroni, unde se eliberează neurotransmițători."
+    ]},
+    {h:"Sistemul nervos central (SNC)",points:[
+      "Encefalul este format din creier, cerebel și trunchiul cerebral.",
+      "Creierul este sediul gândirii, memoriei, voinței și al simțurilor conștiente.",
+      "Cerebelul coordonează mișcările și menține echilibrul.",
+      "Măduva spinării conduce impulsurile și este centrul unor reflexe.",
+      "Encefalul și măduva spinării sunt protejate de meninge și de lichidul cefalorahidian."
+    ]},
+    {h:"Sistemul nervos periferic (SNP)",points:[
+      "Este format din nervi cranieni (12 perechi) și nervi spinali (31 de perechi).",
+      "Nervii senzitivi aduc informația spre SNC, iar nervii motori o duc spre organele efectoare.",
+      "Sistemul nervos somatic controlează mișcările voluntare.",
+      "Sistemul nervos vegetativ (autonom) controlează funcțiile involuntare, precum bătăile inimii.",
+      "Simpaticul pregătește organismul pentru efort, iar parasimpaticul îl relaxează."
+    ]},
+    {h:"Reflexul – răspunsul rapid",points:[
+      "Arcul reflex are cinci componente: receptor, neuron senzitiv, centru nervos, neuron motor, organ efectuator.",
+      "Reflexele necondiționate sunt înnăscute (ex. reflexul de retragere a mâinii).",
+      "Reflexele condiționate se formează prin experiență, în cortexul cerebral."
+    ]}
+  ],
+  cards:[
+    {q:"Din ce două părți principale este format sistemul nervos?",a:"Din sistemul nervos central (encefal și măduva spinării) și sistemul nervos periferic (nervi și ganglioni)."},
+    {q:"Care sunt părțile unui neuron?",a:"Corpul celular cu nucleu, dendritele (primesc informația) și axonul (transmite impulsul nervos)."},
+    {q:"Ce rol are cerebelul?",a:"Coordonează mișcările corpului și menține echilibrul."},
+    {q:"Ce este sinapsa?",a:"Locul de legătură dintre doi neuroni, unde se transmit semnalele prin neurotransmițători."},
+    {q:"Ce protejează encefalul și măduva spinării?",a:"Meningele (trei membrane) și lichidul cefalorahidian."},
+    {q:"Câte perechi de nervi cranieni și spinali are omul?",a:"12 perechi de nervi cranieni și 31 de perechi de nervi spinali."},
+    {q:"Care este diferența dintre sistemul nervos somatic și cel vegetativ?",a:"Somaticul controlează mișcările voluntare, iar vegetativul (autonom) controlează funcțiile involuntare, cum ar fi bătăile inimii."},
+    {q:"Care sunt cele cinci componente ale arcului reflex?",a:"Receptorul, neuronul senzitiv, centrul nervos, neuronul motor și organul efectuator."},
+    {q:"Ce face sistemul nervos simpatic?",a:"Pregătește organismul pentru efort sau pericol: crește ritmul cardiac și respirația."},
+    {q:"Ce deosebire este între reflexele necondiționate și cele condiționate?",a:"Cele necondiționate sunt înnăscute, pe când cele condiționate se învață prin experiență, cu participarea cortexului."}
+  ],
+  quiz:[
+    {q:"Unitatea structurală și funcțională a sistemului nervos este:",options:["neuronul","nefrona","miocitul","osteocitul"],answer:0,why:"Neuronul este celula nervoasă care primește, prelucrează și transmite impulsurile nervoase."},
+    {q:"Măduva spinării face parte din:",options:["sistemul nervos periferic","sistemul nervos central","sistemul nervos vegetativ","sistemul endocrin"],answer:1,why:"Împreună cu encefalul, măduva spinării formează sistemul nervos central."},
+    {q:"Ce structură a neuronului primește informația de la alți neuroni?",options:["axonul","dendritele","teaca de mielină","nucleul"],answer:1,why:"Dendritele sunt prelungirile scurte și ramificate care primesc semnalele."},
+    {q:"O funcție importantă a cerebelului este:",options:["controlul senzațiilor","coordonarea mișcărilor și echilibrul","producerea de hormoni","digestia alimentelor"],answer:1,why:"Cerebelul, aflat în spatele trunchiului cerebral, coordonează mișcările și echilibrul."},
+    {q:"Care este centrul multor reflexe necondiționate?",options:["cortexul cerebral","măduva spinării","nervii cranieni","hipofiza"],answer:1,why:"Multe reflexe necondiționate, cum este reflexul de retragere a mâinii, au centrul în măduva spinării."},
+    {q:"Sistemul nervos vegetativ:",options:["depinde de voința noastră","controlează funcțiile involuntare","este format doar din nervi cranieni","nu are legătură cu inima"],answer:1,why:"Autonomul (vegetativ) reglează activități involuntare: bătăile inimii, respirația, digestia."}
+  ],
+  tf:[
+    {s:"Neuronul are un singur axon, care transmite impulsul nervos.",a:true,why:"Axonul este prelungirea lungă care conduce impulsul spre celulele următoare."},
+    {s:"Cerebelul este sediul gândirii și al memoriei.",a:false,why:"Gândirea și memoria se află în cortexul cerebral; cerebelul coordonează mișcările și echilibrul."},
+    {s:"Nervii spinali și nervii cranieni fac parte din sistemul nervos periferic.",a:true,why:"SNP este format din 12 perechi de nervi cranieni și 31 de perechi de nervi spinali."},
+    {s:"Sistemul nervos simpatic încetinește inima și favorizează relaxarea.",a:false,why:"Simpaticul pregătește organismul pentru efort, deci crește frecvența cardiacă; parasimpaticul relaxează."},
+    {s:"Meningele și lichidul cefalorahidian protejează encefalul și măduva spinării.",a:true,why:"Acestea amortizează șocurile și hrănesc țesutul nervos."},
+    {s:"Toate reflexele sunt înnăscute.",a:false,why:"Reflexele condiționate se formează prin experiență, cu ajutorul cortexului cerebral."}
+  ],
+  mindmap:{center:"Sistemul Nervos",branches:[
+    {label:"Rolul",children:["Primește informații prin receptori","Le prelucrează în centre nervoase","Trimite comenzi mușchilor și glandelor"]},
+    {label:"Neuronul",children:["Corp celular cu nucleu","Dendrite – primesc informația","Axon – transmite impulsul","Sinapsa – legătura dintre neuroni"]},
+    {label:"S.N. Central",children:["Encefal: creier, cerebel, trunchi","Măduva spinării","Protejat de meninge și LCR"]},
+    {label:"S.N. Periferic",children:["12 perechi nervi cranieni","31 perechi nervi spinali","Somatic: mișcări voluntare","Vegetativ: funcții involuntare"]},
+    {label:"Arcul reflex",children:["Receptor","Neuron senzitiv","Centru nervos","Neuron motor","Organ efectuator"]}
+  ]},
+  podcast:{title:"Sistemul Nervos, explicat simplu",lines:[
+    {who:"Andrei",text:"Bună! Astăzi descoperim cum funcționează sistemul nervos, adică rețeaua de comandă a organismului."},
+    {who:"Elena",text:"Eu sunt Elena și îți propun să pornim de la celula de bază: neuronul."},
+    {who:"Andrei",text:"Neuronul are un corp celular, dendrite care primesc informația și un axon care o transmite mai departe."},
+    {who:"Elena",text:"Exact! Iar legătura dintre doi neuroni se numește sinapsă."},
+    {who:"Andrei",text:"Sistemul nervos are două mari părți: central și periferic."},
+    {who:"Elena",text:"Cel central cuprinde encefalul și măduva spinării, protejate de meninge și de lichidul cefalorahidian."},
+    {who:"Andrei",text:"În encefal găsim creierul, pentru gândire și memorie, și cerebelul, care ne ține în echilibru."},
+    {who:"Elena",text:"Partea periferică este formată din 12 perechi de nervi cranieni și 31 de perechi de nervi spinali."},
+    {who:"Andrei",text:"Iar când atingi ceva fierbinte și îți tragi mâna instant, funcționează arcul reflex."},
+    {who:"Elena",text:"Receptor, neuron senzitiv, centru nervos, neuron motor și organ efectuator: acestea sunt cele cinci verigi."},
+    {who:"Andrei",text:"Ține minte și că sistemul vegetativ lucrează fără voința noastră, controlând inima și respirația."},
+    {who:"Elena",text:"Pe scurt: neuronul transmite impulsul, creierul gândește, cerebelul coordonează, iar nervii fac legătura cu tot corpul."},
+    {who:"Andrei",text:"Dacă ai reținut asta, ești gata pentru test. Spor la învățat!"}
+  ]}
+};
 const G=()=>{const o=$('#grade');return o.options[o.selectedIndex].text};
 
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 
-$('#demo').onclick=()=>{$('#src').value=DEMO;src=DEMO};
+function loadDemo(){
+  $('#subj').value='bio';$('#grade').value='7';
+  $('#src').value=DEMO_SRC;src=DEMO_SRC;
+  $('#msg').textContent='✨ Exemplu instant încărcat: Biologie – Sistemul Nervos. Notițele, fișele, testul, podcastul și chatul sunt gata, fără să încarci nimic.';
+  renderKitFromAI(DEMO_KIT,true);
+  $('#out').scrollIntoView({behavior:'smooth'});
+  showToast('✨ Exemplu instant încărcat: Sistemul Nervos');
+}
+$('#demo').onclick=loadDemo;
+$('#heroDemo').onclick=loadDemo;
 const lib=u=>new Promise((r,j)=>{const x=document.createElement('script');x.src=u;x.onload=r;x.onerror=j;document.head.append(x)});
 const PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf';
 
@@ -1044,9 +1598,20 @@ function showFiles(files){
 async function renderKitFromAI(data, skipReward){
   D=data;
   if(!skipReward){progress.created++;award(15);}
-  deck=Array.isArray(D.cards)&&D.cards.length?[...D.cards]:[{q:D.title||'Idee principală',a:D.summary||'Notițe generate din fișier.'}];
-  ci=0;flip=false;ans={};tfa={};quizRewarded=false;tfRewarded=false;hist=[];pod=null;podI=0;playing=false;
+  D.cards=Array.isArray(D.cards)?D.cards:[];
+  deck=D.cards.length?D.cards.map((c,i)=>({...c,oid:i})):[{q:D.title||'Idee principală',a:D.summary||'Notițe generate din fișier.',oid:0}];
+  known=new Set();masteryRewarded=false;
+  ci=0;flip=false;ans={};tfa={};quizRewarded=false;tfRewarded=false;hist=[];
+  if(podAudio){podAudio.pause();podAudio=null}
+  if(podUrl){URL.revokeObjectURL(podUrl);podUrl=null}
+  pod=D.podcast&&Array.isArray(D.podcast.lines)&&D.podcast.lines.length?D.podcast:null;
+  podVoice='duo';podBusy=false;podErr='';fbOn=false;
   if(window.speechSynthesis)speechSynthesis.cancel();
+  sideBusy=false;oralHist=[];oralBusy=false;oralDone=false;oralResult=null;
+  if(plAudio&&!plAudio.paused)plAudio.pause();
+  panicStop();panicRewarded=false;
+  const po=$('#panicOut');if(po)po.replaceChildren();
+  const ob=$('#oralBox');if(ob)ob.replaceChildren();
   tab='notes';
   $('#title').textContent=(D.title||'Notițe transcrise')+' · '+($('#subj').value==='auto'?'':$('#subj').selectedOptions[0].text+' · ')+G();
   $('#out').style.display='block';
@@ -1079,7 +1644,7 @@ function saveCurrentLesson(){
   };
   savedLessons.unshift(entry);
   persistLessons();
-  const okMsg='💾 Lecția „'+lessonTitle+'” a fost salvată în tab-ul „Lecții salvate”!';
+  const okMsg='💾 Lecția „'+lessonTitle+'” a fost salvată în tab-ul „Lecții & Teme”!';
   $('#msg').textContent=okMsg;
   showToast(okMsg);
   return true;
@@ -1162,7 +1727,7 @@ function saveCurrentHomework(){
   };
   savedHomeworks.unshift(entry);
   persistHomeworks();
-  showToast('💾 Tema a fost salvată în tab-ul „Teme salvate”!');
+  showToast('💾 Tema a fost salvată în tab-ul „Lecții & Teme”!');
   return true;
 }
 
@@ -1386,60 +1951,232 @@ document.querySelectorAll('.q-chip').forEach(ch=>{
   ch.addEventListener('click',()=>sendGuideMessage(ch.dataset.q));
 });
 
-function draw(){if(tab!=='pod'&&playing){playing=false;if(window.speechSynthesis)speechSynthesis.cancel()}
+function draw(){
+  if(tab!=='pod'&&podAudio&&!podAudio.paused)podAudio.pause();
+  if(tab!=='pod'&&fbOn&&window.speechSynthesis){fbOn=false;speechSynthesis.cancel()}
   const t=$('#tabs');t.replaceChildren();
-  [['notes','Notițe'],['cards','Fișe'],['quiz','Test'],['tf','Adevărat / Fals'],['pod','🎙️ Podcast'],['chat','Chat']].forEach(([k,l])=>{
-    const b=el('button',tab===k?'on':'',l);b.onclick=()=>{tab=k;draw()};t.append(b)});
+  [['notes','Notițe'],['cards','Fișe'],['quiz','Test'],['tf','Adevărat / Fals'],['mind','🧠 Hartă mentală'],['pod','🎙️ Podcast'],['chat','Chat']].forEach(([k,l])=>{
+    const b=el('button',tab===k?'on':'',l);b.type='button';b.onclick=()=>{tab=k;draw()};t.append(b)});
   const p=$('#pane');p.replaceChildren();
-  ({notes,cards,quiz,chat,tf:tfView,pod:podView})[tab](p);
+  const g=document.querySelector('.out-grid');if(g)g.classList.toggle('chat-tab',tab==='chat');
+  ({notes,cards,quiz,chat,tf:tfView,pod:podView,mind:mindView})[tab](p);
+  drawSideChat();
 }
 function notes(p){
   p.append(el('div','sum',D.summary));
   (D.notes||[]).forEach(n=>{const s=el('div','sec');s.append(el('h3','',n.h));const u=el('ul');(n.points||[]).forEach(x=>u.append(el('li','',x)));s.append(u);p.append(s)});
 }
+// Fișe cu repetiție inteligentă: fișele neștiute se întorc la final până ajungi la 100% Stăpânit
+function cardNext(dir){
+  const n=deck.length;if(!n)return;
+  for(let k=0;k<n;k++){
+    const i=((ci+dir*k)%n+n)%n;
+    if(!known.has(deck[i].oid)){ci=i;flip=false;return}
+  }
+  flip=false;
+}
 function cards(p){
+  const total=deck.length;
+  const knownCount=deck.filter(c=>known.has(c.oid)).length;
+  const pct=total?Math.round(knownCount/total*100):0;
+  const m=el('div','mastery'),meta=el('div','mastery-meta');
+  meta.append(el('span','','🎯 Stăpânit: '+pct+'%'),el('span','',knownCount+' / '+total+' fișe'));
+  const bar=el('div','mastery-bar'),fill=el('span');fill.style.width=pct+'%';
+  bar.append(fill);m.append(meta,bar);p.append(m);
+  if(!total)return;
+  if(knownCount===total){
+    if(!masteryRewarded){masteryRewarded=true;award(15);showToast('🎉 100% Stăpânit! Ai câștigat 15 XP.')}
+    const done=el('div','sum','🎉 100% Stăpânit! Ai trecut prin toate cele '+total+' fișe. Repetă-le peste câteva zile ca să rămână în memorie.');
+    const row=el('div','row');
+    const again=el('button','p','🔁 Reia toate fișele');
+    again.type='button';
+    again.onclick=()=>{known=new Set();ci=0;flip=false;draw()};
+    row.append(again,resultBtn('Fișe – 100% Stăpânit',total,total,'Am stăpânit toate cele '+total+' fișe din lecția „'+((D&&D.title)||'Lecția mea')+'”.'));
+    p.append(done,row);return;
+  }
+  if(known.has(deck[ci].oid)){ci=0;cardNext(1)}
   const c=deck[ci];
-  const f=el('div','fc'+(flip?' back':''));f.append(el('div','',flip?c.a:c.q));f.onclick=()=>{flip=!flip;draw()};let x0=0;f.ontouchstart=e=>x0=e.touches[0].clientX;f.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){ci=(ci+(d<0?1:-1)+deck.length)%deck.length;flip=false;draw()}};
+  const f=el('div','fc'+(flip?' back':''));f.append(el('div','',flip?c.a:c.q));
+  f.onclick=()=>{flip=!flip;draw()};
+  let x0=0;f.ontouchstart=e=>x0=e.touches[0].clientX;
+  f.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){ci=(ci+(d<0?1:-1)+total)%total;cardNext(d<0?1:-1);draw()}};
   p.append(f);
+  if(flip){
+    const r=el('div','row');r.style.margin='0 0 14px';
+    const no=el('button','danger','❌ Nu știu încă'),yes=el('button','ok-btn','✅ Știu bine');
+    no.type=yes.type='button';
+    no.onclick=()=>{addMistake({q:c.q,a:c.a,why:'',type:'fișă',lesson:(D&&D.title)||''});flip=false;deck.push(deck.splice(ci,1)[0]);ci=ci%deck.length;cardNext(1);draw()};
+    yes.onclick=()=>{known.add(c.oid);flip=false;if(known.size<total)cardNext(1);draw()};
+    r.append(no,yes);p.append(r);
+  } else {
+    p.append(el('div','hint cards-hint','Atinge fișa ca să vezi răspunsul, apoi spune sincer: o știi sau nu?'));
+  }
   const r=el('div','row');r.style.justifyContent='space-between';
-  const pv=el('button','','←');pv.onclick=()=>{ci=(ci-1+deck.length)%deck.length;flip=false;draw()};
-  const nx=el('button','p','→');nx.onclick=()=>{ci=(ci+1)%deck.length;flip=false;draw()};
-  const sh=el('button','','Amestecă');sh.onclick=()=>{deck.sort(()=>Math.random()-.5);ci=0;flip=false;draw()};
-  const n=el('span','hint',(ci+1)+' / '+deck.length+' · atinge fișa pentru a o întoarce');
+  const pv=el('button','','←');pv.type='button';pv.onclick=()=>{ci=(ci-1+total)%total;cardNext(-1);draw()};
+  const nx=el('button','p','→');nx.type='button';nx.onclick=()=>{ci=(ci+1)%total;cardNext(1);draw()};
+  const sh=el('button','','Amestecă');sh.type='button';sh.onclick=()=>{deck.sort(()=>Math.random()-.5);ci=0;cardNext(1);draw()};
+  const n=el('span','hint',(knownCount+1)+' / '+total+' · de stăpânit: '+(total-knownCount));
   r.append(pv,n,sh,nx);p.append(r);
 }
 
-function hl(){document.querySelectorAll('.pl').forEach((e,k)=>{e.classList.toggle('now',k===podI);if(k===podI)e.scrollIntoView({block:'nearest',behavior:'smooth'})})}
-function speak(i){
-  const ss=window.speechSynthesis;ss.cancel();podI=i;
-  if(i>=pod.lines.length){playing=false;podI=0;draw();return}
-  const l=pod.lines[i],u=new SpeechSynthesisUtterance(l.text),vs=ss.getVoices().filter(v=>/^ro/i.test(v.lang));
-  u.lang='ro-RO';u.rate=podRate;u.pitch=l.who==='Ana'?1.2:.8;
-  if(vs.length)u.voice=vs[(l.who==='Ana'?0:1)%vs.length];
-  u.onend=()=>{if(playing)speak(i+1)};
-  hl();ss.speak(u);
+// ---------- Podcast cu voce naturală (Gemini TTS) ----------
+const fmtTime=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+let podRangesFor=null,podRangesCache=null;
+function podRanges(lines){
+  if(podRangesFor===lines&&podRangesCache)return podRangesCache;
+  let t=0;const a=lines.map(l=>{const s0=t;t+=Math.max(1,(l.text||'').length);return [s0,t]});
+  podRangesFor=lines;podRangesCache=[a,t||1];return podRangesCache;
+}
+function podActiveLine(){
+  if(!podAudio||!pod||!isFinite(podAudio.duration)||!podAudio.duration||!pod.lines.length)return -1;
+  const [ranges,total]=podRanges(pod.lines),pos=(podAudio.currentTime/podAudio.duration)*total;
+  for(let i=0;i<ranges.length;i++)if(pos<=ranges[i][1])return i;
+  return ranges.length-1;
+}
+function podTick(){
+  if(!podAudio||!pod||tab!=='pod')return;
+  const pk=$('#podPlay'),sk=$('#podSeek'),cu=$('#podCur'),du=$('#podDur');
+  if(pk)pk.textContent=podAudio.paused?'▶ Redă':'⏸ Pauză';
+  const dur=isFinite(podAudio.duration)?podAudio.duration:0;
+  if(sk){sk.max=String(Math.max(1,Math.round(dur*10)));sk.value=String(Math.round(podAudio.currentTime*10))}
+  if(cu)cu.textContent=fmtTime(podAudio.currentTime);
+  if(du)du.textContent=dur?fmtTime(dur):'0:00';
+  const cur=podActiveLine();
+  document.querySelectorAll('#podLines .pl').forEach((e,k)=>e.classList.toggle('now',k===cur));
+}
+async function ensureAudio(){
+  if(!pod||!Array.isArray(pod.lines)||!pod.lines.length||podBusy)return;
+  if(podAudio)podAudio.pause();
+  if(plAudio&&!plAudio.paused)plAudio.pause();
+  podBusy=true;podErr='';draw();
+  try{
+    const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'tts',voice:podVoice,lines:pod.lines})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||'Nu am putut genera vocea acum. Încearcă din nou.')}
+    const blob=await r.blob();
+    if(podUrl)URL.revokeObjectURL(podUrl);
+    podUrl=URL.createObjectURL(blob);
+    const a=new Audio(podUrl);
+    a.addEventListener('timeupdate',podTick);
+    a.addEventListener('loadedmetadata',podTick);
+    a.addEventListener('play',podTick);
+    a.addEventListener('pause',podTick);
+    a.addEventListener('ended',podTick);
+    podAudio=a;podBusy=false;
+    if(tab==='pod'){draw();podAudio.play().catch(()=>{})}
+  }catch(e){
+    podBusy=false;podErr=(e&&e.message)||'Nu am putut genera vocea acum. Încearcă din nou.';
+    if(tab==='pod')draw();
+  }
+}
+// Rezervă: dacă Gemini TTS nu e disponibil (ex. limita zilnică gratuită), scriptul poate fi ascultat cu vocea browserului.
+function fbButton(){
+  const f=el('button','',fbOn?'⏹ Oprește lectura':'🔊 Ascultă cu vocea browserului (fără AI)');
+  f.type='button';f.onclick=speakFallback;return f;
+}
+function speakFallback(){
+  const ss=window.speechSynthesis;if(!ss||!pod)return;
+  if(fbOn){fbOn=false;ss.cancel();draw();return}
+  if(podAudio)podAudio.pause();
+  if(plAudio&&!plAudio.paused)plAudio.pause();
+  fbOn=true;const ls=pod.lines;draw();
+  ls.forEach((l,i)=>{
+    const u=new SpeechSynthesisUtterance(l.text);u.lang='ro-RO';u.rate=1;u.pitch=/elena/i.test(l.who)?1.15:.85;
+    u.onstart=()=>{if(!fbOn)return;document.querySelectorAll('#podLines .pl').forEach((e,k)=>e.classList.toggle('now',k===i))};
+    u.onend=()=>{if(i===ls.length-1&&fbOn){fbOn=false;if(tab==='pod')draw()}};
+    ss.speak(u);
+  });
+}
+async function makePodcast(){
+  if(podBusy)return;
+  podBusy=true;podErr='';draw();
+  try{
+    const res=await api('podcast',{voice:podVoice});
+    if(!res||!Array.isArray(res.lines)||!res.lines.length)throw new Error('Scriptul nu a putut fi generat.');
+    pod=res;podBusy=false;
+    await ensureAudio();
+  }catch(e){
+    podBusy=false;podErr=(e&&e.message)||'Nu am putut crea podcastul acum. Încearcă din nou.';
+    if(tab==='pod')draw();
+  }
 }
 function podView(p){
-  if(!window.speechSynthesis)p.append(el('div','hint','Browserul tău nu poate reda voce. Poți totuși citi scriptul.'));
+  p.append(el('div','sum','Lumen AI transformă materialul tău într-un podcast audio cu voci naturale în limba română: Andrei și Elena conversează, iar tu asculți lecția la plimbare sau înainte de test.'));
+  p.append(el('div','pod-label','Alege vocea:'));
+  const vw=el('div','pod-voices');
+  [['duo','🎧 Conversație: Andrei & Elena (Recomandat)'],['elena','🎙️ Elena (Fată)'],['andrei','🎙️ Andrei (Băiat)']].forEach(([v,l])=>{
+    const b=el('button',podVoice===v?'on':'',l);b.type='button';b.disabled=podBusy;
+    b.onclick=()=>{
+      if(podVoice===v)return;
+      const hadAudio=!!podAudio;
+      const duoScript=!!pod&&pod.lines.some(l=>/elena/i.test(l.who))&&pod.lines.some(l=>!/elena/i.test(l.who));
+      podVoice=v;podErr='';
+      if(podAudio){podAudio.pause();podAudio=null}
+      if(fbOn&&window.speechSynthesis){fbOn=false;speechSynthesis.cancel()}
+      // Un script cu o singură voce nu poate deveni conversație dublă: doar atunci îl regenerăm.
+      if(pod&&hadAudio&&v==='duo'&&!duoScript){pod=null;draw();return makePodcast()}
+      draw();
+      if(pod)ensureAudio();
+    };
+    vw.append(b);
+  });
+  p.append(vw);
   if(!pod){
-    p.append(el('div','sum','Lumen AI transformă materialul tău într-o conversație audio între Ana și Mihai, explicată pe nivelul clasei alese. Ascult-o la plimbare sau înainte de test.'));
-    const b=el('button','p','🎙️ Creează podcastul');
-    b.onclick=async()=>{b.disabled=true;b.textContent='Scriu scriptul…';
-      try{pod=await api('podcast');podI=0;draw()}
-      catch(e){b.disabled=false;b.textContent='Nu a mers – încearcă din nou'}};
-    p.append(b);return;
+    const b=el('button','p',podBusy?'⏳ Pregătesc podcastul…':'🎙️ Creează podcastul');
+    b.type='button';b.disabled=podBusy;
+    b.onclick=makePodcast;
+    p.append(b);
+    if(podErr)p.append(el('div','hint','⚠️ '+podErr));
+    return;
   }
   p.append(el('h3','',pod.title||'Podcast'));
-  const c=el('div','ctl'),pp=el('button','p',playing?'⏸ Pauză':'▶ Redă');
-  pp.onclick=()=>{if(playing){playing=false;speechSynthesis.cancel();draw()}else{playing=true;speak(podI);draw()}};
-  const pv=el('button','','⏮');pv.onclick=()=>{podI=Math.max(0,podI-1);playing?speak(podI):hl()};
-  const nx=el('button','','⏭');nx.onclick=()=>{podI=Math.min(pod.lines.length-1,podI+1);playing?speak(podI):hl()};
-  const sp=el('select');[['0.85','0.85×'],['1','1×'],['1.2','1.2×'],['1.4','1.4×']].forEach(([v,l])=>{const o=el('option','',l);o.value=v;if(+v===podRate)o.selected=true;sp.append(o)});
-  sp.onchange=()=>{podRate=+sp.value;if(playing)speak(podI)};
-  c.append(pp,pv,nx,sp);p.append(c);
-  pod.lines.forEach((l,k)=>{const d=el('div','pl');const b=el('b','',l.who+': ');d.append(b,document.createTextNode(l.text));d.onclick=()=>{podI=k;playing=true;speak(k);draw()};p.append(d)});
-  p.append(el('div','hint','Dacă nu auzi voce în română, instalează vocea din setările telefonului sau ale browserului.'));
-  setTimeout(hl,0);
+  if(podBusy){
+    p.append(el('div','hint','🎙️ Generez vocea cu Gemini TTS… durează 30–90 de secunde.'));
+  } else if(!podAudio){
+    const b=el('button','p','🔊 Generează vocea');
+    b.type='button';b.onclick=()=>ensureAudio();
+    p.append(b);
+    if(podErr){
+      p.append(el('div','hint','⚠️ '+podErr));
+      if(window.speechSynthesis){const r=el('div','row');r.append(fbButton());p.append(r)}
+    }
+  } else {
+    const row=el('div','pod-player');
+    const pp=el('button','p','▶ Redă');pp.id='podPlay';pp.type='button';
+    pp.onclick=()=>{
+      if(podAudio.paused){if(podAudio.ended)podAudio.currentTime=0;podAudio.play().catch(()=>{})}
+      else podAudio.pause();
+    };
+    row.append(pp);
+    [1,1.25,1.5].forEach(v=>{
+      const b=el('button',Math.abs(podAudio.playbackRate-v)<0.01?'on rate-btn':'rate-btn',v===1?'1x':(v===1.25?'1.25x':'1.5x'));
+      b.type='button';
+      b.setAttribute('aria-label','Viteză '+v+'x');
+      b.onclick=()=>{podAudio.playbackRate=v;draw()};
+      row.append(b);
+    });
+    p.append(row);
+    const bar=el('div','pod-bar'),sk=el('input');
+    sk.type='range';sk.id='podSeek';sk.min='0';sk.max='100';sk.step='1';sk.value='0';sk.setAttribute('aria-label','Derulare podcast');
+    sk.oninput=()=>{if(podAudio&&isFinite(podAudio.duration))podAudio.currentTime=(+sk.value)/10};
+    const cu=el('span','pod-time','0:00');cu.id='podCur';const du=el('span','pod-time','0:00');du.id='podDur';
+    bar.append(sk,cu,el('span','pod-time','/'),du);p.append(bar);
+    if(podErr)p.append(el('div','hint','⚠️ '+podErr));
+    p.append(el('div','hint','Poți da click pe orice replică pentru a sări la ea. Viteza: 1x / 1.25x / 1.5x.'));
+  }
+  const [ranges,total]=podRanges(pod.lines);
+  const lines=el('div');lines.id='podLines';
+  pod.lines.forEach((l,k)=>{
+    const d=el('div','pl');
+    d.append(el('b','',(l.who||'Narator')+': '),document.createTextNode(l.text));
+    d.onclick=()=>{
+      if(!podAudio||!isFinite(podAudio.duration)||!podAudio.duration)return;
+      podAudio.currentTime=podAudio.duration*((ranges[k][0]+ranges[k][1])/2)/total;
+      podAudio.play().catch(()=>{});podTick();
+    };
+    lines.append(d);
+  });
+  p.append(lines);
+  setTimeout(podTick,0);
 }
 function tfView(p){
   const T=D.tf||[];
@@ -1450,7 +2187,7 @@ function tfView(p){
     [[true,'Adevărat'],[false,'Fals']].forEach(([v,l])=>{
       const b=el('button','opt',l);b.style.flex='1';b.style.width='auto';
       if(tfa[i]!=null){b.disabled=true;if(v===x.a)b.classList.add('ok');else if(v===tfa[i])b.classList.add('bad')}
-      b.onclick=()=>{tfa[i]=v;draw()};r.append(b)});
+      b.onclick=()=>{tfa[i]=v;if(v!==x.a)addMistake({q:x.s,a:x.a?'Adevărat':'Fals',why:x.why||'',type:'adevărat/fals',lesson:(D&&D.title)||''});draw()};r.append(b)});
     w.append(r);if(tfa[i]!=null)w.append(el('div','why',(tfa[i]===x.a?'Corect. ':'Greșit. ')+x.why));p.append(w)});
   const dn=Object.keys(tfa).length,ok=T.filter((x,i)=>tfa[i]===x.a).length;
   if(T.length===Object.keys(tfa).length&&!tfRewarded&&T.length){tfRewarded=true;award(5+ok)}
@@ -1465,14 +2202,20 @@ function quiz(p){
     q.options.forEach((o,j)=>{
       const b=el('button','opt',o);
       if(ans[i]!=null){b.disabled=true;if(j===q.answer)b.classList.add('ok');else if(j===ans[i])b.classList.add('bad')}
-      b.onclick=()=>{ans[i]=j;draw()};w.append(b)});
+      b.onclick=()=>{ans[i]=j;if(j!==q.answer)addMistake({q:q.q,a:q.options[q.answer],why:q.why||'',type:'test',lesson:(D&&D.title)||''});draw()};w.append(b)});
     if(ans[i]!=null)w.append(el('div','why',q.why));
     p.append(w)});
   const done=Object.keys(ans).length,ok=Q.filter((q,i)=>ans[i]===q.answer).length;
   if(done===Q.length&&!quizRewarded){quizRewarded=true;award(10+ok*2)}
   const s=el('div','sum',done<Q.length?'Ai răspuns la '+done+' din '+Q.length:'Scor: '+ok+' / '+Q.length+(ok===Q.length?' – perfect!':' – repetă punctele slabe cu fișele.'));
   p.append(s);
-  if(done){const r=el('button','','Reia testul');r.onclick=()=>{ans={};draw()};p.append(r)}
+  if(done){
+    const r=el('div','row');
+    const again=el('button','','Reia testul');again.type='button';again.onclick=()=>{ans={};draw()};
+    r.append(again);
+    if(done===Q.length)r.append(resultBtn('Test de practică',ok,Q.length,ok===Q.length?'Am luat punctaj maxim la testul din lecția „'+((D&&D.title)||'Lecția mea')+'”!':'Am făcut testul din lecția „'+((D&&D.title)||'Lecția mea')+'”.'));
+    p.append(r);
+  }
 }
 $('#assessmentBtn').onclick=()=>{
  if(!D){$('#assessment').textContent='Generează mai întâi un set de studiu.';return}
@@ -1493,33 +2236,733 @@ $('#assessmentBtn').onclick=()=>{
  if(!qs.length){root.textContent='Apasă „Generează cu Lumen AI” pentru a crea întrebări de evaluare.';return}
  root.append(el('p','hint','Nivel: '+level+' · '+qs.length+' întrebări. Răspunsurile scrise sunt pentru autoevaluare.'));
  qs.forEach((item,i)=>{const w=el('div','q');w.append(el('p','',(i+1)+'. '+(item.type==='mc'?item.q.q:item.type==='tf'?item.q.s:item.q)));
- if(item.type==='mc'){item.q.options.forEach((o,j)=>{const b=el('button','opt',o);b.onclick=()=>{if(w.dataset.done)return;w.dataset.done='1';answered++;if(j===item.q.answer){score++;b.classList.add('ok')}else{b.classList.add('bad')}w.append(el('div','why',item.q.why));finish()};w.append(b)})}
- else if(item.type==='tf'){[[true,'Adevărat'],[false,'Fals']].forEach(([v,l])=>{const b=el('button','opt',l);b.onclick=()=>{if(w.dataset.done)return;w.dataset.done='1';answered++;if(v===item.q.a){score++;b.classList.add('ok')}else{b.classList.add('bad')}w.append(el('div','why',item.q.why));finish()};w.append(b)})}
+ if(item.type==='mc'){item.q.options.forEach((o,j)=>{const b=el('button','opt',o);b.onclick=()=>{if(w.dataset.done)return;w.dataset.done='1';answered++;if(j===item.q.answer){score++;b.classList.add('ok')}else{b.classList.add('bad');addMistake({q:item.q.q,a:item.q.options[item.q.answer],why:item.q.why||'',type:'evaluare',lesson:(D&&D.title)||''})}w.append(el('div','why',item.q.why));finish()};w.append(b)})}
+ else if(item.type==='tf'){[[true,'Adevărat'],[false,'Fals']].forEach(([v,l])=>{const b=el('button','opt',l);b.onclick=()=>{if(w.dataset.done)return;w.dataset.done='1';answered++;if(v===item.q.a){score++;b.classList.add('ok')}else{b.classList.add('bad');addMistake({q:item.q.s,a:item.q.a?'Adevărat':'Fals',why:item.q.why||'',type:'evaluare',lesson:(D&&D.title)||''})}w.append(el('div','why',item.q.why));finish()};w.append(b)})}
  else {const ta=el('textarea');ta.placeholder='Scrie răspunsul cu propriile cuvinte…';const b=el('button','p','Verifică răspunsul');b.onclick=()=>{if(w.dataset.done||!ta.value.trim())return;w.dataset.done='1';answered++;w.append(el('div','why','Răspuns-model: '+item.a+' — compară cu răspunsul tău.'));b.disabled=true;finish()};w.append(ta,b)}root.append(w)});
- function finish(){if(answered===qs.length){root.append(el('div','sum',level==='examen'?'Ai parcurs Examenul Final: toate întrebările au fost cu răspuns scris și autoevaluare.':'Ai parcurs evaluarea: '+score+' răspunsuri grilă/adevărat-fals corecte. Răspunsurile scrise se autoevaluează.'));award(10+score*2)}}
+ function finish(){if(answered===qs.length){root.append(el('div','sum',level==='examen'?'Ai parcurs Examenul Final: toate întrebările au fost cu răspuns scris și autoevaluare.':'Ai parcurs evaluarea: '+score+' răspunsuri grilă/adevărat-fals corecte. Răspunsurile scrise se autoevaluează.'));const rr=el('div','row');rr.append(resultBtn(level==='examen'?'Examen Final':'Evaluare',level==='examen'?null:score,level==='examen'?null:answered,level==='examen'?'Am parcurs Examenul Final cu răspuns scris la „'+((D&&D.title)||'Lecția mea')+'”.':'Am parcurs evaluarea la „'+((D&&D.title)||'Lecția mea')+'”.'));root.append(rr);award(10+score*2)}}
 };
 
-function chat(p){
-  const log=el('div');log.id='log';
+// ---------- Caietul de Greșeli ----------
+function addMistake(m){
+  if(!m||!m.q)return;
+  const q=String(m.q).trim();if(!q)return;
+  const entry={q,a:String(m.a||''),why:String(m.why||''),type:m.type||'exercițiu',lesson:m.lesson||'',date:new Date().toLocaleString('ro-RO',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  mistakes=mistakes.filter(x=>String(x.q||'').trim()!==q);
+  mistakes.unshift(entry);
+  if(mistakes.length>300)mistakes.length=300;
+  persistMistakes();
+  const v=$('#view-saved');
+  if(v&&v.classList.contains('active')&&$('#sub-saved-mistakes')&&$('#sub-saved-mistakes').classList.contains('active'))renderMistakes();
+}
+function renderMistakes(){
+  const box=$('#mistakesList');if(!box)return;
+  box.replaceChildren();updateBadges();
+  if(!mistakes.length){box.append(el('p','hint','Nu ai greșeli în caiet încă. Când greșești o fișă („❌ Nu știu încă”), o întrebare de test sau o afirmație adevărat/fals, apare automat aici cu răspunsul corect și explicația.'));return}
+  mistakes.forEach((m,idx)=>{
+    const c=el('div','mistake-card');
+    c.append(el('div','saved-meta',(m.type||'greșeală')+(m.lesson?' · '+m.lesson:'')+(m.date?' · '+m.date:'')));
+    c.append(el('div','mistake-q',m.q));
+    if(m.a)c.append(el('div','mistake-a','✅ Răspuns corect: '+m.a));
+    if(m.why)c.append(el('div','mistake-why','💡 '+m.why));
+    const row=el('div','row');
+    const ok=el('button','ok-btn','✅ Am învățat-o');ok.type='button';
+    ok.onclick=()=>{mistakes.splice(idx,1);persistMistakes();renderMistakes();showToast('💪 Greșeala a fost ștearsă din caiet.')};
+    row.append(ok);c.append(row);box.append(c);
+  });
+}
+$('#clearMistakesBtn').onclick=()=>{
+  if(!mistakes.length)return;
+  if(!confirm('Ștergi toate greșelile din caiet?'))return;
+  mistakes=[];persistMistakes();renderMistakes();showToast('🗑️ Caietul de greșeli a fost golit.');
+};
+
+// ---------- Hartă mentală (SVG, fără dependențe) ----------
+function mmEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function mmCut(s,n){s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s}
+function mindData(){
+  const mm=D&&D.mindmap;
+  if(mm&&Array.isArray(mm.branches)&&mm.branches.length)return {center:mm.center||D.title||'Lecția',branches:mm.branches.filter(b=>b&&b.label).map(b=>({label:String(b.label),children:(Array.isArray(b.children)?b.children:[]).map(String)}))};
+  const branches=(D&&Array.isArray(D.notes)?D.notes:[]).map(n=>({label:String(n.h||'Idee'),children:(Array.isArray(n.points)?n.points:[]).slice(0,3).map(p=>mmCut(p,42))}));
+  return {center:(D&&D.title)||'Lecția',branches};
+}
+function mindSVG(mm){
+  const W=1200,H=760,cx=600,cy=380,rx=415,ry=292,N=Math.max(1,mm.branches.length),bw=232;
+  const parts=['<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Hartă mentală: '+mmEsc(mm.center)+'" xmlns="http://www.w3.org/2000/svg">',
+    '<defs><linearGradient id="mmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>'];
+  const nodes=[];
+  for(let i=0;i<N;i++){
+    const b=mm.branches[i],a=-Math.PI/2+(i*2*Math.PI)/N;
+    const bx=cx+Math.cos(a)*rx,by=cy+Math.sin(a)*ry;
+    const kids=(b.children||[]).slice(0,4);
+    const bh=44+kids.length*20+(kids.length?8:0);
+    nodes.push({x:Math.max(10,Math.min(W-bw-10,bx-bw/2)),y:Math.max(10,Math.min(H-bh-10,by-bh/2)),w:bw,h:bh});
+  }
+  nodes.forEach(n=>{
+    const ex=n.x+n.w/2,ey=n.y+n.h/2,mx=(cx+ex)/2,my=(cy+ey)/2;
+    parts.push('<path d="M '+cx+' '+cy+' Q '+mx+' '+my+' '+ex+' '+ey+'" fill="none" stroke="rgba(168,85,247,.55)" stroke-width="3" stroke-linecap="round"/>');
+  });
+  const cLabel=mmCut(mm.center,34);
+  const cl=cLabel.length>18?[cLabel.slice(0,Math.ceil(cLabel.length/2)).trim(),cLabel.slice(Math.ceil(cLabel.length/2)).trim()]:[cLabel];
+  parts.push('<rect x="'+(cx-125)+'" y="'+(cy-44)+'" width="250" height="88" rx="22" fill="url(#mmg)"/>');
+  cl.forEach((t,i)=>parts.push('<text x="'+cx+'" y="'+(cy-6+i*24+(cl.length===1?10:0))+'" text-anchor="middle" fill="#fff" font-family="Figtree,system-ui,sans-serif" font-size="19" font-weight="700">'+mmEsc(t)+'</text>'));
+  nodes.forEach((n,i)=>{
+    const b=mm.branches[i];
+    parts.push('<g><title>'+mmEsc(b.label)+'</title>');
+    parts.push('<rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="16" fill="#181023" stroke="#7c3aed" stroke-width="1.6"/>');
+    parts.push('<rect x="'+n.x+'" y="'+n.y+'" width="6" height="'+n.h+'" rx="3" fill="#a855f7"/>');
+    parts.push('<text x="'+(n.x+18)+'" y="'+(n.y+27)+'" fill="#fff" font-family="Figtree,system-ui,sans-serif" font-size="15" font-weight="700">'+mmEsc(mmCut(b.label,26))+'</text>');
+    (b.children||[]).slice(0,4).forEach((k,j)=>{
+      const ty=n.y+50+j*20;
+      parts.push('<circle cx="'+(n.x+23)+'" cy="'+(ty-4)+'" r="2.6" fill="#c4b5fd"/>');
+      parts.push('<text x="'+(n.x+33)+'" y="'+ty+'" fill="#d8cfee" font-family="Figtree,system-ui,sans-serif" font-size="12.5">'+mmEsc(mmCut(k,34))+'</text>');
+    });
+    parts.push('</g>');
+  });
+  parts.push('</svg>');
+  return parts.join('');
+}
+function mindView(p){
+  if(!D)return;
+  const mm=mindData();
+  if(!mm.branches.length){p.append(el('div','hint','Harta mentală apare după ce generezi lecția. Apasă „Generează cu Lumen AI”.'));return}
+  p.append(el('div','sum','🧠 Harta mentală a lecției: ideea centrală, ramurile principale și subideile esențiale — vizual, dintr-o privire.'));
+  const w=el('div','mm-wrap');w.innerHTML=mindSVG(mm);p.append(w);
+}
+
+// ---------- Card de rezultat 9:16 (1080×1920) ----------
+let resultShareText='';
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function wrapText(ctx,text,x,y,maxW,lh,maxLines){
+  const words=String(text||'').split(/\s+/).filter(Boolean);let line='',lines=0;
+  for(const w of words){
+    const t=line?line+' '+w:w;
+    if(ctx.measureText(t).width>maxW&&line){
+      ctx.fillText(line,x,y);y+=lh;lines++;line=w;
+      if(maxLines&&lines>=maxLines-1){ctx.fillText(line,x,y);return y+lh}
+    }else line=t;
+  }
+  if(line&&(!maxLines||lines<maxLines)){ctx.fillText(line,x,y);y+=lh}
+  return y;
+}
+function drawResultCard(o){
+  const cv=$('#resultCanvas'),ctx=cv.getContext('2d'),W=1080,H=1920,F='Figtree, Segoe UI, Arial, sans-serif';
+  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b0714');g.addColorStop(.55,'#1c1230');g.addColorStop(1,'#07060c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const glow=ctx.createRadialGradient(W/2,520,40,W/2,520,640);glow.addColorStop(0,'rgba(139,92,246,.5)');glow.addColorStop(1,'rgba(139,92,246,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=2;ctx.strokeRect(46,46,W-92,H-92);
+  ctx.textAlign='center';
+  ctx.fillStyle='#fff';ctx.font='800 72px '+F;ctx.fillText('Lumen',W/2-46,190);
+  ctx.fillStyle='#a855f7';ctx.fillText('AI',W/2+150,190);
+  ctx.fillStyle='#c4b5fd';ctx.font='600 28px "JetBrains Mono", Consolas, monospace';ctx.fillText('STUDIO DE ÎNVĂȚAT · CLASELE V–XII',W/2,250);
+  const cardX=90,cardY=340,cardW=W-180,cardH=1040;
+  ctx.fillStyle='rgba(255,255,255,.055)';roundRect(ctx,cardX,cardY,cardW,cardH,54);ctx.fill();
+  ctx.strokeStyle='rgba(168,85,247,.55)';ctx.lineWidth=3;roundRect(ctx,cardX,cardY,cardW,cardH,54);ctx.stroke();
+  ctx.fillStyle='#c4b5fd';ctx.font='700 34px "JetBrains Mono", Consolas, monospace';ctx.fillText(String(o.kicker||'REZULTATUL MEU').toUpperCase(),W/2,cardY+92);
+  const big=o.score==null?'✓':String(Math.round(Number(o.score)*10)/10);
+  ctx.font='800 230px '+F;
+  const bigGrad=ctx.createLinearGradient(W/2-260,0,W/2+260,0);bigGrad.addColorStop(0,'#c4b5fd');bigGrad.addColorStop(.5,'#fff');bigGrad.addColorStop(1,'#a855f7');
+  ctx.fillStyle=bigGrad;ctx.fillText(big,W/2,cardY+345);
+  if(o.score!=null&&o.total!=null){ctx.fillStyle='#d8cfee';ctx.font='600 52px '+F;ctx.fillText('din '+o.total,W/2,cardY+432)}
+  const pct=o.score!=null&&o.total?Math.max(0,Math.min(1,Number(o.score)/Number(o.total))):1;
+  const barX=cardX+80,barY=cardY+492,barW=cardW-160,barH=24;
+  ctx.fillStyle='rgba(255,255,255,.1)';roundRect(ctx,barX,barY,barW,barH,12);ctx.fill();
+  const bg=ctx.createLinearGradient(barX,0,barX+barW,0);bg.addColorStop(0,'#7c3aed');bg.addColorStop(1,'#c084fc');ctx.fillStyle=bg;roundRect(ctx,barX,barY,Math.max(barH,barW*pct),barH,12);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='800 56px '+F;ctx.textAlign='center';
+  let y=wrapText(ctx,mmCut(o.title||'Lecția mea',72),W/2,cardY+640,cardW-140,72,2);
+  ctx.fillStyle='#d8cfee';ctx.font='500 40px '+F;
+  wrapText(ctx,mmCut(o.msg||'',130),W/2,Math.min(Math.max(y+10,cardY+750),cardY+840),cardW-160,56,3);
+  const dy=H-300;
+  ctx.fillStyle='rgba(139,92,246,.2)';roundRect(ctx,W/2-340,dy-62,680,104,52);ctx.fill();
+  ctx.strokeStyle='rgba(168,85,247,.7)';ctx.lineWidth=2;roundRect(ctx,W/2-340,dy-62,680,104,52);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='700 42px "JetBrains Mono", Consolas, monospace';ctx.fillText('invatalumen.dpdns.org',W/2,dy+4);
+  ctx.fillStyle='#a99fc4';ctx.font='500 34px '+F;ctx.fillText('Gratuit · fără paywall · făcut pentru elevi',W/2,H-190);
+  ctx.textAlign='left';
+}
+function openResultCard(o){
+  resultShareText='Am obținut '+((o.score==null?'✓':(Math.round(Number(o.score)*10)/10))+(o.total!=null?'/'+o.total:''))+' la „'+(o.title||'Lumen AI')+'” pe Lumen AI! Învață și tu gratuit: https://invatalumen.dpdns.org';
+  drawResultCard(o);
+  $('#resultModal').hidden=false;document.body.style.overflow='hidden';
+}
+function closeResultCard(){const m=$('#resultModal');if(m)m.hidden=true;document.body.style.overflow=''}
+function resultBtn(kicker,score,total,msg,title){
+  const b=el('button','ok-btn','📸 Creează Cardul de rezultat (9:16)');b.type='button';
+  b.onclick=()=>openResultCard({kicker,score,total,msg,title:(title||(D&&D.title)||'Lecția mea')});
+  return b;
+}
+function resultFile(){return new Promise(res=>{try{$('#resultCanvas').toBlob(b=>res(b),'image/png')}catch(e){res(null)}})}
+$('#resultCloseBtn').onclick=closeResultCard;
+$('#resultModal').addEventListener('click',e=>{if(e.target.id==='resultModal')closeResultCard()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResultCard()});
+$('#resultDownloadBtn').onclick=async()=>{
+  const b=await resultFile();if(!b){showToast('Nu am putut crea imaginea.');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lumen-rezultat.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  showToast('⬇️ Cardul a fost descărcat.');
+};
+$('#resultWaBtn').onclick=async()=>{
+  const text=resultShareText;
+  try{
+    const bl=await resultFile(),f=bl?new File([bl],'lumen-rezultat.png',{type:'image/png'}):null;
+    if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){
+      try{await navigator.share({files:[f],title:'Rezultatul meu pe Lumen AI',text});return}
+      catch(err){if(err&&err.name==='AbortError')return}
+    }
+  }catch(e){}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+};
+
+// ---------- Chat cu lecția (tab + panou lateral pe ecrane mari) ----------
+function chatChips(){
+  const c=el('div','quick-chips');
+  [['Explică mai simplu','Explică această lecție mai simplu, ca pentru un copil.'],['Dă-mi un exemplu','Dă-mi un exemplu concret din viața de zi cu zi pentru această lecție.'],['Testează-mă','Testează-mă cu 3 întrebări despre lecție.'],['Rezumă în 3 idei','Rezumă lecția în 3 idei esențiale.']].forEach(([l,q])=>{
+    const b=el('button','',l);b.type='button';b.onclick=()=>sendChat(q);c.append(b);
+  });
+  return c;
+}
+function buildChatBox(side){
+  const wrap=el('div','');
+  wrap.append(chatChips());
+  const log=el('div','');log.id=side?'sideLog':'log';
   if(!hist.length)log.append(el('div','m a','Întreabă-mă orice despre material – îți explic, îți dau exemple sau te testez.'));
   hist.forEach(m=>log.append(el('div','m '+(m.role==='user'?'u':'a'),m.content)));
-  p.append(log);
-  const f=el('div','chat'),i=el('input');i.placeholder='ex. Explică simplu ciclul Calvin';
-  const b=el('button','p','Trimite');
-  const send=async()=>{
-    const v=i.value.trim();if(!v)return;
-    hist.push({role:'user',content:v});i.value='';b.disabled=true;
-    log.append(el('div','m u',v));const th=el('div','m a','Mă gândesc…');log.append(th);log.scrollTop=1e5;
-    const tr=hist.map(m=>(m.role==='user'?'Student: ':'Tutor: ')+m.content).join('\n');
-    try{
-      const r=await reply(v,tr);
-      hist.push({role:'assistant',content:r});th.textContent=r;
-    }catch(e){th.textContent='Scuze, nu a mers. Încearcă din nou.';hist.pop()}
-    b.disabled=false;log.scrollTop=1e5;
-  };
-  b.onclick=send;i.onkeydown=e=>{if(e.key==='Enter')send()};
-  f.append(i,b);p.append(f);
+  if(sideBusy)log.append(el('div','m a','Mă gândesc…'));
+  wrap.append(log);
+  const f=el('div','chat'),i=el('input');i.placeholder=side?'Întreabă lecția…':'ex. Explică simplu ciclul Calvin';i.setAttribute('aria-label','Întreabă lecția');
+  i.onkeydown=e=>{if(e.key==='Enter')sendChat(i.value)};
+  const b=el('button','p','Trimite');b.type='button';b.disabled=sideBusy;b.onclick=()=>sendChat(i.value);
+  f.append(i,b);wrap.append(f);
+  setTimeout(()=>{log.scrollTop=1e5},0);
+  return wrap;
 }
+function chat(p){p.append(buildChatBox(false));}
+function drawSideChat(){
+  const box=$('#sideChat');if(!box)return;
+  box.replaceChildren();
+  if(!D)return;
+  box.append(el('h3','','💬 Întreabă lecția'));
+  box.append(el('p','hint','Chatul răspunde doar pe baza acestei lecții. Butoanele rapide pornesc conversația cu un click.'));
+  box.append(buildChatBox(true));
+}
+async function sendChat(text){
+  const v=String(text||'').trim();if(!v||sideBusy||!D)return;
+  sideBusy=true;hist.push({role:'user',content:v});
+  const side=$('#sideLog');if(side)side.append(el('div','m u',v));
+  if(side)side.scrollTop=1e5;
+  if(tab==='chat')draw();
+  const tr=hist.map(m=>(m.role==='user'?'Student: ':'Tutor: ')+m.content).join('\n');
+  const material=(src||'').trim()||JSON.stringify({title:D.title,summary:D.summary,notes:D.notes});
+  try{
+    const r=await api('chat',{material:material.slice(0,28000),transcript:tr});
+    hist.push({role:'assistant',content:r});
+  }catch(e){hist.push({role:'assistant',content:'Scuze, nu a mers. Încearcă din nou.'});}
+  sideBusy=false;
+  drawSideChat();
+  if(tab==='chat')draw();
+  const sl=$('#sideLog');if(sl)sl.scrollTop=1e5;
+  const ml=$('#log');if(ml)ml.scrollTop=1e5;
+}
+
+// ---------- Distribuire pe WhatsApp & traducătorul limbajului de profesor ----------
+$('#shareLessonBtn').onclick=()=>{
+  if(!D){showToast('Încarcă sau generează o lecție mai întâi.');return}
+  const lines=['📚 '+D.title+' — rezumat pe Lumen AI',(D.summary||'').slice(0,280),'','Învață lecția gratuit (notițe, fișe, test, podcast): https://invatalumen.dpdns.org'].join('\n');
+  window.open('https://wa.me/?text='+encodeURIComponent(lines),'_blank','noopener');
+};
+async function makeDecodor(){
+  const out=$('#decOut'),btn=$('#decBtn'),frag=$('#decText').value.trim();
+  if(frag.length<10){out.hidden=false;out.replaceChildren(el('div','hint','⚠️ Lipește un fragment mai lung (minim 10 caractere).'));return}
+  btn.disabled=true;btn.textContent='Traduc…';out.hidden=false;out.replaceChildren(el('div','hint','🧑‍🏫 Traduc în limbaj simplu…'));
+  try{
+    const r=await api('decodor',{material:frag});
+    out.replaceChildren();
+    if(r.simplu)out.append(el('h4','','💬 Pe scurt'),el('p','',r.simplu));
+    const termeni=Array.isArray(r.termeni)?r.termeni:[];
+    if(termeni.length){out.append(el('h4','','📖 Termeni grei traduși'));const ul=el('ul');termeni.forEach(t=>{const li=el('li');li.append(el('b','',(t.termen||'')+': '),document.createTextNode(t.explicatie||''));ul.append(li)});out.append(ul)}
+    if(r.analogie)out.append(el('h4','','🧩 Analogie din viața de zi cu zi'),el('p','',r.analogie));
+    if(r.exemplu)out.append(el('h4','','✏️ Exemplu concret'),el('p','',r.exemplu));
+    const ret=Array.isArray(r.de_retinut)?r.de_retinut:[];
+    if(ret.length){out.append(el('h4','','📌 De reținut'));const ul=el('ul');ret.forEach(x=>ul.append(el('li','',x)));out.append(ul)}
+    if(!out.children.length)out.append(el('div','hint','Nu am primit o explicație. Încearcă din nou.'));
+  }catch(e){out.replaceChildren(el('div','hint','⚠️ '+(e&&e.message?e.message:'Nu am putut traduce acum. Încearcă din nou.')))}
+  btn.disabled=false;btn.textContent='🧑‍🏫 Tradu în limbaj simplu';
+}
+$('#decBtn').onclick=makeDecodor;
+
+// ---------- Panic Mode 15 minute ----------
+function fmtMMSS(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function panicRenderTimer(){const t=$('#panicTimer');if(t)t.textContent=fmtMMSS(panicLeft)}
+function panicStop(){if(panicTimer){clearInterval(panicTimer);panicTimer=null}}
+function startPanic(){
+  const root=$('#panicOut');if(!root)return;
+  if(!D){root.replaceChildren(el('div','hint','⚠️ Nu ai încă o lecție încărcată. Mergi în Studio, lipește notițele sau apasă „✨ Încearcă un exemplu instant”, apoi revino aici.'));return}
+  panicStop();panicLeft=900;panicRewarded=false;root.replaceChildren();
+  const mm=el('div','sum');
+  const timer=el('div','timer','15:00');timer.id='panicTimer';timer.style.fontSize='2.6rem';timer.style.margin='6px 0';
+  mm.append(el('div','','🚨 Plan de urgență pentru: '+(D.title||'lecția curentă')),timer);
+  const row=el('div','row');row.style.justifyContent='center';
+  const go=el('button','p','▶ Pornește cronometrul');go.type='button';
+  go.onclick=()=>{
+    if(panicTimer){panicStop();go.textContent='▶ Continuă cronometrul';return}
+    go.textContent='⏸ Pauză';
+    panicTimer=setInterval(()=>{panicLeft--;panicRenderTimer();if(panicLeft<=0){panicStop();go.textContent='▶ Pornește cronometrul';showToast('⏰ Timpul a expirat! Respiră adânc — știi mai mult decât crezi.')}},1000);
+  };
+  row.append(go);mm.append(row);root.append(mm);
+  const ess=el('div','paper');ess.append(el('h4','','⚡ Esențialul în 60 de secunde'));
+  const ul=el('ul');
+  if(D.summary)ul.append(el('li','',D.summary));
+  (D.notes||[]).slice(0,5).forEach(n=>{const p=(n.points||[])[0];if(p)ul.append(el('li','',String(n.h||'')+': '+p))});
+  if(!ul.children.length)ul.append(el('li','','Reia notițele și fișele din tab-ul Studio.'));
+  ess.append(ul);root.append(ess);
+  const trap=el('div','paper');trap.append(el('h4','','⚠️ Capcane frecvente'));
+  const ul2=el('ul');let traps=0;
+  (D.tf||[]).forEach(t=>{if(t.a===false&&traps<3){ul2.append(el('li','',t.s+' → FALS: '+(t.why||'')));traps++}});
+  (D.quiz||[]).forEach(q=>{if(traps<5&&q.options&&q.why){ul2.append(el('li','',q.q+' → '+(q.options[q.answer]||'')+' ('+q.why+')'));traps++}});
+  if(!ul2.children.length)ul2.append(el('li','','Citește cu atenție enunțurile și verifică răspunsul de două ori.'));
+  trap.append(ul2);root.append(trap);
+  const rapid=el('div','paper');rapid.append(el('h4','','🎯 Test rapid — 3 întrebări'));
+  const qs=(D.quiz||[]).slice(0,3).map(q=>({q,type:'mc'}));
+  if(!qs.length)(D.cards||[]).slice(0,3).forEach(c=>qs.push({q:c,type:'card'}));
+  if(!qs.length){rapid.append(el('div','hint','Generează testul din Studio pentru a primi întrebări rapide.'));root.append(rapid);return}
+  let pDone=0,pOk=0;
+  qs.forEach((item,i)=>{
+    const w=el('div','q');w.style.marginBottom='14px';
+    if(item.type==='mc'){
+      w.append(el('p','',(i+1)+'. '+item.q.q));
+      const opts=item.q.options.map(o=>{const b=el('button','opt',o);b.type='button';w.append(b);return b});
+      opts.forEach((b,j)=>{
+        b.onclick=()=>{
+          if(w.dataset.done)return;w.dataset.done='1';pDone++;
+          if(j===item.q.answer){pOk++;b.classList.add('ok')}
+          else{b.classList.add('bad');if(opts[item.q.answer])opts[item.q.answer].classList.add('ok');addMistake({q:item.q.q,a:item.q.options[item.q.answer],why:item.q.why||'',type:'panic mode',lesson:D.title||''})}
+          opts.forEach(x=>x.disabled=true);
+          w.append(el('div','why',item.q.why||''));
+          if(pDone===qs.length){
+            rapid.append(el('div','sum','Scor rapid: '+pOk+' / '+qs.length+(pOk===qs.length?' – ești gata!':' – repetă capcanele de mai sus.')));
+            if(!panicRewarded){panicRewarded=true;award(5+pOk*2)}
+            rapid.append(resultBtn('Panic Mode – 15 minute',pOk,qs.length,'Test rapid după 15 minute de învățat intens.'));
+          }
+        };
+      });
+    } else {
+      w.append(el('p','',(i+1)+'. '+item.q.q));
+      const show=el('button','p','Arată răspunsul');show.type='button';
+      show.onclick=()=>{show.disabled=true;w.append(el('div','why','✅ '+item.q.a));pDone++;pOk++;if(pDone===qs.length){rapid.append(el('div','sum','Ai recapitulat '+qs.length+' fișe.'));rapid.append(resultBtn('Panic Mode – 15 minute',pOk,qs.length,'Recapitulare rapidă înainte de test.'))}};
+      w.append(show);
+    }
+    rapid.append(w);
+  });
+  root.append(rapid);
+}
+$('#panicBtn').onclick=startPanic;
+
+// ---------- Simulare Examen Oral ----------
+function oralRender(){
+  const box=$('#oralBox');if(!box)return;
+  box.replaceChildren();
+  if(!oralHist.length){if(oralBusy)box.append(el('div','hint','🎤 Profesorul pregătește prima întrebare…'));return}
+  const log=el('div','oral-log');
+  oralHist.forEach(m=>log.append(el('div','m '+(m.role==='user'?'u':'a'),m.content)));
+  if(oralDone&&oralResult){const row=el('div','row');row.append(resultBtn(oralResult.kicker,oralResult.score,oralResult.total,oralResult.msg,oralResult.title));log.append(row)}
+  box.append(log);
+  if(oralDone){
+    const r=el('button','ok-btn','🔁 Începe o simulare nouă');r.type='button';r.onclick=()=>oralStart();
+    const row=el('div','row');row.append(r);box.append(row);return;
+  }
+  const f=el('div','chat');f.style.marginTop='12px';
+  const i=el('input');i.placeholder=oralBusy?'Așteaptă întrebarea…':'Scrie răspunsul tău…';i.setAttribute('aria-label','Răspunsul tău la examenul oral');i.disabled=oralBusy;
+  const b=el('button','p',oralBusy?'Aștept…':'Trimite');b.type='button';b.disabled=oralBusy;
+  i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim()){const v=i.value;i.value='';oralSend(v)}};
+  b.onclick=()=>{const v=i.value;i.value='';oralSend(v)};
+  f.append(i,b);box.append(f);
+  setTimeout(()=>{log.scrollTop=1e5},0);
+}
+async function oralCall(transcript){
+  oralBusy=true;oralRender();
+  try{
+    const material=(src||'').trim()||DEMO_SRC;
+    const r=await api('oral',{persona:oralPersona,transcript,material});
+    let text=String(r||'').trim();
+    const fin=/^\[FINAL\]\s*/i.test(text);
+    if(fin){text=text.replace(/^\[FINAL\]\s*/i,'');oralHist.push({role:'assistant',content:text});oralDone=true;oralBusy=false;
+      const m=/(?:nota|notă)[^0-9]{0,14}(\d+(?:[.,]\d+)?)/i.exec(text)||/(\d+(?:[.,]\d+)?)\s*\/\s*10/.exec(text);
+      const note=m?Number(m[1].replace(',','.')):null;
+      const title=(D&&D.title)||'Simulare Examen Oral';
+      oralResult=(note!=null&&note>0&&note<=10)?{kicker:'Simulare Examen Oral',score:note,total:10,msg:'Notă la simularea orală cu '+(oralPersona==='sever'?'Profesor Sever':'Profesor Prietenos')+' la „'+title+'”.',title}:null;
+      oralRender();return;
+    }
+    oralHist.push({role:'assistant',content:text});
+  }catch(e){oralHist.push({role:'assistant',content:'Nu am putut continua simularea acum. '+(e&&e.message?e.message:'Încearcă din nou.')});}
+  oralBusy=false;oralRender();
+}
+async function oralStart(){
+  if(oralBusy)return;
+  oralPersona=$('#oralPersona').value==='sever'?'sever':'prietenos';
+  oralHist=[];oralDone=false;oralResult=null;oralCall('');
+}
+async function oralSend(text){
+  const v=String(text||'').trim();if(!v||oralBusy||oralDone)return;
+  oralHist.push({role:'user',content:v});
+  const transcript=oralHist.map(m=>(m.role==='user'?'Elev: ':'Examinator: ')+m.content).join('\n');
+  await oralCall(transcript);
+}
+$('#oralStartBtn').onclick=oralStart;
+
+// ---------- Printare (fereastră ascunsă, fără biblioteci) ----------
+function printHTML(title,html){
+  const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');
+  f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.append(f);
+  const d=f.contentWindow.document;
+  d.open();
+  d.write('<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>'+String(title||'Lumen AI').replace(/[<>&]/g,'')+'</title><style>'+
+    'body{font:12.5pt/1.6 Georgia,"Times New Roman",serif;color:#111;margin:0}'+
+    'h1{font:700 19pt/1.25 Arial,sans-serif;margin:0 0 4px}'+
+    'h2{font:700 14pt/1.4 Arial,sans-serif;margin:18px 0 6px}'+
+    'h3{font:700 13pt/1.4 Arial,sans-serif;margin:16px 0 6px}'+
+    'h4{font:700 12pt/1.4 Arial,sans-serif;margin:16px 0 5px;break-after:avoid}'+
+    'p{margin:6px 0;orphans:2;widows:2}ul,ol{margin:6px 0;padding-left:22px}li{margin:5px 0}'+
+    '.head{border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:10px}'+
+    '.meta{font:11pt Arial,sans-serif;color:#333}'+
+    '.line{font:11pt Arial,sans-serif;margin:14px 0 18px;border-bottom:1px solid #777;padding-bottom:4px}'+
+    '.item{display:flex;justify-content:space-between;gap:14px;margin:9px 0;break-inside:avoid}'+
+    '.item .n{flex:1}.pts{font:700 10.5pt Arial,sans-serif;white-space:nowrap}'+
+    '.variant-label{font:700 11pt Arial,sans-serif;margin:18px 0 6px;padding:4px 10px;border:1.5px solid #333;display:inline-block;letter-spacing:.05em;text-transform:uppercase}'+
+    '.barem{break-before:page;page-break-before:always}'+
+    '.barem h1{font-size:17pt}'+
+    'button{display:none!important}'+
+    '@page{margin:16mm 15mm}'+
+    '</style></head><body>'+html+'</body></html>');
+  d.close();
+  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){};setTimeout(()=>{try{f.remove()}catch(e){}},1500)},180);
+}
+
+// ---------- Builder Comentarii Bac ----------
+function renderComentariu(r){
+  const out=$('#comOut');out.replaceChildren();
+  const paper=el('div','paper');
+  paper.append(el('h4','',r.titlu||'Model de comentariu'));
+  if(r.intro){paper.append(el('h4','','Introducere'));paper.append(el('p','',r.intro))}
+  (Array.isArray(r.secvente)?r.secvente:[]).forEach((s,i)=>{
+    paper.append(el('h4','','Secvența '+(i+1)+(s.titlu?': '+s.titlu:'')));
+    if(s.idee)paper.append(el('p','',s.idee));
+    if(s.citat){const q=el('p','','„'+s.citat+'”');q.style.cssText='color:#c4b5fd;font-style:italic;line-height:1.6;margin-top:6px';paper.append(q)}
+  });
+  if(r.concluzie){paper.append(el('h4','','Concluzie'));paper.append(el('p','',r.concluzie))}
+  const cit=Array.isArray(r.citate)?r.citate:[];
+  if(cit.length){paper.append(el('h4','','Citate-cheie'));const ul=el('ul');cit.forEach(c=>{const li=el('li');li.append(document.createTextNode('„'+(c.citat||'')+'”'+(c.explicatie?' — '+c.explicatie:'')));ul.append(li)});paper.append(ul)}
+  const cap=Array.isArray(r.capcane)?r.capcane:[];
+  if(cap.length){paper.append(el('h4','','⚠️ Capcane frecvente'));const ul=el('ul');cap.forEach(c=>ul.append(el('li','',c)));paper.append(ul)}
+  const sf=Array.isArray(r.sfaturi)?r.sfaturi:[];
+  if(sf.length){paper.append(el('h4','','💡 Sfaturi de punctaj'));const ul=el('ul');sf.forEach(c=>ul.append(el('li','',c)));paper.append(ul)}
+  out.append(paper);
+  const row=el('div','row');
+  const cp=el('button','ok-btn','📋 Copiază textul');cp.type='button';
+  cp.onclick=async()=>{
+    const txt=[r.titlu,r.intro,...(Array.isArray(r.secvente)?r.secvente:[]).map((s,i)=>'Secvența '+(i+1)+(s.titlu?': '+s.titlu:'')+'\n'+(s.idee||'')+(s.citat?'\n„'+s.citat+'”':'')),r.concluzie,...cit.map(c=>'„'+(c.citat||'')+'”'+(c.explicatie?' — '+c.explicatie:''))].filter(Boolean).join('\n\n');
+    try{await navigator.clipboard.writeText(txt);showToast('📋 Comentariul a fost copiat.')}catch(e){showToast('Nu am putut copia automat. Selectează textul și copiază-l manual.')}
+  };
+  const pr=el('button','','🖨️ Printează');pr.type='button';
+  pr.onclick=()=>{const clone=paper.cloneNode(true);printHTML(r.titlu||'Comentariu Bac','<h1>'+mmEsc(r.titlu||'Comentariu Bac')+'</h1>'+clone.innerHTML)};
+  row.append(cp,pr);out.append(row);
+}
+async function makeComentariu(){
+  const out=$('#comOut'),btn=$('#comBtn');
+  const opera=($('#comOperaCustom').value||'').trim()||$('#comOpera').value;
+  const tip=$('#comTip').value||'comentariu literar';
+  if(!opera){out.replaceChildren(el('div','hint','⚠️ Alege o operă sau scrie una în casetă.'));return}
+  btn.disabled=true;btn.textContent='Scriu comentariul…';
+  out.replaceChildren(el('div','hint','📖 Pregătesc modelul structurat, cu citate, capcane și sfaturi de punctaj…'));
+  try{
+    const r=await api('comentariu',{opera,tip,material:'Opera: '+opera+' ('+tip+')'});
+    renderComentariu(r||{});
+  }catch(e){out.replaceChildren(el('div','hint','⚠️ '+(e&&e.message?e.message:'Nu am putut genera comentariul acum. Încearcă din nou.')))}
+  btn.disabled=false;btn.textContent='📖 Generează comentariul';
+}
+$('#comBtn').onclick=makeComentariu;
+
+// ---------- Corector de Ciornă ----------
+async function handleCorectorFiles(files){
+  if(!files||!files.length)return;
+  const msg=$('#corectorOcrMsg'),prev=$('#corectorPrev');
+  msg.textContent='📷 Citesc pozele cu OCR… durează câteva secunde.';
+  const texts=[];
+  for(const f of files){
+    const img=document.createElement('img');img.src=URL.createObjectURL(f);img.alt=f.name;prev.append(img);
+    try{const t=await readFile(f);if(t&&t.trim())texts.push(t.trim())}catch(e){}
+  }
+  const joined=texts.join('\n\n').trim();
+  if(joined){
+    const cur=$('#corectorText').value.trim();
+    $('#corectorText').value=cur?cur+'\n\n'+joined:joined;
+    msg.textContent='✅ Text extras din '+files.length+' poză/poze. Verifică și corectează textul, apoi apasă „✅ Corectează rezolvarea”.';
+  }else{
+    msg.textContent='⚠️ Nu am putut citi text din poze. Scrie rezolvarea direct în caseta de mai jos sau încearcă o poză mai clară.';
+  }
+}
+function renderCorectie(r){
+  const out=$('#corectorOut');out.replaceChildren();
+  const din=Number(r.din)||100,scor=Number(r.scor),scorN=isFinite(scor)?scor:0;
+  const head=el('div','result-head');
+  const pill=el('div','score-pill');pill.append(document.createTextNode((Math.round(scorN*10)/10)+' / '+din),el('small','','puncte'));
+  head.append(el('h3','','📝 Rezultatul corectării'),pill);out.append(head);
+  const paper=el('div','paper');
+  const steps=Array.isArray(r.pasi)?r.pasi:[];
+  steps.forEach((s,i)=>{
+    const c=el('div','step-card'),top=el('div','step-top');
+    top.append(el('b','',(i+1)+'. '+(s.pas||'Pas')),el('span','step-pts',(Number(s.puncte)||0)+' / '+(Number(s.maxim)||0)+' p'));
+    c.append(top);
+    if(s.comentariu)c.append(el('p','',s.comentariu));
+    if(s.corectie)c.append(el('p','fix','✏️ '+s.corectie));
+    paper.append(c);
+  });
+  if(r.feedback){paper.append(el('h4','','💬 Feedback'));paper.append(el('p','',r.feedback))}
+  if(r.sfat){paper.append(el('h4','','💡 Sfat'));const p=el('p','',r.sfat);p.style.color='#c4b5fd';paper.append(p)}
+  if(!steps.length&&!r.feedback&&!r.sfat)paper.append(el('div','hint','Nu am primit o corectare. Încearcă din nou.'));
+  out.append(paper);
+  const row=el('div','row');row.append(resultBtn('Corector de Ciornă',scorN,din,'Rezolvarea mea scrisă de mână, corectată pas cu pas.'));
+  out.append(row);
+}
+async function makeCorectie(){
+  const out=$('#corectorOut'),btn=$('#corectorBtn'),text=$('#corectorText').value.trim();
+  if(text.length<10){out.replaceChildren(el('div','hint','⚠️ Adaugă o poză cu rezolvarea sau scrie rezolvarea în casetă mai întâi.'));return}
+  const barem=$('#corectorBarem').value.trim();
+  const gradeLabel=$('#hwGrade').options[$('#hwGrade').selectedIndex].text;
+  btn.disabled=true;btn.textContent='Corectez…';out.replaceChildren(el('div','hint','📝 Corectez rezolvarea pas cu pas…'));
+  try{
+    const r=await api('corector',{material:text,barem,subject:$('#hwSubj').value,grade:gradeLabel});
+    renderCorectie(r||{});
+  }catch(e){out.replaceChildren(el('div','hint','⚠️ '+(e&&e.message?e.message:'Nu am putut corecta acum. Încearcă din nou.')))}
+  btn.disabled=false;btn.textContent='✅ Corectează rezolvarea';
+}
+$('#corectorPhotos').onchange=async e=>{await handleCorectorFiles([...e.target.files]);e.target.value=''};
+$('#corectorBtn').onclick=makeCorectie;
+
+// ---------- Mod Profesor ----------
+function teacherSubjectLabel(){const s=$('#teacherSubj');return s&&s.selectedOptions[0]?s.selectedOptions[0].text:''}
+function teacherHTML(r,mode,forPrint){
+  const items=Array.isArray(r.items)?r.items:[];
+  const title=r.titlu||(mode==='test'?'Test de evaluare':'Fișă de lucru');
+  const total=items.reduce((n,x)=>n+(Number(x.punctaj)||0),0);
+  const meta=[r.clasa||'',r.materie||teacherSubjectLabel(),'Total: '+total+' puncte'].filter(Boolean).join(' · ');
+  let h='<div class="head"><h1>'+mmEsc(title)+'</h1><div class="meta">'+mmEsc(meta)+'</div></div>';
+  if(forPrint)h+='<div class="line">Numele și prenumele: _________________________________   Clasa: __________   Data: __________</div>';
+  const itemHTML=(it,n)=>'<div class="item"><div class="n"><b>'+(n+1)+'.</b> '+mmEsc(it.enunt||'')+(it.tip?' <i>('+mmEsc(it.tip)+')</i>':'')+'</div><div class="pts">('+(Number(it.punctaj)||0)+' p)</div></div>';
+  if(mode==='test'){
+    const common=items.filter(x=>Number(x.varianta)===0);
+    if(common.length){h+='<div class="variant-label">Comun – ambele variante</div>';common.forEach((it,i)=>{h+=itemHTML(it,i)})}
+    [1,2].forEach(v=>{
+      const list=items.filter(x=>Number(x.varianta)===v);
+      if(!list.length)return;
+      h+='<div class="variant-label">Varianta '+v+'</div>';
+      list.forEach((it,i)=>{h+=itemHTML(it,i)});
+    });
+  }else items.forEach((it,i)=>{h+=itemHTML(it,i)});
+  const barem=Array.isArray(r.barem)?r.barem:[];
+  if(barem.length){
+    h+='<div class="barem"><h1>Barem de corectare</h1><div class="meta">'+mmEsc(title)+' · '+mmEsc(meta)+'</div>';
+    barem.forEach((b,i)=>{h+='<div class="item"><div class="n"><b>'+(i+1)+'.</b> '+mmEsc(b.rezolvare||'')+'</div><div class="pts">('+(Number(b.punctaj)||0)+' p)</div></div>'});
+    h+='</div>';
+  }
+  return h;
+}
+function renderTeacher(r,mode,gradeLabel){
+  const out=$('#teacherOut');out.replaceChildren();
+  r=r||{};
+  if(!r.clasa)r.clasa=gradeLabel;if(!r.materie)r.materie=teacherSubjectLabel();
+  const paper=el('div','paper');paper.innerHTML=teacherHTML(r,mode,false);out.append(paper);
+  const row=el('div','row');
+  const pr=el('button','p','🖨️ Printează / Salvează PDF');pr.type='button';
+  pr.onclick=()=>printHTML(r.titlu||'Lumen AI – Mod Profesor',teacherHTML(r,mode,true));
+  row.append(pr);out.append(row);
+}
+async function makeTeacher(){
+  const out=$('#teacherOut'),btn=$('#teacherGenBtn'),material=$('#teacherText').value.trim();
+  if(material.length<20){out.replaceChildren(el('div','hint','⚠️ Lipește mai întâi lecția sau tema (minim 20 de caractere).'));return}
+  const mode=$('#teacherMode').value==='test'?'test':'fisa';
+  const gradeLabel=$('#teacherGrade').options[$('#teacherGrade').selectedIndex].text;
+  btn.disabled=true;btn.textContent='Pregătesc materialul…';
+  out.replaceChildren(el('div','hint','📄 Generez '+(mode==='test'?'testul cu două variante':'fișa de lucru')+' și baremul de 100 de puncte…'));
+  try{
+    const r=await api('profesor',{material,mode,subject:$('#teacherSubj').value,grade:gradeLabel});
+    if(!r||!Array.isArray(r.items)||!r.items.length)throw new Error('Nu am primit itemi. Încearcă din nou.');
+    renderTeacher(r,mode,gradeLabel);
+  }catch(e){out.replaceChildren(el('div','hint','⚠️ '+(e&&e.message?e.message:'Nu am putut genera acum. Încearcă din nou.')))}
+  btn.disabled=false;btn.textContent='📄 Generează materialul';
+}
+$('#teacherGenBtn').onclick=makeTeacher;
+
+// ---------- Scanner de Orar ----------
+function renderOrar(){
+  const out=$('#orarOut');if(!out)return;out.replaceChildren();
+  const o=progress.orar;
+  if(!o||!Array.isArray(o.zile)||!o.zile.length)return;
+  const days=['Luni','Marți','Miercuri','Joi','Vineri'];
+  const order=x=>{const i=days.indexOf(String(x||''));return i<0?99:i};
+  const g=el('div','orar-grid');
+  o.zile.slice().sort((a,b)=>order(a.zi)-order(b.zi)).forEach(z=>{
+    const col=el('div','orar-day');col.append(el('h4','',String(z.zi||'')));
+    const ore=Array.isArray(z.ore)?z.ore:[];
+    if(!ore.length)col.append(el('div','orar-empty','—'));
+    ore.forEach(x=>{const r=el('div','orar-ore');r.append(el('b','',String(x.ora||'')),el('span','',String(x.materie||'')));col.append(r)});
+    g.append(col);
+  });
+  out.append(g,el('p','hint','Orarul se salvează automat în contul tău (și pe acest dispozitiv).'));
+}
+async function scanOrar(){
+  const msg=$('#orarOcrMsg'),btn=$('#orarScanBtn'),text=$('#orarText').value.trim();
+  if(text.length<8){msg.textContent='⚠️ Încarcă o poză cu orarul sau scrie-l în casetă mai întâi.';return}
+  btn.disabled=true;btn.textContent='Extrag orarul…';msg.textContent='📅 Citesc orarul…';
+  try{
+    const r=await api('orar',{material:text,subject:'auto',grade:G()});
+    if(!r||!Array.isArray(r.zile)||!r.zile.length)throw new Error('Nu am găsit zile cu ore în textul dat.');
+    progress.orar={zile:r.zile,updatedAt:Date.now()};saveProgress();renderOrar();msg.textContent='✅ Orarul a fost extras și salvat.';
+  }catch(e){msg.textContent='⚠️ '+(e&&e.message?e.message:'Nu am putut extrage orarul acum. Încearcă din nou.')}
+  btn.disabled=false;btn.textContent='📅 Extrage orarul';
+}
+async function handleOrarPhoto(files){
+  if(!files||!files.length)return;
+  const msg=$('#orarOcrMsg');msg.textContent='📷 Citesc poza orarului cu OCR…';
+  try{
+    const t=await readFile(files[0]);
+    if(t&&t.trim()){$('#orarText').value=t.trim();msg.textContent='✅ Text extras din poză. Verifică-l și apasă „📅 Extrage orarul”.'}
+    else msg.textContent='⚠️ Nu am putut citi text din poză. Scrie orarul în casetă.';
+  }catch(e){msg.textContent='⚠️ Nu am putut citi poza. Scrie orarul în casetă.'}
+}
+$('#orarPhoto').onchange=async e=>{await handleOrarPhoto([...e.target.files]);e.target.value=''};
+$('#orarScanBtn').onclick=scanOrar;
+$('#orarClearBtn').onclick=()=>{if(!progress.orar)return;delete progress.orar;saveProgress();$('#orarOut').replaceChildren();$('#orarText').value='';$('#orarOcrMsg').textContent='';showToast('🗑️ Orarul a fost șters.')};
+
+// ---------- Clasament pe județ și clasă ----------
+function renderLbPrefs(){
+  const lb=progress.leaderboard||{},c=$('#lbCounty'),g=$('#lbGrade'),o=$('#lbOptIn');
+  if(!c||!g||!o)return;
+  if(lb.county)c.value=lb.county;
+  if(lb.grade)g.value=String(lb.grade);
+  o.checked=!!lb.optIn;
+}
+function lbSavePrefs(){
+  progress.leaderboard={optIn:$('#lbOptIn').checked,county:$('#lbCounty').value,grade:$('#lbGrade').value};
+  saveProgress();
+}
+async function loadLeaderboard(){
+  const out=$('#lbOut');if(!out)return;
+  const lb=progress.leaderboard||{},county=$('#lbCounty').value||lb.county||'',grade=$('#lbGrade').value||String(lb.grade||'7');
+  out.replaceChildren();
+  if(!authUser){out.append(el('p','hint','🔐 Conectează-te cu Google (butonul din dreapta sus) ca să intri în clasamentul județului tău. Fără cont, datele rămân doar pe acest dispozitiv.'));return}
+  if(!county){out.append(el('p','hint','Alege județul și clasa, bifează acordul și apasă „Actualizează clasamentul”.'));return}
+  if(!lb.optIn){out.append(el('p','hint','Bifează acordul ca să apari în clasament și ca să vezi elevii din județul și clasa aleasă.'));return}
+  out.append(el('p','hint','Încarc clasamentul…'));
+  try{
+    const r=await fetch('/api/leaderboard?county='+encodeURIComponent(county)+'&grade='+encodeURIComponent(grade),{cache:'no-store'});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Clasamentul nu este disponibil acum.');
+    out.replaceChildren();
+    const rows=Array.isArray(j.rows)?j.rows:[];
+    if(!rows.length){out.append(el('p','hint','Nimeni din '+county+' la clasa aleasă nu a intrat încă în clasament. Fii primul! 🏆'));return}
+    rows.forEach((x,i)=>{const row=el('div','lb-row'+(x.me?' me':''));row.append(el('span','lb-rank','#'+(i+1)),el('span','lb-name',String(x.name||'Elev')+(x.me?' (tu)':'')),el('span','lb-xp',(Number(x.xp)||0)+' XP'));out.append(row)});
+  }catch(e){out.replaceChildren(el('p','hint','⚠️ '+(e&&e.message?e.message:'Clasamentul nu este disponibil acum.')))}
+}
+$('#lbCounty').onchange=()=>{lbSavePrefs();loadLeaderboard()};
+$('#lbGrade').onchange=()=>{lbSavePrefs();loadLeaderboard()};
+$('#lbOptIn').onchange=()=>{lbSavePrefs();loadLeaderboard()};
+$('#lbRefreshBtn').onclick=async()=>{lbSavePrefs();if(!authUser)showToast('Conectează-te cu Google ca să vezi clasamentul județului tău.');await loadLeaderboard()};
+
+// ---------- Playlist de Dimineață (redare în lanț + Media Session) ----------
+let plArtwork='';
+function plArtworkUrl(){
+  if(plArtwork)return plArtwork;
+  try{
+    const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,'#12081f');g.addColorStop(1,'#7c3aed');x.fillStyle=g;x.fillRect(0,0,512,512);
+    x.fillStyle='#fff';x.textAlign='center';x.font='800 96px Figtree, Segoe UI, sans-serif';x.fillText('Lumen',256,240);x.fillStyle='#e9d5ff';x.fillText('AI',256,350);
+    x.font='600 28px Segoe UI, sans-serif';x.fillStyle='#ddd6fe';x.fillText('Playlist de Dimineață',256,430);
+    plArtwork=c.toDataURL('image/png');
+  }catch(e){plArtwork=''}
+  return plArtwork;
+}
+function plEscape(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function plSetStatus(html){const s=$('#plStatus');if(s)s.innerHTML=html}
+function plUpdateBtn(){
+  const b=$('#plPlayBtn');if(!b)return;
+  b.textContent=plState==='playing'?'⏸ Pauză':(plState==='loading'?'⏳ Pregătesc…':(plState==='paused'?'▶ Continuă':'▶ Pornește playlistul'));
+  b.disabled=plState==='loading';
+}
+function plUpdateMedia(lesson){
+  if(!('mediaSession' in navigator))return;
+  try{
+    if(lesson)navigator.mediaSession.metadata=new MediaMetadata({title:(lesson.kit&&lesson.kit.title)||lesson.title||'Lecție',artist:'Lumen AI · Playlist de Dimineață',album:[lesson.subjectLabel,lesson.gradeLabel].filter(Boolean).join(' · '),artwork:[{src:plArtworkUrl(),sizes:'512x512',type:'image/png'}]});
+    navigator.mediaSession.playbackState=plState==='playing'?'playing':(plState==='paused'?'paused':'none');
+  }catch(e){}
+}
+function plPause(){if(plAudio&&!plAudio.paused){plAudio.pause();plState='paused';plUpdateBtn();plUpdateMedia(savedLessons[plIdx])}}
+function plResume(){if(plState==='paused'&&plAudio){plAudio.play().catch(()=>{});plState='playing';plUpdateBtn();plUpdateMedia(savedLessons[plIdx])}else plPlayPause()}
+if('mediaSession' in navigator){
+  try{
+    navigator.mediaSession.setActionHandler('play',()=>plResume());
+    navigator.mediaSession.setActionHandler('pause',()=>plPause());
+    navigator.mediaSession.setActionHandler('nexttrack',()=>plNext());
+    navigator.mediaSession.setActionHandler('previoustrack',()=>plPrev());
+  }catch(e){}
+}
+async function plCachedLines(lesson){
+  if(lesson.kit&&lesson.kit.podcast&&Array.isArray(lesson.kit.podcast.lines)&&lesson.kit.podcast.lines.length)return lesson.kit.podcast;
+  const cache=playlist.find(x=>String(x.id)===String(lesson.id));
+  if(cache&&Array.isArray(cache.lines)&&cache.lines.length)return {title:cache.title||lesson.title,lines:cache.lines};
+  const material=(lesson.sourceText||'').trim()||(lesson.kit?JSON.stringify({title:lesson.kit.title,summary:lesson.kit.summary,notes:lesson.kit.notes,cards:lesson.kit.cards}):'').trim()||lesson.title;
+  const p=await api('podcast',{voice:'duo',material:material.slice(0,28000),subject:lesson.subject||'auto',grade:lesson.gradeLabel||'Clasa a VII-a'});
+  if(!p||!Array.isArray(p.lines)||!p.lines.length)throw new Error('Nu am putut crea scriptul podcastului.');
+  playlist=playlist.filter(x=>String(x.id)!==String(lesson.id));
+  playlist.unshift({id:lesson.id,title:p.title||lesson.title,lines:p.lines});
+  if(playlist.length>80)playlist.length=80;
+  persistPlaylist();
+  return p;
+}
+async function plPlayIndex(idx){
+  const token=++plToken;
+  if(plAudio){try{plAudio.pause()}catch(e){};plAudio=null}
+  if(!savedLessons.length){plState='idle';plUpdateBtn();plSetStatus('Nu ai lecții salvate încă. Salvează o lecție din Studio ca să o asculți dimineața.');return}
+  const n=savedLessons.length;
+  idx=((idx%n)+n)%n;plIdx=idx;
+  const lesson=savedLessons[idx];plState='loading';plUpdateBtn();
+  plSetStatus('⏳ Pregătesc lecția '+(idx+1)+'/'+n+': <span class="pl-now">'+plEscape(lesson.title)+'</span>… (vocea AI poate dura 30–90 de secunde)');
+  try{
+    const pod=await plCachedLines(lesson);if(token!==plToken)return;
+    const hasE=pod.lines.some(l=>/elena/i.test(l.who||'')),hasA=pod.lines.some(l=>!/elena/i.test(l.who||''));
+    const ttsVoice=hasE&&hasA?'duo':(hasE?'elena':'andrei');
+    const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'tts',voice:ttsVoice,lines:pod.lines})});
+    if(token!==plToken)return;
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||'Nu am putut genera vocea acum.')}
+    const blob=await r.blob();if(token!==plToken)return;
+    const url=URL.createObjectURL(blob),a=new Audio(url);plAudio=a;
+    a.onended=()=>{if(token!==plToken)return;URL.revokeObjectURL(url);if(savedLessons.length>1)plPlayIndex((plIdx+1)%savedLessons.length);else{plState='idle';plUpdateBtn();plSetStatus('✅ Ai ascultat toate lecțiile din playlist. Spor la învățat!');plUpdateMedia(null)}};
+    a.onpause=()=>{if(token===plToken&&plState==='playing'){plState='paused';plUpdateBtn();plUpdateMedia(lesson)}};
+    a.onplay=()=>{if(token===plToken){plState='playing';plUpdateBtn();plUpdateMedia(lesson)}};
+    plState='playing';plUpdateBtn();plUpdateMedia(lesson);
+    plSetStatus('🎧 Acum: <span class="pl-now">'+plEscape(lesson.title)+'</span> · lecția '+(idx+1)+' / '+n+(n>1?' · următoarea pornește automat':''));
+    await a.play().catch(()=>{});
+  }catch(e){
+    if(token!==plToken)return;
+    plState='error';plUpdateBtn();plSetStatus('⚠️ '+plEscape((e&&e.message)||'Nu am putut reda playlistul acum. Încearcă din nou.'));
+  }
+}
+function plPlayPause(){
+  if(plState==='playing'){plPause();return}
+  if(plState==='paused'&&plAudio){plAudio.play().catch(()=>{});plState='playing';plUpdateBtn();plUpdateMedia(savedLessons[plIdx]);return}
+  if(plState==='loading')return;
+  if(podAudio&&!podAudio.paused)podAudio.pause();
+  if(fbOn&&window.speechSynthesis){fbOn=false;speechSynthesis.cancel()}
+  plPlayIndex(plIdx>=0?plIdx:0);
+}
+function plNext(){if(plState==='loading'){plToken++;plState='idle'}plPlayIndex(plIdx>=0?(plIdx+1)%Math.max(1,savedLessons.length):0)}
+function plPrev(){if(plState==='loading'){plToken++;plState='idle'}const n=Math.max(1,savedLessons.length);plPlayIndex(plIdx>=0?(plIdx-1+n)%n:n-1)}
+$('#plPlayBtn').onclick=plPlayPause;
+$('#plNextBtn').onclick=plNext;
+$('#plPrevBtn').onclick=plPrev;
+
+function renderPlaylistCard(){
+  const st=$('#plStatus');if(!st||plState!=='idle')return;
+  if(!savedLessons.length){st.textContent='Salvează lecții în Studio ca să le poți asculta dimineața.';return}
+  st.innerHTML='Ai <b>'+savedLessons.length+'</b> lecții în playlist'+(playlist.length?' · '+playlist.length+(playlist.length===1?' script de podcast pregătit':' scripturi de podcast pregătite'):'')+'. Apasă „▶ Pornește playlistul” și lecțiile se redau în lanț.';
+}
+
 initAuth();
 </script>
 </body>
