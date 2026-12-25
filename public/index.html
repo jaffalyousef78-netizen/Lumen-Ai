@@ -21,10 +21,12 @@
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
-html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:130px;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;position:relative;overflow-x:hidden;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(900px 520px at 50% -170px,rgba(124,58,237,.3),rgba(139,92,246,.12) 45%,transparent 72%),radial-gradient(700px 420px at 88% 8%,rgba(168,85,247,.1),transparent 70%),radial-gradient(1100px 700px at 50% 112%,rgba(124,58,237,.1),transparent 70%),var(--bg)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.8;background-image:radial-gradient(1.2px 1.2px at 25px 35px,rgba(255,255,255,.85) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 150px 95px,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(1.6px 1.6px at 210px 170px,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90px 210px,rgba(255,255,255,.48) 50%,transparent 51%),radial-gradient(1.4px 1.4px at 300px 60px,rgba(255,255,255,.6) 50%,transparent 51%);background-size:260px 260px,340px 340px,460px 460px,300px 300px,520px 520px;-webkit-mask-image:radial-gradient(ellipse 75% 62% at 50% 34%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 75% 62% at 50% 34%,#000 35%,transparent 100%)}
+#bgFx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+@media(prefers-reduced-motion:reduce){#bgFx{display:none}}
 h1,h2,h3,h4{font-family:var(--font);letter-spacing:-.025em;margin:0;color:#fff}
 p{margin:0}
 a{color:inherit}
@@ -36,13 +38,35 @@ button{font:inherit}
 
 /* ============ Header & navigație ============ */
 .site-header{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(7,6,12,.96) 0%,rgba(7,6,12,.82) 62%,rgba(7,6,12,0) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.nav-shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand pills acct";align-items:center;gap:8px 12px;padding:12px 20px;min-height:68px}
+.nav-shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand search acct" "pills pills pills";align-items:center;gap:8px 12px;padding:12px 20px;min-height:68px}
+/* Căutare header */
+.nav-search{grid-area:search;position:relative;justify-self:center;display:flex;align-items:center;gap:8px;width:min(100%,420px);min-width:0;height:40px;padding:0 6px 0 12px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:linear-gradient(180deg,rgba(22,17,38,.8),rgba(11,8,22,.72));transition:border-color .18s,box-shadow .18s}
+.nav-search:hover{border-color:rgba(167,139,250,.32)}
+.nav-search:focus-within{border-color:rgba(167,139,250,.62);box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+.nav-search .search-ico{width:16px;height:16px;flex:none;color:#9f93be}
+.nav-search input{flex:1 1 auto;width:100%;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;box-shadow:none;color:#fff;font:500 14px/1.2 var(--font);-webkit-appearance:none;appearance:none}
+.nav-search input::placeholder{color:#8c81a8;opacity:1}
+.nav-search input::-webkit-search-cancel-button,.nav-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.search-clear{display:grid;place-items:center;flex:none;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:#9f93be;cursor:pointer}
+.search-clear:hover{background:rgba(167,139,250,.16);border-color:transparent;color:#fff}
+.search-clear[hidden]{display:none}
+.search-clear svg{width:15px;height:15px;display:block}
+.search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:120;display:grid;gap:2px;max-height:min(60vh,380px);overflow-y:auto;padding:6px;border:1px solid rgba(167,139,250,.22);border-radius:18px;background:rgba(14,10,24,.98);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px rgba(0,0,0,.9)}
+.search-results[hidden]{display:none}
+.search-result{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:0;padding:9px 12px;border:0;border-radius:12px;background:transparent;color:#fff;text-align:left;white-space:normal;cursor:pointer;transform:none}
+.search-result:hover,.search-result.active{background:rgba(167,139,250,.16);border-color:transparent}
+.search-result b{font:600 14px/1.3 var(--font);color:#fff}
+.search-result small{font:500 12px/1.35 var(--font);color:#a99fc4}
+.search-empty{padding:12px;color:#a99fc4;font-size:13.5px;line-height:1.5}
 .brand{grid-area:brand}
 .brand{display:inline-flex;align-items:baseline;gap:2px;flex:none;background:none;border:0;padding:0;min-height:0;border-radius:0;cursor:pointer;color:#fff;font:700 24px/1 var(--font);letter-spacing:-.035em;white-space:nowrap}
 .brand:hover{background:none;border:0}
 .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;margin-left:3px}
 .nav-pills{grid-area:pills;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;min-width:0;padding:5px;border:1px solid rgba(255,255,255,.12);border-radius:26px;background:rgba(7,6,12,.72)}
-button.nav-btn{appearance:none;border:0;background:transparent;color:#a3a3ac;font:600 14.5px/1.2 var(--font);padding:9px 11px;min-height:0;border-radius:999px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:0;transition:background .15s,color .15s}
+button.nav-btn{appearance:none;border:0;background:transparent;color:#a3a3ac;font:600 14.5px/1.2 var(--font);padding:9px 11px;min-height:0;border-radius:999px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s}
+button.nav-btn>svg{width:16px;height:16px;flex:none;opacity:.72;transition:opacity .15s,color .15s}
+button.nav-btn:hover>svg{opacity:1;color:#c4b5fd}
+button.nav-btn.active>svg{opacity:1;color:#ddd6fe;filter:drop-shadow(0 0 5px rgba(167,139,250,.55))}
 button.nav-btn .nav-long,button.nav-btn .nav-short{font:inherit;opacity:1}
 button.nav-btn .nav-short{display:none}
 button.nav-btn:hover{background:#17131f;border:0;color:#f5f0ff}
@@ -172,7 +196,7 @@ textarea{min-height:180px;resize:vertical;line-height:1.6;display:block}
 #msg{margin-top:12px}
 
 /* ============ Output: tabs, notițe, fișe, test, podcast, chat ============ */
-#out{display:none;margin-top:36px;scroll-margin-top:96px}
+#out{display:none;margin-top:36px;scroll-margin-top:130px}
 .out-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 #title{font:600 clamp(1.35rem,2.6vw,1.9rem)/1.2 var(--font);letter-spacing:-.028em;margin:0;color:#fff}
 .tabs{display:flex;gap:6px;width:fit-content;max-width:100%;overflow-x:auto;padding:6px;margin-bottom:16px;border:1px solid rgba(255,255,255,.11);border-radius:999px;background:rgba(15,12,23,.78);scrollbar-width:none}
@@ -478,35 +502,53 @@ button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filt
 }
 /* ============ Navigație: toate tab-urile vizibile fără scroll orizontal ============ */
 @media(max-width:1260px){
-  .nav-shell{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand acct" "pills pills";padding:10px 20px;row-gap:8px}
+  .nav-shell{padding:10px 20px;row-gap:8px}
 }
-@media(max-width:900px){
-  button.nav-btn{font-size:13.5px;padding:9px 9px}
+@media(max-width:1100px){
+  button.nav-btn{font-size:13.5px;padding:9px 9px;gap:5px}
+  button.nav-btn>svg{width:15px;height:15px}
   button.nav-btn .nav-long{display:none}
   button.nav-btn .nav-short{display:inline}
 }
 @media(max-width:760px){
   .site-header{position:static}
   .nav-shell{padding:10px 12px;gap:8px 10px}
+  .nav-search{height:38px;padding:0 5px 0 10px;gap:6px}
+  .nav-search input{font-size:16px}
+  .search-results{position:fixed;left:12px;right:12px;top:60px;max-height:min(62vh,420px)}
   .nav-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:22px}
-  button.nav-btn{font-size:12.5px;padding:9px 4px;min-height:40px;border-radius:14px;justify-content:center;min-width:0}
+  button.nav-btn{font-size:12.5px;padding:9px 4px;min-height:40px;border-radius:14px;justify-content:center;min-width:0;gap:4px}
+  button.nav-btn>svg{width:14px;height:14px}
   button.nav-btn:last-child{grid-column:span 2}
+}
+@media(max-width:380px){
+  .nav-shell{padding:10px 8px;gap:8px 6px}
+  .nav-pills{padding:3px;gap:3px;border-radius:18px}
+  button.nav-btn{font-size:11px;gap:2px;padding:8px 1px}
+  button.nav-btn>svg{width:12px;height:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<canvas id="bgFx" aria-hidden="true"></canvas>
 <header class="site-header">
   <div class="nav-shell">
     <button type="button" class="brand" onclick="switchMainView('studio')" aria-label="Lumen AI – Studio de învățat">Lumen<span>AI</span></button>
+    <form class="nav-search" id="siteSearch" role="search" autocomplete="off">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input type="search" id="siteSearchInput" name="q" placeholder="Caută în Lumen AI…" aria-label="Caută în Lumen AI" role="combobox" aria-autocomplete="list" enterkeyhint="search" spellcheck="false" aria-controls="searchResults" aria-expanded="false">
+      <button type="button" class="search-clear" id="searchClear" aria-label="Șterge căutarea" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Rezultate căutare" hidden></div>
+    </form>
     <div class="nav-pills" role="tablist" aria-label="Secțiuni principale">
-      <button type="button" class="nav-btn active" data-view="studio" title="Studio de învățat">Studio</button>
-      <button type="button" class="nav-btn" data-view="homework" title="Ajutor la teme & Corector Ciornă"><span class="nav-long">Teme &amp; Corector</span><span class="nav-short">Teme</span></button>
-      <button type="button" class="nav-btn" data-view="bac" title="Mod Bac & Evaluare"><span class="nav-long">Bac &amp; Evaluare</span><span class="nav-short">Bac</span></button>
-      <button type="button" class="nav-btn" data-view="teacher" title="Mod Profesor"><span class="nav-long">Mod Profesor</span><span class="nav-short">Profesor</span></button>
-      <button type="button" class="nav-btn" data-view="saved" title="Lecții și teme salvate"><span class="nav-long">Lecții &amp; Teme</span><span class="nav-short">Lecții</span> (<span id="savedCount">0</span>)</button>
-      <button type="button" class="nav-btn" data-view="compete" title="Clasament & Orar"><span class="nav-long">Clasament &amp; Orar</span><span class="nav-short">Clasament</span></button>
-      <button type="button" class="nav-btn" data-view="help" title="Ghid & Ajutor"><span class="nav-long">Ghid &amp; Ajutor</span><span class="nav-short">Ghid</span></button>
+      <button type="button" class="nav-btn active" data-view="studio" title="Studio de învățat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="m12 7 .9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4Z" fill="currentColor" stroke="none"/></svg>Studio</button>
+      <button type="button" class="nav-btn" data-view="homework" title="Ajutor la teme & Corector Ciornă"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span class="nav-long">Teme &amp; Corector</span><span class="nav-short">Teme</span></button>
+      <button type="button" class="nav-btn" data-view="bac" title="Mod Bac & Evaluare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3.5 2.5 8.5 2.5 12 0v-5"/><path d="M22 10v6"/></svg><span class="nav-long">Bac &amp; Evaluare</span><span class="nav-short">Bac</span></button>
+      <button type="button" class="nav-btn" data-view="teacher" title="Mod Profesor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="nav-long">Mod Profesor</span><span class="nav-short">Profesor</span></button>
+      <button type="button" class="nav-btn" data-view="saved" title="Lecții și teme salvate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8.5 7h7"/></svg><span class="nav-long">Lecții &amp; Teme</span><span class="nav-short">Lecții</span> (<span id="savedCount">0</span>)</button>
+      <button type="button" class="nav-btn" data-view="compete" title="Clasament & Orar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1a3 3 0 0 0 3 3"/><path d="M17 6h3v1a3 3 0 0 1-3 3"/></svg><span class="nav-long">Clasament &amp; Orar</span><span class="nav-short">Clasament</span></button>
+      <button type="button" class="nav-btn" data-view="help" title="Ghid & Ajutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg><span class="nav-long">Ghid &amp; Ajutor</span><span class="nav-short">Ghid</span></button>
     </div>
     <a class="btn btn-primary nav-cta" href="#studio-start" onclick="switchMainView('studio')">✨ Generează cu Lumen AI</a>
     <div class="acct" id="acctBox">
@@ -1253,6 +1295,130 @@ document.querySelectorAll('#view-help .subtab').forEach(btn=>{
 document.querySelectorAll('#view-saved .subtab').forEach(btn=>{
   btn.addEventListener('click',()=>setSavedSub(btn.dataset.saved));
 });
+
+// Căutare în header: tab-uri + întrebări frecvente
+(function initSiteSearch(){
+  const form=$('#siteSearch'),input=$('#siteSearchInput'),clearBtn=$('#searchClear'),box=$('#searchResults');
+  if(!form||!input||!clearBtn||!box)return;
+  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  const index=[
+    {title:'Studio de învățat',hint:'Generează notițe, fișe, teste și podcast',keys:'studio studiu invatat invatare notite fise teste podcast genereaza incarca fisier transcrie lectie',go:()=>switchMainView('studio')},
+    {title:'Teme & Corector',hint:'Ajutor la teme și corectare',keys:'teme tema corector corectare ajutor poza exercitiu rezolvare',go:()=>switchMainView('homework')},
+    {title:'Bac & Evaluare',hint:'Simulări și examen final',keys:'bac bacalaureat evaluare examen final simulare',go:()=>switchMainView('bac')},
+    {title:'Mod Profesor',hint:'Fișe și teste gata de printat',keys:'profesor teacher fise lucru teste printat barem',go:()=>switchMainView('teacher')},
+    {title:'Lecții & Teme',hint:'Lecțiile și temele salvate',keys:'lectii lectie teme salvate arhiva greseli playlist',go:()=>switchMainView('saved')},
+    {title:'Clasament & Orar',hint:'XP, medalii, clasament și orar',keys:'clasament orar xp medalii progres leaderboard',go:()=>switchMainView('compete')},
+    {title:'Ghid & Ajutor',hint:'Întrebări frecvente și asistent',keys:'ghid ajutor faq intrebari frecvente asistent',go:()=>switchMainView('help')}
+  ];
+  document.querySelectorAll('#view-help .faq-item').forEach(d=>{
+    const s=d.querySelector('summary');if(!s)return;
+    const title=s.textContent.replace(/^\s*\d+\.\s*/,'').trim();
+    const body=(d.querySelector('div')||{}).textContent||'';
+    index.push({title,hint:'Ghid & Ajutor · Întrebări frecvente',keys:title+' '+body.slice(0,600),go:()=>{switchMainView('help');setHelpSub('faq');d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),80)}});
+  });
+  let results=[],active=-1;
+  function closeResults(){box.hidden=true;input.setAttribute('aria-expanded','false');active=-1}
+  function clearSearch(){input.value='';clearBtn.hidden=true;closeResults()}
+  function pick(i){const it=results[i];if(!it)return;clearSearch();input.blur();it.go()}
+  function highlight(i){
+    active=i;
+    [...box.querySelectorAll('.search-result')].forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-selected',n===i?'true':'false')});
+    const el=box.querySelector('.search-result.active');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});
+  }
+  function render(){
+    const q=norm(input.value);
+    clearBtn.hidden=!input.value;
+    if(!q){results=[];box.replaceChildren();closeResults();return}
+    const words=q.split(/\s+/).filter(Boolean),phrase=words.join(' ');
+    results=index.map(it=>{
+      const title=norm(it.title),hay=title+' '+norm(it.hint+' '+it.keys);
+      if(!words.every(w=>hay.includes(w)))return null;
+      let score=0;
+      if(title.startsWith(phrase))score+=4;else if(title.includes(phrase))score+=3;
+      if(title.split(/\s+/).some(w=>w.startsWith(words[0])))score+=1;
+      return {it,score};
+    }).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,6).map(x=>x.it);
+    box.replaceChildren();
+    if(!results.length){
+      const empty=document.createElement('div');empty.className='search-empty';empty.textContent='Nicio potrivire. Încearcă: lecții, teme, bac sau ghid.';
+      box.append(empty);
+    }else{
+      results.forEach((it,i)=>{
+        const b=document.createElement('button');b.type='button';b.className='search-result';b.setAttribute('role','option');b.setAttribute('aria-selected','false');
+        const t=document.createElement('b');t.textContent=it.title;
+        const h=document.createElement('small');h.textContent=it.hint||'';
+        b.append(t,h);b.addEventListener('click',()=>pick(i));box.append(b);
+      });
+    }
+    box.hidden=false;input.setAttribute('aria-expanded','true');active=-1;
+  }
+  input.addEventListener('input',render);
+  input.addEventListener('focus',()=>{if(input.value.trim())render()});
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){e.preventDefault();if(box.hidden)clearSearch();else{closeResults();input.blur()}}
+    else if(e.key==='ArrowDown'){if(results.length){e.preventDefault();highlight((active+1)%results.length)}}
+    else if(e.key==='ArrowUp'){if(results.length){e.preventDefault();highlight((active-1+results.length)%results.length)}}
+  });
+  input.addEventListener('search',()=>{if(!input.value)clearSearch()});
+  clearBtn.addEventListener('click',()=>{clearSearch();input.focus()});
+  form.addEventListener('submit',e=>{e.preventDefault();if(!results.length&&input.value.trim())render();pick(active>=0?active:0)});
+  document.addEventListener('pointerdown',e=>{if(!form.contains(e.target))closeResults()});
+})();
+
+// Fundal interactiv: particule lente + lumină care urmărește cursorul/degetul
+(function initBgFx(){
+  const c=$('#bgFx');if(!c)return;
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(reduce&&reduce.matches)return;
+  const ctx=c.getContext&&c.getContext('2d');if(!ctx)return;
+  let w=0,h=0,dots=[],raf=0,last=0,on=true;
+  const ptr={x:-1,y:-1,tx:-1,ty:-1,a:0,ta:0};
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    w=window.innerWidth;h=window.innerHeight;
+    c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.max(16,Math.min(44,Math.round(w*h/42000)));
+    dots=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.6,vx:(Math.random()-.5)*.18,vy:-(Math.random()*.2+.04),tw:Math.random()*6.28,hue:Math.random()<.5?262:286}));
+  }
+  function setPtr(e){ptr.tx=e.clientX;ptr.ty=e.clientY;ptr.ta=1;if(ptr.x<0){ptr.x=ptr.tx;ptr.y=ptr.ty}}
+  window.addEventListener('pointermove',setPtr,{passive:true});
+  window.addEventListener('pointerdown',setPtr,{passive:true});
+  window.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.ta=0},{passive:true});
+  window.addEventListener('pointercancel',()=>{ptr.ta=0},{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>{ptr.ta=0});
+  window.addEventListener('resize',resize);
+  function frame(t){
+    if(!on){raf=0;return}
+    raf=requestAnimationFrame(frame);
+    if(t-last<32)return;last=t;
+    ctx.clearRect(0,0,w,h);
+    ptr.a+=(ptr.ta-ptr.a)*.08;
+    ptr.x+=(ptr.tx-ptr.x)*.08;ptr.y+=(ptr.ty-ptr.y)*.08;
+    if(ptr.x>=0&&ptr.a>.01){
+      const g=ctx.createRadialGradient(ptr.x,ptr.y,0,ptr.x,ptr.y,300);
+      g.addColorStop(0,'rgba(139,92,246,'+(.13*ptr.a).toFixed(3)+')');
+      g.addColorStop(.5,'rgba(124,58,237,'+(.055*ptr.a).toFixed(3)+')');
+      g.addColorStop(1,'rgba(124,58,237,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    }
+    for(const d of dots){
+      d.x+=d.vx;d.y+=d.vy;
+      if(d.y<-8){d.y=h+8;d.x=Math.random()*w}
+      if(d.x<-8)d.x=w+8;else if(d.x>w+8)d.x=-8;
+      const pulse=.55+.45*Math.sin(t*.001+d.tw),al=.16+.22*pulse;
+      ctx.fillStyle='hsla('+d.hue+',85%,78%,'+(al*.28).toFixed(3)+')';
+      ctx.beginPath();ctx.arc(d.x,d.y,d.r*2.8,0,6.2832);ctx.fill();
+      ctx.fillStyle='hsla('+d.hue+',90%,86%,'+al.toFixed(3)+')';
+      ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,6.2832);ctx.fill();
+    }
+  }
+  function start(){if(raf)return;resize();last=0;raf=requestAnimationFrame(frame)}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}ctx.clearRect(0,0,w,h)}
+  document.addEventListener('visibilitychange',()=>{on=!document.hidden;if(on&&!raf&&!(reduce&&reduce.matches)){last=0;raf=requestAnimationFrame(frame)}});
+  if(reduce&&reduce.addEventListener)reduce.addEventListener('change',()=>{if(reduce.matches)stop();else start()});
+  start();
+})();
 
 // Progres, Medalii, Lecții salvate & Teme salvate în localStorage
 const STORE='lumen_progress_v2';
