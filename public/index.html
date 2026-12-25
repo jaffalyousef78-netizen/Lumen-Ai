@@ -75,16 +75,27 @@ button.nav-btn span{font:500 12px/1 var(--mono);opacity:.75}
 button.nav-btn span.nav-long,button.nav-btn span.nav-short{font:inherit;opacity:1}
 .nav-cta{display:none!important}
 .acct{grid-area:acct;justify-self:end}
-.acct{display:flex;align-items:center;margin-left:auto;flex:none;min-width:0}
+.acct{position:relative;display:flex;align-items:center;margin-left:auto;flex:none;min-width:0}
 .acct [hidden]{display:none!important}
 a.acct-login{min-height:40px;padding:9px 15px;font-size:14px;gap:8px;flex:none}
 a.acct-login .g-ico{flex:none;display:block}
-.acct-user{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+button.acct-user{display:flex;align-items:center;gap:8px;min-height:40px;padding:5px 10px 5px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:#fff;font:600 14px/1.2 var(--font);cursor:pointer;white-space:nowrap}
+button.acct-user:hover,button.acct-user[aria-expanded="true"]{background:#221b2f;border-color:rgba(167,139,250,.45)}
+.acct-chev{width:15px;height:15px;flex:none;color:#b9aed6;transition:transform .15s}
+button.acct-user[aria-expanded="true"] .acct-chev{transform:rotate(180deg)}
 .acct-avatar{width:28px;height:28px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#a855f7);font:700 13px/1 var(--font);color:#fff}
 .acct-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.acct-avatar-lg{width:42px;height:42px;font-size:17px}
 #acctName{font:600 14px/1.2 var(--font);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:104px}
-#logoutBtn{min-height:30px;padding:0 11px;font-size:12.5px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.16);color:#d3cde3;flex:none}
-#logoutBtn:hover{background:#221b2f;color:#fff}
+.acct-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:200;width:min(286px,calc(100vw - 24px));padding:10px;border-radius:20px;border:1px solid rgba(167,139,250,.28);background:linear-gradient(180deg,#1d1629,#110d1a);box-shadow:0 26px 60px -18px rgba(0,0,0,.9);display:flex;flex-direction:column;gap:4px}
+.acct-menu-head{display:flex;align-items:center;gap:11px;padding:8px 8px 12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px;min-width:0}
+.acct-menu-id{display:flex;flex-direction:column;gap:2px;min-width:0}
+.acct-menu-id b{font:600 14.5px/1.3 var(--font);color:#fff;overflow-wrap:anywhere}
+.acct-menu-id small{font:500 12.5px/1.35 var(--font);color:#b9aed6;overflow-wrap:anywhere}
+button.acct-menu-item{justify-content:flex-start;width:100%;min-height:40px;padding:9px 11px;border:0;border-radius:12px;background:transparent;color:#e9e4f5;font:600 14px/1.2 var(--font);text-align:left}
+button.acct-menu-item:hover{background:rgba(167,139,250,.14);border-color:transparent;color:#fff}
+button.acct-menu-item.danger{background:transparent;border:0;color:#fca5a5}
+button.acct-menu-item.danger:hover{background:rgba(248,113,113,.14);color:#fecaca}
 
 /* ============ Tipografie & elemente comune ============ */
 .eyebrow{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#b6a9e0}
@@ -442,6 +453,37 @@ button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filt
   .paper{padding:16px}
 }
 
+/* ============ Ascultare orală Bac (voce) & export harta mentală ============ */
+.mm-actions{margin:6px 0 12px}
+.ob-status{margin-top:12px;padding:10px 13px;border-radius:14px;background:rgba(139,92,246,.08);border:1px solid rgba(168,85,247,.24);color:#ddd6fe;font-size:14px;line-height:1.5;min-height:42px}
+.ob-status.listen{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08);color:#bbf7d0}
+.ob-status.speak{border-color:rgba(96,165,250,.4);background:rgba(96,165,250,.08);color:#bfdbfe}
+.ob-status.err{border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08);color:#fecaca}
+.ob-status.done{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1);color:#d1fae5}
+button.ob-mic-on{background:linear-gradient(135deg,#dc2626,#f97316);border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(248,113,113,.18);animation:obPulse 1.4s ease-in-out infinite}
+@keyframes obPulse{50%{box-shadow:0 0 0 9px rgba(248,113,113,.06)}}
+.ob-log{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:320px;overflow-y:auto}
+.ob-log:empty{display:none}
+.ob-msg{padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.55;max-width:92%;overflow-wrap:anywhere}
+.ob-msg.me{align-self:flex-end;background:rgba(139,92,246,.2);border:1px solid rgba(168,85,247,.38);color:#f3effc}
+.ob-msg.ai{align-self:flex-start;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);color:#e6e0f2}
+.ob-msg b{color:#fff}
+.ob-text-row{margin-top:10px}
+.ob-report{margin-top:16px;padding:16px 18px;border-radius:20px;border:1px solid rgba(168,85,247,.35);background:linear-gradient(180deg,rgba(139,92,246,.12),rgba(139,92,246,.03))}
+.ob-report-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ob-report-head h4{margin:0;font-size:17px}
+.ob-level{display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;font:700 12.5px/1 var(--mono);letter-spacing:.03em;text-transform:uppercase;border:1px solid transparent}
+.ob-level.n-experimentat{background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.5);color:#fde68a}
+.ob-level.n-avansat{background:rgba(139,92,246,.22);border-color:rgba(168,85,247,.55);color:#ddd6fe}
+.ob-level.n-mediu{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.45);color:#bfdbfe}
+.ob-concluzie{font-size:14.5px;line-height:1.6;color:#e9e4f5;margin-bottom:8px}
+.ob-list{margin-top:10px}
+.ob-list b{display:block;font-size:14px;color:#fff;margin-bottom:4px}
+.ob-list ul{margin:0;padding-left:20px}
+.ob-list li{font-size:14px;line-height:1.55;color:#ddd6fe;margin:3px 0}
+.ob-list.imb li{color:#fecaca}
+@media(max-width:760px){.ob-msg{max-width:100%}}
+
 /* ============ Responsive ============ */
 @media(max-width:1080px){.nav-cta{display:none}}
 @media(max-width:1024px){
@@ -457,9 +499,9 @@ button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filt
   a.acct-login{padding:0;width:40px;height:40px;min-height:40px}
   a.acct-login .acct-label{display:none}
   .acct-user{padding:4px;gap:4px}
+  .acct-chev{display:none}
   .acct-avatar{width:30px;height:30px}
   #acctName{display:none}
-  #logoutBtn{min-height:30px;padding:0 9px;font-size:12px}
   button.nav-btn{font-size:13.5px;padding:9px 11px}
   .hero{padding:46px 0 26px}
   .hero-sm{padding:38px 0 14px}
@@ -556,10 +598,21 @@ button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filt
         <svg class="g-ico" viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
         <span class="acct-label">Continuă cu Google</span>
       </a>
-      <div class="acct-user" id="acctUser" hidden>
+      <button type="button" class="acct-user" id="acctUser" hidden aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" title="Deschide meniul contului">
         <span class="acct-avatar" id="acctAvatar" aria-hidden="true"></span>
         <span id="acctName"></span>
-        <button type="button" id="logoutBtn" title="Deconectează-te din cont" aria-label="Deconectează-te">Ieși</button>
+        <svg class="acct-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="acct-menu" id="acctMenu" role="menu" aria-label="Meniul contului" hidden>
+        <div class="acct-menu-head">
+          <span class="acct-avatar acct-avatar-lg" id="acctMenuAvatar" aria-hidden="true"></span>
+          <div class="acct-menu-id">
+            <b id="acctMenuName"></b>
+            <small id="acctMenuEmail"></small>
+          </div>
+        </div>
+        <button type="button" class="acct-menu-item" id="logoutBtn" role="menuitem">↪ Ieși din cont</button>
+        <button type="button" class="acct-menu-item danger" id="acctDeleteBtn" role="menuitem">🗑 Șterge contul</button>
       </div>
     </div>
   </div>
@@ -773,6 +826,28 @@ button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filt
         </div>
         <div id="oralBox"></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" style="padding-top:0">
+    <div class="card" id="oralBacCard">
+      <h3>🎧 Ascultare orală Bac – simulare cu Profesor AI vocal</h3>
+      <p class="hint">Vorbește direct cu evaluatorul, ca la proba orală: apasă microfonul și răspunde cu voce tare, iar profesorul AI îți dă un feedback scurt și te întreabă mai departe, cu voce. Când ai terminat, apasă „Încheie ascultarea” și primești o evaluare cu puncte forte, de îmbunătățit și nivelul estimat.</p>
+      <div class="row">
+        <select id="obVoice" aria-label="Vocea evaluatorului" style="width:auto;flex:1 1 220px">
+          <option value="emil">👨‍🏫 Profesor Emil (voce bărbătească)</option>
+          <option value="alina">👩‍🏫 Profesoara Alina (voce feminină)</option>
+        </select>
+        <button type="button" class="p" id="obMicBtn">🎤 Pornește microfonul</button>
+        <button type="button" class="danger" id="obEndBtn">🏁 Încheie ascultarea</button>
+      </div>
+      <div class="ob-status" id="obStatus" role="status" aria-live="polite">Alege vocea și apasă „Pornește microfonul” ca să începi conversația. Dacă browserul nu suportă microfonul, poți scrie răspunsurile în caseta de mai jos.</div>
+      <div class="ob-log" id="obLog" aria-live="polite"></div>
+      <div class="row ob-text-row">
+        <input type="text" id="obText" placeholder="Sau scrie răspunsul aici…" aria-label="Răspunsul tău scris" autocomplete="off" style="flex:1 1 240px">
+        <button type="button" id="obSendBtn">Trimite</button>
+      </div>
+      <div id="obReport"></div>
     </div>
   </section>
 
@@ -1162,6 +1237,17 @@ button.demo-cta:hover{background:#f3e8ff;border-color:#f3e8ff;color:#0b0714;filt
       <button type="button" class="ok-btn" id="resultWaBtn">📤 Trimite pe WhatsApp</button>
       <button type="button" id="resultCloseBtn">Închide</button>
     </div>
+  </div>
+</div>
+<div class="modal-back" id="deleteModal" hidden role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+  <div class="modal-card">
+    <h3 id="deleteModalTitle">🗑 Șterge contul</h3>
+    <p class="hint">Sigur vrei să ștergi contul? Se vor șterge definitiv datele contului tău (progres, lecții salvate, teme, caietul de greșeli și playlist) și vei fi deconectat. Această acțiune nu poate fi anulată.</p>
+    <div class="row">
+      <button type="button" id="deleteCancelBtn">Anulează</button>
+      <button type="button" class="danger" id="deleteConfirmBtn">🗑 Șterge definitiv contul</button>
+    </div>
+    <p class="hint" id="deleteMsg" hidden style="margin-top:10px"></p>
   </div>
 </div>
 <script src="/vendor/katex/katex.min.js"></script>
@@ -1572,24 +1658,28 @@ function setAuth(user){
   if(box)box.hidden=!authUser;
   const hint=$('#dashHint'),fn=$('#footNote');
   if(authUser){
-    const av=$('#acctAvatar');
-    if(av){
-      const initial=String(authUser.name||authUser.email||'?').trim().charAt(0).toUpperCase()||'?';
-      av.textContent=initial;
-      if(authUser.picture){
-        const im=document.createElement('img');
-        im.alt=''; im.referrerPolicy='no-referrer'; im.src=authUser.picture;
-        im.onerror=()=>{ av.textContent=initial; };
-        av.replaceChildren(im);
-      }
-    }
+    paintAvatar($('#acctAvatar'),authUser);paintAvatar($('#acctMenuAvatar'),authUser);
     const nm=$('#acctName'); if(nm)nm.textContent=authUser.name||authUser.email||'Contul meu';
-    if(box)box.title=authUser.email||'';
+    const mn=$('#acctMenuName'); if(mn)mn.textContent=authUser.name||authUser.email||'Contul meu';
+    const me=$('#acctMenuEmail'); if(me)me.textContent=authUser.email||'';
+    if(box)box.title='Deschide meniul contului'+(authUser.email?' · '+authUser.email:'');
     if(hint)hint.textContent='Conectat ca '+(authUser.email||authUser.name)+' · progresul, lecțiile și temele se salvează automat în contul tău Google.';
     if(fn)fn.textContent='Progresul tău este salvat în contul tău Google.';
   }else{
     if(hint)hint.textContent='Progresul și medaliile sunt salvate în acest browser, pe acest dispozitiv. Conectează-te cu Google ca să le ai și pe telefon.';
     if(fn)fn.textContent='Progresul tău este salvat doar pe acest dispozitiv.';
+    closeAcctMenu();
+  }
+}
+function paintAvatar(av,u){
+  if(!av||!u)return;
+  const initial=String(u.name||u.email||'?').trim().charAt(0).toUpperCase()||'?';
+  av.textContent=initial;
+  if(u.picture){
+    const im=document.createElement('img');
+    im.alt=''; im.referrerPolicy='no-referrer'; im.src=u.picture;
+    im.onerror=()=>{ av.textContent=initial; };
+    av.replaceChildren(im);
   }
 }
 async function initAuth(){
@@ -1613,13 +1703,47 @@ async function initAuth(){
     }
   }catch(e){}
 }
+function clearLocalAccount(){
+  try{ localStorage.removeItem(STORE); localStorage.removeItem(LESSONS_STORE); localStorage.removeItem(HW_STORE); localStorage.removeItem(MISTAKES_STORE); localStorage.removeItem(PLAYLIST_STORE); localStorage.removeItem(OWNER_KEY); }catch(e){}
+}
 async function logout(){
   clearTimeout(syncTimer); authUser=null;
   try{ await fetch('/api/auth/logout',{method:'POST'}); }catch(e){}
-  try{ localStorage.removeItem(STORE); localStorage.removeItem(LESSONS_STORE); localStorage.removeItem(HW_STORE); localStorage.removeItem(MISTAKES_STORE); localStorage.removeItem(PLAYLIST_STORE); localStorage.removeItem(OWNER_KEY); }catch(e){}
+  clearLocalAccount();
   location.reload();
 }
 $('#logoutBtn').addEventListener('click',logout);
+
+// Meniul contului: doar datele contului (avatar, nume, email) + ieșire + ștergere cont cu confirmare
+function closeAcctMenu(){const m=$('#acctMenu'),b=$('#acctUser');if(m)m.hidden=true;if(b)b.setAttribute('aria-expanded','false')}
+function openDeleteModal(){const m=$('#deleteModal');if(!m)return;closeAcctMenu();$('#deleteMsg').hidden=true;$('#deleteConfirmBtn').disabled=false;$('#deleteConfirmBtn').textContent='🗑 Șterge definitiv contul';m.hidden=false}
+function closeDeleteModal(){const m=$('#deleteModal');if(m)m.hidden=true}
+async function deleteAccount(){
+  const btn=$('#deleteConfirmBtn'),msg=$('#deleteMsg');
+  btn.disabled=true;btn.textContent='Șterg contul…';msg.hidden=true;
+  clearTimeout(syncTimer);
+  try{
+    const r=await fetch('/api/account',{method:'DELETE'});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Nu am putut șterge contul acum. Încearcă din nou.');
+    authUser=null;clearLocalAccount();closeDeleteModal();
+    location.reload();
+  }catch(e){
+    btn.disabled=false;btn.textContent='🗑 Șterge definitiv contul';
+    msg.textContent='⚠️ '+(e&&e.message?e.message:'Nu am putut șterge contul acum. Încearcă din nou.');msg.hidden=false;
+  }
+}
+$('#acctUser').addEventListener('click',e=>{
+  e.stopPropagation();
+  const m=$('#acctMenu'),b=$('#acctUser');if(!m)return;
+  const show=m.hidden;m.hidden=!show;b.setAttribute('aria-expanded',show?'true':'false');
+});
+document.addEventListener('click',e=>{const m=$('#acctMenu');if(m&&!m.hidden&&!(e.target.closest&&e.target.closest('#acctBox')))closeAcctMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAcctMenu();if($('#deleteModal')&&!$('#deleteModal').hidden)closeDeleteModal()}});
+$('#acctDeleteBtn').addEventListener('click',openDeleteModal);
+$('#deleteCancelBtn').addEventListener('click',closeDeleteModal);
+$('#deleteConfirmBtn').addEventListener('click',deleteAccount);
+$('#deleteModal').addEventListener('click',e=>{if(e.target.id==='deleteModal')closeDeleteModal()});
 
 function renderMedals(){
   const xp=Number(progress.xp)||0;
@@ -2261,7 +2385,7 @@ function cards(p){
   r.append(pv,n,sh,nx);p.append(r);
 }
 
-// ---------- Podcast cu voce naturală (Gemini TTS) ----------
+// ---------- Podcast cu voce naturală (script DeepSeek/Gemini + voce Edge TTS) ----------
 const fmtTime=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
 let podRangesFor=null,podRangesCache=null;
 function podRanges(lines){
@@ -2307,10 +2431,13 @@ async function ensureAudio(){
     if(tab==='pod'){draw();podAudio.play().catch(()=>{})}
   }catch(e){
     podBusy=false;podErr=(e&&e.message)||'Nu am putut genera vocea acum. Încearcă din nou.';
-    if(tab==='pod')draw();
+    if(tab==='pod'){
+      draw();
+      if(window.speechSynthesis&&pod){showToast('⚠️ Vocea AI nu e disponibilă acum. Ascultăm scriptul cu vocea browserului.');speakFallback()}
+    }
   }
 }
-// Rezervă: dacă Gemini TTS nu e disponibil (ex. limita zilnică gratuită), scriptul poate fi ascultat cu vocea browserului.
+// Rezervă: dacă edge-tts nu e disponibil momentan, scriptul poate fi ascultat cu vocea browserului.
 function fbButton(){
   const f=el('button','',fbOn?'⏹ Oprește lectura':'🔊 Ascultă cu vocea browserului (fără AI)');
   f.type='button';f.onclick=speakFallback;return f;
@@ -2372,7 +2499,7 @@ function podView(p){
   }
   p.append(el('h3','',pod.title||'Podcast'));
   if(podBusy){
-    p.append(el('div','hint','🎙️ Generez vocea cu Gemini TTS… durează 30–90 de secunde.'));
+    p.append(el('div','hint','🎙️ Generez vocea podcastului cu voci naturale românești… durează câteva secunde.'));
   } else if(!podAudio){
     const b=el('button','p','🔊 Generează vocea');
     b.type='button';b.onclick=()=>ensureAudio();
@@ -2568,7 +2695,65 @@ function mindView(p){
   const mm=mindData();
   if(!mm.branches.length){p.append(el('div','hint','Harta mentală apare după ce generezi lecția. Apasă „Generează cu Lumen AI”.'));return}
   p.append(el('div','sum','🧠 Harta mentală a lecției: ideea centrală, ramurile principale și subideile esențiale — vizual, dintr-o privire.'));
+  const row=el('div','row mm-actions');
+  [['png','⬇️ Salvează PNG (.png)'],['pdf','⬇️ Salvează PDF (.pdf)']].forEach(([kind,label])=>{
+    const b=el('button','',label);b.type='button';b.onclick=()=>exportMind(kind);row.append(b);
+  });
+  p.append(row);
   const w=el('div','mm-wrap');w.innerHTML=mindSVG(mm);p.append(w);
+}
+// ---------- Export hartă mentală: PNG / PDF (canvas + PDF minimal cu JPEG, fără biblioteci) ----------
+function saveBlob(blob,name){
+  if(!blob)return false;
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return true;
+}
+function canvasBlob(cv,type,quality){return new Promise(res=>{try{cv.toBlob(b=>res(b),type,quality)}catch(e){res(null)}})}
+function mindCanvas(){
+  return new Promise((ok,no)=>{
+    const mm=mindData();
+    if(!mm.branches.length)return no(new Error('Harta mentală nu este disponibilă.'));
+    const W=2400,H=1520,svg=mindSVG(mm).replace('<svg viewBox="0 0 1200 760"','<svg width="'+W+'" height="'+H+'" viewBox="0 0 1200 760"'),img=new Image();
+    img.onload=()=>{
+      try{
+        const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
+        ctx.fillStyle='#0b0912';ctx.fillRect(0,0,W,H);
+        const g=ctx.createRadialGradient(W/2,H*.45,20,W/2,H*.45,1100);g.addColorStop(0,'rgba(139,92,246,.16)');g.addColorStop(1,'rgba(139,92,246,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+        ctx.drawImage(img,0,0,W,H);ok(cv);
+      }catch(e){no(e)}
+    };
+    img.onerror=()=>no(new Error('Nu am putut desena harta mentală.'));
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  });
+}
+function pdfWithJpeg(jpeg,W,H){
+  const enc=new TextEncoder(),chunks=[];let len=0;
+  const put=x=>{const b=typeof x==='string'?enc.encode(x):x;chunks.push(b);len+=b.length};
+  const pw=842,ph=Math.round(pw*H/W*100)/100,content='q '+pw+' 0 0 '+ph+' 0 0 cm /Im0 Do Q\n',xref=[0];
+  put('%PDF-1.4\n');
+  const obj=s=>{xref.push(len);put(s)};
+  obj('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n');
+  obj('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n');
+  obj('3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >> endobj\n');
+  xref.push(len);put('4 0 obj << /Type /XObject /Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >> stream\n');put(jpeg);put('\nendstream endobj\n');
+  obj('5 0 obj << /Length '+enc.encode(content).length+' >> stream\n'+content+'endstream endobj\n');
+  const start=len;let x='xref\n0 6\n0000000000 65535 f \n';
+  for(let i=1;i<6;i++)x+=String(xref[i]).padStart(10,'0')+' 00000 n \n';
+  x+='trailer << /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';put(x);
+  return new Blob(chunks,{type:'application/pdf'});
+}
+async function exportMind(kind){
+  try{
+    const cv=await mindCanvas();
+    if(kind==='pdf'){
+      const jpg=await canvasBlob(cv,'image/jpeg',0.92);if(!jpg)throw new Error('export');
+      saveBlob(pdfWithJpeg(new Uint8Array(await jpg.arrayBuffer()),cv.width,cv.height),'lumen-harta-minte.pdf');
+      showToast('⬇️ Harta mentală a fost salvată ca PDF.');
+    }else{
+      const png=await canvasBlob(cv,'image/png');if(!png)throw new Error('export');
+      saveBlob(png,'lumen-harta-minte.png');
+      showToast('⬇️ Harta mentală a fost salvată ca PNG.');
+    }
+  }catch(e){showToast('Nu am putut salva harta mentală acum. Încearcă din nou.')}
 }
 
 // ---------- Card de rezultat 9:16 (1080×1920) ----------
@@ -2847,6 +3032,211 @@ async function oralSend(text){
 }
 $('#oralStartBtn').onclick=oralStart;
 
+// ---------- Ascultare orală Bac: profesor AI vocal (SpeechRecognition + Edge TTS) ----------
+const OB_SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let obHist=[],obBusy=false,obDone=false,obWanted=false,obSession=0,obRec=null,obRecActive=false,obSpeaking=false,obAudio=null,obAudioUrl='',obFinal='',obAudioSeq=0;
+function obPersona(){return $('#obVoice')&&$('#obVoice').value==='alina'?'Profesoara Alina':'Profesorul Emil'}
+function obMaterial(){
+  let m=(src||'').trim();
+  if(D){
+    const parts=[];
+    if(D.title)parts.push('Titlu: '+D.title);
+    if(D.summary)parts.push(D.summary);
+    (Array.isArray(D.notes)?D.notes:[]).forEach(n=>{if(n&&n.h)parts.push(n.h+': '+(Array.isArray(n.points)?n.points.join('; '):''))});
+    const dt=parts.join('\n').trim();
+    if(dt.length>m.length)m=dt+'\n'+m;
+  }
+  return (m.trim()||DEMO_SRC).slice(0,28000);
+}
+function obTopic(){return ((D&&D.title)||'').trim()||((src||'').trim().split('\n')[0]||'').slice(0,90)||'Lecția curentă'}
+function obStatus(text,state){const s=$('#obStatus');if(!s)return;s.textContent=text;s.className='ob-status'+(state?' '+state:'')}
+function obRenderLog(){
+  const box=$('#obLog');if(!box)return;box.replaceChildren();
+  obHist.forEach(m=>{const d=el('div','ob-msg '+(m.role==='user'?'me':'ai'));d.append(el('b','',m.role==='user'?'Tu:':(m.who||obPersona())+':'));d.append(document.createTextNode(' '+m.content));box.append(d)});
+  box.scrollTop=1e5;
+}
+function obSetButtons(){
+  const mic=$('#obMicBtn'),end=$('#obEndBtn'),send=$('#obSendBtn'),txt=$('#obText');if(!mic||!end||!send||!txt)return;
+  mic.textContent=obWanted?'⏹ Oprește microfonul':'🎤 Pornește microfonul';
+  mic.classList.toggle('ob-mic-on',obWanted);
+  mic.disabled=obDone||(!OB_SR&&!obWanted);
+  end.disabled=obBusy||obDone||!obHist.some(m=>m.role==='user');
+  send.disabled=obBusy||obDone;txt.disabled=obBusy||obDone;
+  const vs=$('#obVoice');if(vs)vs.disabled=obHist.length>0||obDone; // vocea rămâne aleasă pe toată ascultarea
+}
+function obAbortRec(){
+  obRecActive=false;
+  if(obRec){try{obRec.onresult=null;obRec.onend=null;obRec.onerror=null;obRec.abort()}catch(e){}obRec=null}
+}
+function obStopAudio(){
+  obAudioSeq++;
+  const a=obAudio;obAudio=null;
+  if(a){const h=a.onended;try{a.onended=null;a.onerror=null;a.pause()}catch(e){}if(typeof h==='function'){try{h()}catch(e){}}}
+  if(obAudioUrl){URL.revokeObjectURL(obAudioUrl);obAudioUrl=''}
+  if(window.speechSynthesis){try{speechSynthesis.cancel()}catch(e){}}
+  obSpeaking=false;
+}
+function obFailMic(msg){obWanted=false;obAbortRec();obSetButtons();obStatus('⚠️ '+msg,'err')}
+function obListen(){
+  if(!OB_SR||!obWanted||obDone||obBusy||obSpeaking||obRecActive)return;
+  let rec;try{rec=new OB_SR()}catch(e){return obFailMic('Microfonul nu este disponibil în acest browser. Scrie răspunsul în caseta de mai jos.')}
+  obRec=rec;obRecActive=true;obFinal='';
+  rec.lang='ro-RO';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  rec.onresult=e=>{
+    let interim='',fin='';
+    for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else interim+=r[0].transcript}
+    if(fin)obFinal=(obFinal+' '+fin).trim();
+    const show=(obFinal+' '+interim).trim();
+    if(show&&obWanted)obStatus('🎙️ Te ascult: „'+show+'”','listen');
+  };
+  rec.onerror=e=>{
+    const err=e&&e.error||'';
+    if(err==='not-allowed'||err==='service-not-allowed')obFailMic('Microfonul nu are permisiunea browserului. Permite accesul la microfon și încearcă din nou.');
+    else if(err==='audio-capture')obFailMic('Nu am găsit niciun microfon. Verifică dispozitivul și încearcă din nou.');
+  };
+  rec.onend=()=>{
+    if(obRec===rec){obRec=null;obRecActive=false}
+    const text=obFinal.trim();obFinal='';
+    if(text&&!obDone&&!obBusy){obSend(text);return}
+    if(obWanted&&!obDone&&!obBusy&&!obSpeaking){obStatus('🎙️ Te ascult… vorbește liniștit.','listen');setTimeout(()=>{if(obWanted&&!obDone&&!obBusy&&!obSpeaking&&!obRecActive)obListen()},250)}
+  };
+  try{rec.start();obStatus('🎙️ Te ascult… vorbește liniștit.','listen')}
+  catch(e){if(obRec===rec){obRec=null;obRecActive=false}if(obWanted&&!obDone&&!obBusy&&!obSpeaking)setTimeout(()=>{if(obWanted&&!obDone&&!obBusy&&!obSpeaking&&!obRecActive)obListen()},400)}
+}
+function obSpeakFallback(text,done){
+  if(window.speechSynthesis&&window.SpeechSynthesisUtterance){
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(String(text||'').slice(0,1000));u.lang='ro-RO';u.rate=1;u.pitch=$('#obVoice').value==='alina'?1.1:0.85;
+      let fin=false;const end=()=>{if(fin)return;fin=true;done()};
+      u.onend=end;u.onerror=end;speechSynthesis.speak(u);
+      setTimeout(end,Math.max(4000,String(text||'').length*140));
+      return;
+    }catch(e){}
+  }
+  done();
+}
+function obTTS(text){
+  return new Promise(resolve=>{
+    let settled=false;const done=()=>{if(settled)return;settled=true;resolve()};
+    const fallback=()=>obSpeakFallback(text,done);
+    const my=obAudioSeq;
+    (async()=>{
+      try{
+        const isA=$('#obVoice').value==='alina';
+        const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'tts',voice:isA?'elena':'andrei',lines:[{host:isA?'host1':'host2',who:isA?'Elena':'Andrei',text:String(text||'').slice(0,1000)}]})});
+        if(my!==obAudioSeq)return done();
+        if(!r.ok)return fallback();
+        const blob=await r.blob();if(my!==obAudioSeq)return done();
+        if(!blob||!blob.size)return fallback();
+        const url=URL.createObjectURL(blob);obAudioUrl=url;const a=new Audio(url);obAudio=a;
+        const end=()=>{if(obAudio===a)obAudio=null;if(obAudioUrl===url){URL.revokeObjectURL(url);obAudioUrl=''}done()};
+        a.onended=end;
+        a.onerror=()=>{if(obAudio===a)obAudio=null;if(obAudioUrl===url){URL.revokeObjectURL(url);obAudioUrl=''}fallback()};
+        try{await a.play()}catch(e){if(my===obAudioSeq&&obAudio===a){obAudio=null;if(obAudioUrl===url){URL.revokeObjectURL(url);obAudioUrl=''}fallback()}}
+      }catch(e){if(my===obAudioSeq)fallback();else done()}
+    })();
+  });
+}
+async function obPlayReply(text,token){
+  obSpeaking=true;obSetButtons();obStatus('🔊 '+obPersona()+' vorbește…','speak');
+  await obTTS(text);
+  if(token!==obSession)return;
+  obSpeaking=false;obSetButtons();
+  if(obDone)return;
+  if(obWanted){obStatus('🎙️ Te ascult… vorbește liniștit.','listen');obListen()}
+  else obStatus('Profesorul a terminat. Apasă „Pornește microfonul” ca să continui sau „Încheie ascultarea”.','idle');
+}
+async function obAsk(transcript,token){
+  obBusy=true;obSetButtons();
+  try{
+    const r=await api('oralBac',{material:obMaterial(),topic:obTopic(),voice:$('#obVoice').value==='alina'?'alina':'emil',transcript:transcript||''});
+    if(token!==obSession)return;
+    const text=String(r||'').trim()||'Hai să începem. Povestește-mi despre tema lecției.';
+    obHist.push({role:'assistant',content:text,who:obPersona()});obRenderLog();obBusy=false;obSetButtons();
+    await obPlayReply(text,token);
+  }catch(e){
+    if(token!==obSession)return;
+    obBusy=false;if(!obHist.length)obWanted=false;obSetButtons();
+    obStatus('⚠️ '+((e&&e.message)||'Nu am putut continua acum. Încearcă din nou.'),'err');
+  }
+}
+async function obStart(){
+  const token=++obSession;
+  obStopAudio();obAbortRec();
+  obHist=[];obDone=false;obBusy=false;obSpeaking=false;obWanted=true;
+  const rep=$('#obReport');if(rep)rep.replaceChildren();
+  obRenderLog();obSetButtons();obStatus('⏳ '+obPersona()+' pregătește prima întrebare…','speak');
+  await obAsk('',token);
+}
+async function obSend(text){
+  const v=String(text||'').trim();if(!v||obBusy||obDone)return;
+  let token=obSession;
+  // un răspuns nou anulează replica veche încă în curs (audio sau cerere API)
+  if(obSpeaking){token=++obSession;obStopAudio();obAbortRec()}
+  else if(!obHist.length){token=++obSession;const rep=$('#obReport');if(rep)rep.replaceChildren()}
+  if(obRec){try{obRec.stop()}catch(e){}}
+  obHist.push({role:'user',content:v});obRenderLog();obFinal='';
+  const transcript=obHist.map(m=>(m.role==='user'?'Elev: ':'Examinator: ')+m.content).join('\n');
+  await obAsk(transcript,token);
+}
+async function obEnd(){
+  if(obBusy||obDone||!obHist.length)return;
+  if(!obHist.some(m=>m.role==='user')){obStatus('Răspunde la cel puțin o întrebare înainte de a încheia ascultarea.','err');return}
+  const token=++obSession;obWanted=false;obAbortRec();obStopAudio();
+  obBusy=true;obSetButtons();obStatus('📝 Pregătesc evaluarea ascultării…','speak');
+  try{
+    const transcript=obHist.map(m=>(m.role==='user'?'Elev: ':'Examinator: ')+m.content).join('\n');
+    const r=await api('oralBacReport',{material:obMaterial(),topic:obTopic(),transcript});
+    if(token!==obSession)return;
+    obDone=true;obBusy=false;obSetButtons();obRenderReport(r||{});obStatus('✅ Ascultarea s-a încheiat. Ai mai jos evaluarea profesorului.','done');
+  }catch(e){
+    if(token!==obSession)return;
+    obBusy=false;obSetButtons();obStatus('⚠️ '+((e&&e.message)||'Nu am putut genera evaluarea acum. Încearcă din nou.'),'err');
+  }
+}
+function obRenderReport(r){
+  const box=$('#obReport');if(!box)return;box.replaceChildren();
+  const rawNivel=String(r.nivel||'').trim(),nivel=['Experimentat','Avansat','Mediu'].includes(rawNivel)?rawNivel:'Mediu';
+  const card=el('div','ob-report'),head=el('div','ob-report-head');
+  head.append(el('h4','','📋 Evaluarea ascultării'),el('span','ob-level n-'+nivel.toLowerCase(),nivel));
+  card.append(head);
+  if(r.concluzie)card.append(el('p','ob-concluzie',String(r.concluzie)));
+  const list=(title,arr,cls)=>{const items=Array.isArray(arr)?arr.map(x=>String(x||'').trim()).filter(Boolean):[];if(!items.length)return;const w=el('div','ob-list '+cls);w.append(el('b','',title));const ul=el('ul');items.forEach(x=>ul.append(el('li','',x)));w.append(ul);card.append(w)};
+  list('💪 Puncte forte',r.puncte_forte,'forte');
+  list('📈 De îmbunătățit',r.de_imbunatatit,'imb');
+  card.append(el('p','hint','Nivelul estimat: '+nivel+' (orientativ, după răspunsurile din această simulare).'));
+  const row=el('div','row'),again=el('button','ok-btn','🔁 Începe o ascultare nouă');again.type='button';again.onclick=obNewSession;row.append(again);card.append(row);
+  box.append(card);
+}
+function obNewSession(){
+  obSession++;obWanted=false;obDone=false;obBusy=false;obAbortRec();obStopAudio();
+  obHist=[];obRenderLog();const rep=$('#obReport');if(rep)rep.replaceChildren();
+  obSetButtons();obStatus('Alege vocea și apasă „Pornește microfonul” ca să începi o conversație nouă.','idle');
+}
+if($('#obMicBtn')){
+  $('#obMicBtn').onclick=async()=>{
+    if(obDone)return;
+    if(!OB_SR){obStatus('⚠️ Browserul tău nu suportă recunoașterea vocală. Scrie răspunsul în caseta de mai jos.','err');return}
+    if(obWanted){
+      obWanted=false;obSetButtons();
+      if(obRec){try{obRec.stop()}catch(e){}}
+      if(!obSpeaking&&!obBusy)obStatus('Microfon oprit. Apasă din nou ca să continui conversația.','idle');
+      return;
+    }
+    obWanted=true;obSetButtons();
+    if(!obHist.length){await obStart();return}
+    if(obBusy){obStatus('⏳ '+obPersona()+' pregătește răspunsul… microfonul pornește imediat după aceea.','speak');return}
+    if(obSpeaking){obStatus('🔊 '+obPersona()+' vorbește… microfonul pornește după ce termină.','speak');return}
+    obListen();
+  };
+  $('#obEndBtn').onclick=obEnd;
+  $('#obText').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#obSendBtn').click()}};
+  $('#obSendBtn').onclick=()=>{const i=$('#obText'),v=i.value;i.value='';obSend(v)};
+  $('#obVoice').onchange=()=>{if(!obHist.length&&!obBusy)obStatus('Voce selectată: '+obPersona()+' · apasă „Pornește microfonul” ca să începi.','idle')};
+  obSetButtons();
+}
+
 // ---------- Printare (fereastră ascunsă, fără biblioteci) ----------
 function printHTML(title,html){
   const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');
@@ -3019,6 +3409,65 @@ function teacherHTML(r,mode,forPrint){
   }
   return h;
 }
+function teacherCanvas(r,mode,gradeLabel){
+  const W=1240,PAD=72,CW=W-PAD*2,F='Georgia, "Times New Roman", serif',A='Arial, Helvetica, sans-serif';
+  let cy=0;
+  const clean=s=>plainMath(String(s==null?'':s)).replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+  const wrap=(ctx,text,font,maxW)=>{ctx.font=font;const words=clean(text).split(' ').filter(Boolean),out=[];let ln='';for(const w of words){const t=ln?ln+' '+w:w;if(ln&&ctx.measureText(t).width>maxW){out.push(ln);ln=w}else ln=t}if(ln)out.push(ln);return out.length?out:['']};
+  const layout=ctx=>{
+    cy=PAD;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    const title=r.titlu||(mode==='test'?'Test de evaluare':'Fișă de lucru');
+    wrap(ctx,title,'700 36px '+F,CW).forEach(l=>{ctx.font='700 36px '+F;ctx.fillStyle='#14121a';ctx.fillText(l,PAD,cy+36);cy+=46});
+    const items=Array.isArray(r.items)?r.items:[];
+    const total=items.reduce((n,x)=>n+(Number(x.punctaj)||0),0);
+    const meta=[r.clasa||gradeLabel||'',r.materie||teacherSubjectLabel(),'Total: '+total+' puncte'].filter(Boolean).join(' · ');
+    ctx.font='500 19px '+A;ctx.fillStyle='#55506a';ctx.fillText(meta,PAD,cy+20);cy+=34;
+    ctx.strokeStyle='#14121a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(PAD,cy);ctx.lineTo(W-PAD,cy);ctx.stroke();cy+=28;
+    ctx.font='400 19px '+A;ctx.fillStyle='#33313d';ctx.fillText('Numele și prenumele: ______________________________   Clasa: _________   Data: __________',PAD,cy+20);cy+=44;
+    const drawRow=(label,pts,size,lh,color)=>{
+      const pf='700 '+(size-2)+'px '+A;ctx.font=pf;const pw=ctx.measureText(pts).width;
+      const lines=wrap(ctx,label,'400 '+size+'px '+F,CW-pw-22);
+      lines.forEach((ln,i)=>{
+        ctx.font='400 '+size+'px '+F;ctx.fillStyle=color;ctx.textAlign='left';ctx.fillText(ln,PAD,cy+size);
+        if(i===0){ctx.font=pf;ctx.fillStyle='#6d28d9';ctx.textAlign='right';ctx.fillText(pts,W-PAD,cy+size);ctx.textAlign='left'}
+        cy+=lh;
+      });
+      cy+=8;
+    };
+    const section=t=>{
+      const txt=t.toUpperCase();ctx.font='700 17px '+A;const tw=ctx.measureText(txt).width,bx=PAD,by=cy+4,bw=tw+28,bh=32;
+      ctx.fillStyle='#f1ebfb';ctx.strokeStyle='#7c3aed';ctx.lineWidth=1.5;ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,16);else ctx.rect(bx,by,bw,bh);
+      ctx.fill();ctx.stroke();ctx.fillStyle='#5b21b6';ctx.fillText(txt,bx+14,by+22);cy=by+bh+12;
+    };
+    const row=(it,n)=>drawRow((n+1)+'. '+clean(it.enunt||'')+(it.tip?' ('+clean(it.tip)+')':''),'('+(Number(it.punctaj)||0)+' p)',22,30,'#14121a');
+    if(mode==='test'){
+      const common=items.filter(x=>Number(x.varianta)===0);
+      if(common.length){section('Comun – ambele variante');common.forEach(row)}
+      [1,2].forEach(v=>{const list=items.filter(x=>Number(x.varianta)===v);if(!list.length)return;section('Varianta '+v);list.forEach(row)});
+    }else items.forEach(row);
+    const barem=Array.isArray(r.barem)?r.barem:[];
+    if(barem.length){
+      cy+=22;ctx.strokeStyle='#d8d3e6';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(PAD,cy);ctx.lineTo(W-PAD,cy);ctx.stroke();cy+=22;
+      ctx.font='700 30px '+F;ctx.fillStyle='#14121a';ctx.fillText('Barem de corectare',PAD,cy+30);cy+=42;
+      ctx.font='500 17px '+A;ctx.fillStyle='#55506a';ctx.fillText(meta,PAD,cy+16);cy+=30;
+      barem.forEach((b,i)=>drawRow((i+1)+'. '+clean(b.rezolvare||''),'('+(Number(b.punctaj)||0)+' p)',21,29,'#3b2a63'));
+    }
+  };
+  const mctx=document.createElement('canvas').getContext('2d');layout(mctx);
+  const H=Math.max(1754,Math.ceil(cy+PAD));
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);layout(ctx);
+  return cv;
+}
+async function downloadTeacherImage(r,mode,gradeLabel,kind){
+  try{
+    const cv=teacherCanvas(r,mode,gradeLabel),blob=await canvasBlob(cv,kind==='jpg'?'image/jpeg':'image/png',0.92);
+    if(!blob)throw new Error('export');
+    saveBlob(blob,'lumen-'+(mode==='test'?'test':'fisa')+'.'+(kind==='jpg'?'jpg':'png'));
+    showToast(kind==='jpg'?'⬇️ Materialul a fost salvat ca JPG.':'⬇️ Materialul a fost salvat ca PNG.');
+  }catch(e){showToast('Nu am putut salva imaginea acum. Încearcă din nou.')}
+}
 function renderTeacher(r,mode,gradeLabel){
   const out=$('#teacherOut');out.replaceChildren();
   r=r||{};
@@ -3027,7 +3476,13 @@ function renderTeacher(r,mode,gradeLabel){
   const row=el('div','row');
   const pr=el('button','p','🖨️ Printează / Salvează PDF');pr.type='button';
   pr.onclick=()=>printHTML(r.titlu||'Lumen AI – Mod Profesor',teacherHTML(r,mode,true));
-  row.append(pr);out.append(row);
+  row.append(pr);
+  [['png','⬇️ Salvează PNG (.png)'],['jpg','⬇️ Salvează JPG (.jpg)']].forEach(([kind,label])=>{
+    const b=el('button','',label);b.type='button';
+    b.onclick=async()=>{b.disabled=true;await downloadTeacherImage(r,mode,gradeLabel||r.clasa||'',kind);b.disabled=false};
+    row.append(b);
+  });
+  out.append(row);
 }
 async function makeTeacher(){
   const out=$('#teacherOut'),btn=$('#teacherGenBtn'),material=$('#teacherText').value.trim();
@@ -3178,7 +3633,7 @@ async function plPlayIndex(idx){
   const n=savedLessons.length;
   idx=((idx%n)+n)%n;plIdx=idx;
   const lesson=savedLessons[idx];plState='loading';plUpdateBtn();
-  plSetStatus('⏳ Pregătesc lecția '+(idx+1)+'/'+n+': <span class="pl-now">'+plEscape(lesson.title)+'</span>… (vocea AI poate dura 30–90 de secunde)');
+  plSetStatus('⏳ Pregătesc lecția '+(idx+1)+'/'+n+': <span class="pl-now">'+plEscape(lesson.title)+'</span>… (vocea AI poate dura câteva secunde)');
   try{
     const pod=await plCachedLines(lesson);if(token!==plToken)return;
     const hasE=pod.lines.some(l=>/elena/i.test(l.who||'')),hasA=pod.lines.some(l=>!/elena/i.test(l.who||''));
